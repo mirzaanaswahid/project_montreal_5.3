@@ -1,0 +1,79 @@
+{
+  "ahuntsic_cartierville__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ],
+  "ahuntsic_cartierville__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ],
+  "le_plateau_mont_royal__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ],
+  "le_plateau_mont_royal__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ],
+  "le_plateau_mont_royal__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ],
+  "rosemont_la_petite_patrie__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ],
+  "rosemont_la_petite_patrie__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ],
+  "rosemont_la_petite_patrie__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    }
+  ]
+}

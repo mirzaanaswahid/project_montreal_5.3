@@ -1,0 +1,199 @@
+{
+  "ahuntsic_cartierville__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5492.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "ahuntsic_cartierville__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5492.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "le_plateau_mont_royal__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 170.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9152.0,
+      "from": "INVEST",
+      "to": "LAND"
+    }
+  ],
+  "le_plateau_mont_royal__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 128.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    }
+  ],
+  "le_plateau_mont_royal__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 128.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    }
+  ],
+  "rosemont_la_petite_patrie__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5492.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "rosemont_la_petite_patrie__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5492.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "rosemont_la_petite_patrie__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 128.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 144.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9170.0,
+      "from": "INVEST",
+      "to": "LAND"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5492.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "TAKEOFF"
+    },
+    {
+      "time_s": 127.0,
+      "from": "TAKEOFF",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5492.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ]
+}

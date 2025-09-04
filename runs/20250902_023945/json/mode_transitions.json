@@ -1,0 +1,1109 @@
+{
+  "ahuntsic_cartierville__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 253.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 270.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 588.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 605.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3285.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3302.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4227.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4244.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4585.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4602.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4666.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4683.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4794.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4811.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5133.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5150.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5314.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5331.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5698.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5715.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5731.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5748.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    }
+  ],
+  "ahuntsic_cartierville__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 302.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 319.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2018.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2035.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2363.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2380.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3479.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3496.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3899.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3916.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4726.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4743.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4781.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4798.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5581.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5598.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5827.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "le_plateau_mont_royal__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 609.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 626.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2611.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2628.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2878.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2895.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4236.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4253.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4287.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4304.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4603.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4620.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4680.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4697.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4850.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4867.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5835.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "le_plateau_mont_royal__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 631.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 648.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3078.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3095.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3377.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3394.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3868.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3885.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4290.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4307.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4343.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4360.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4625.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4642.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4787.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4804.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4805.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4822.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5097.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5114.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5468.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5485.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5563.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5580.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5836.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5853.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5988.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6005.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6159.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "le_plateau_mont_royal__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1089.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1106.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3306.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3323.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4388.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4405.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4828.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4845.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4967.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4984.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5367.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5384.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5498.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5515.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5845.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "rosemont_la_petite_patrie__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1448.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1465.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4965.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4982.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5335.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5352.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5529.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "rosemont_la_petite_patrie__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 757.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 774.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1019.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1036.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1767.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1784.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2642.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2659.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4602.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4619.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4978.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4995.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5146.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5163.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5487.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5504.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5718.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5735.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5771.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5788.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5901.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "rosemont_la_petite_patrie__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 133.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 150.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 579.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 596.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1240.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1257.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1386.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1403.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3774.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3791.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4527.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4544.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4725.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4742.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4891.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4908.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5355.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5372.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5407.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5424.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5450.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5467.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5532.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5549.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5634.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5651.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5724.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5741.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5930.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5947.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5989.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 67.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 84.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 727.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 744.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4516.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4533.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4818.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4835.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4970.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4987.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5356.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5373.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5681.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5698.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5945.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 816.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 833.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3254.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3271.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3659.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3676.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4355.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4372.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4380.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4397.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4803.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4820.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5225.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5242.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5748.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5765.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5799.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5816.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5987.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 276.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 293.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2578.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2595.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3219.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3236.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3256.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3273.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3291.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3308.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4171.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4188.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5626.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ]
+}

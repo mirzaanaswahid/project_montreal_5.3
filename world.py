@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""
+world.py - Environment only (no agents, no viz)
+Owns: regions/bounds, thermals, events, world stats/metrics, snapshots.
+"""
+
+from __future__ import annotations
+import json
+import logging
+from dataclasses import dataclass
+from typing import List, Dict, Optional, Tuple, Any
+
+import numpy as np
+
+from thermals import Thermal, spawn_random_thermal, MAX_THERMALS
+from events import GroundEvent, RegionEventGenerator, load_region_catalog, spawn_random_event
+from config import GEOJSON_PATH, UTM_CRS
+
+
+# -------- optional weather stub (keeps sim/world decoupled) ----------
+@dataclass
+class _WeatherStub:
+    def get_wind_vector(self) -> np.ndarray:
+        return np.array([0.0, 0.0, 0.0], dtype=float)
+
+
+class SimulationWorld:
+    """
+    Core environment:
+      - Loads regions and computes bounds (if not provided)
+      - Spawns/updates thermals
+      - Spawns/updates ground events (population/area weighted via RegionEventGenerator)
+      - Tracks world stats & metrics
+    """
+
+    def __init__(self,
+                 bounds: Optional[Tuple[float, float, float, float]] = None,
+                 use_regions: bool = True,
+                 selected_boroughs: Optional[List[str]] = None,
+                 enable_weather: bool = False):
+        self.sim_time = 0.0
+        self.logger = logging.getLogger("SimWorld")
+
+        # ---------- Regions / bounds ----------
+        self.use_regions = bool(use_regions)
+        self.selected_boroughs = selected_boroughs
+        self.regions = []
+
+        if self.use_regions:
+            try:
+                self.regions = load_region_catalog(GEOJSON_PATH, UTM_CRS)
+                if selected_boroughs:
+                    keep = set(selected_boroughs)
+                    self.regions = [r for r in self.regions if r.name in keep]
+                    self.logger.info(f"Using {len(self.regions)} selected regions: {sorted(keep)}")
+                else:
+                    self.logger.info(f"Loaded {len(self.regions)} regions")
+
+                if bounds is None and self.regions:
+                    from shapely.ops import unary_union
+                    combined = unary_union([r.geom for r in self.regions])
+                    self.bounds = combined.bounds  # (minx, miny, maxx, maxy)
+                    self.logger.info(f"Bounds from regions: {self.bounds}")
+                else:
+                    self.bounds = bounds if bounds else (0, 10000, 0, 10000)
+            except Exception as e:
+                self.logger.warning(f"Region catalog unavailable: {e}")
+                self.use_regions = False
+                self.bounds = bounds if bounds else (0, 10000, 0, 10000)
+        else:
+            self.bounds = bounds if bounds else (0, 10000, 0, 10000)
+
+        # ---------- Weather (optional) ----------
+        self.weather_enabled = bool(enable_weather)
+        self.weather = _WeatherStub() if self.weather_enabled else _WeatherStub()
+
+        # ---------- Thermals ----------
+        self.thermals: List[Thermal] = []
+        self.thermal_spawn_rate = 1.0 / 60.0  # expected thermals per second
+        self.max_thermals = MAX_THERMALS
+
+        # ---------- Events ----------
+        if self.use_regions and self.regions:
+            # base_events_per_min and alpha are population/area weighting controls
+            self.event_generator = RegionEventGenerator(
+                regions=self.regions,
+                base_events_per_min=6.0,  # global “clock” (60-min cadence inside generator)
+                alpha=0.5                 # blend population & area
+            )
+        else:
+            self.event_generator = None
+            self.events: List[GroundEvent] = []
+
+        # ---------- Stats ----------
+        self.stats: Dict[str, int] = {
+            "total_thermals_spawned": 0,
+            "total_events_spawned": 0,
+            "active_thermals": 0,
+            "active_events": 0
+        }
+
+        self._initialize_world()
+
+    # ---------------- lifecycle ----------------
+    def _initialize_world(self):
+        # a few thermals to start
+        for _ in range(5):
+            self._spawn_thermal()
+
+        # fallback events (only if no region generator)
+        if not self.event_generator:
+            for _ in range(10):
+                ev = spawn_random_event(self.bounds, existing_events=[])
+                if ev:
+                    ev.t_gen = self.sim_time
+                    self.events.append(ev)
+                    self.stats["total_events_spawned"] += 1
+
+    def update(self, dt: float):
+        """Advance environment by dt seconds (agents call this once per step)."""
+        self.sim_time += dt
+        self._update_thermals(dt)
+        self._update_events(dt)
+        self._update_stats()
+
+    # ---------------- thermals -----------------
+    def _spawn_thermal(self) -> Optional[Thermal]:
+        if self.use_regions and self.regions:
+            th = spawn_random_thermal(
+                area_bounds=self.bounds,
+                existing_thermals=self.thermals,
+                now=self.sim_time,
+                regions=self.regions,
+                weight_mode="density",
+                alpha=0.7
+            )
+        else:
+            th = spawn_random_thermal(
+                area_bounds=self.bounds,
+                existing_thermals=self.thermals,
+                now=self.sim_time
+            )
+
+        if th:
+            self.thermals.append(th)
+            self.stats["total_thermals_spawned"] += 1
+            self.logger.info(f"Thermal @ ({th.center[0]:.0f},{th.center[1]:.0f}) R={th.radius:.0f}m cond={th.condition}")
+        return th
+
+    def _update_thermals(self, dt: float):
+        self.thermals = [t for t in self.thermals if t.active(self.sim_time)]
+        if len(self.thermals) < self.max_thermals:
+            if np.random.random() < self.thermal_spawn_rate * dt:
+                self._spawn_thermal()
+
+    # ---------------- events -------------------
+    def _update_events(self, dt: float):
+        if self.event_generator:
+            prev_count = len(self.event_generator.events)
+            self.event_generator.update(dt, self.sim_time)
+            new_count = len(self.event_generator.events)
+            self.stats["total_events_spawned"] += max(0, new_count - prev_count)
+        else:
+            # fallback list maintenance
+            self.events = [e for e in self.events if e.active(self.sim_time)]
+            if np.random.random() < 0.01 * dt:
+                ev = spawn_random_event(self.bounds, existing_events=self.events)
+                if ev:
+                    ev.t_gen = self.sim_time
+                    self.events.append(ev)
+                    self.stats["total_events_spawned"] += 1
+
+    # --------------- queries -------------------
+    def get_active_thermals(self) -> List[Thermal]:
+        return [t for t in self.thermals if t.active(self.sim_time)]
+
+    def get_active_events(self) -> List[GroundEvent]:
+        if self.event_generator:
+            return self.event_generator.get_active_events(self.sim_time)
+        return [e for e in self.events if e.active(self.sim_time)]
+
+    def get_nearby_thermals(self, pos, max_dist_m):
+        out = []
+        for th in self.get_active_thermals():
+            dx = th.center[0] - pos[0]
+            dy = th.center[1] - pos[1]
+            if (dx*dx + dy*dy) ** 0.5 <= max_dist_m:
+                out.append(th)
+        return out
+
+    def get_updraft_at_position(self, pos) -> float:
+        vz = 0.0
+        for th in self.get_active_thermals():
+            dx = th.center[0] - pos[0]
+            dy = th.center[1] - pos[1]
+            dist = (dx*dx + dy*dy) ** 0.5
+            if dist <= th.radius and th.base_height <= pos[2] <= th.top_height:
+                vz += th.w(pos, self.sim_time)
+        return vz
+
+    # --------------- stats/metrics -------------
+    def _update_stats(self):
+        self.stats["active_thermals"] = len(self.get_active_thermals())
+        self.stats["active_events"] = len(self.get_active_events())
+
+    def get_metrics(self) -> Dict[str, float]:
+        th = self.get_active_thermals()
+        ev = self.get_active_events()
+
+        thermal_coverage = 0.0
+        if th:
+            width = self.bounds[1] - self.bounds[0]
+            height = self.bounds[3] - self.bounds[2]
+            total_area = width * height
+            thermal_area = sum(np.pi * t.radius**2 for t in th)
+            thermal_coverage = (thermal_area / total_area) * 100.0
+
+        event_density = 0.0
+        if ev:
+            width = self.bounds[1] - self.bounds[0]
+            height = self.bounds[3] - self.bounds[2]
+            area_km2 = (width * height) / 1_000_000.0
+            if area_km2 > 0:
+                event_density = len(ev) / area_km2
+
+        sim_t = max(1.0, self.sim_time)
+        return {
+            "simulation_time": self.sim_time,
+            "thermal_coverage_percent": thermal_coverage,
+            "event_density_per_km2": event_density,
+            "thermal_spawn_rate": self.stats["total_thermals_spawned"] / sim_t,
+            "event_spawn_rate": self.stats["total_events_spawned"] / sim_t,
+            "active_thermal_ratio": len(th) / max(1, self.stats["total_thermals_spawned"]),
+            "active_event_ratio": len(ev) / max(1, self.stats["total_events_spawned"]),
+        }
+
+    # --------------- snapshots -----------------
+    def save_snapshot(self, filename: str = "world_snapshot.json"):
+        snapshot = {
+            "sim_time": self.sim_time,
+            "bounds": self.bounds,
+            "stats": self.stats,
+            "thermals": [
+                {
+                    "center": list(t.center),
+                    "radius": t.radius,
+                    "strength": t.strength,
+                    "condition": t.condition,
+                    "base_height": t.base_height,
+                    "top_height": t.top_height,
+                    "remaining_time": t.time_remaining(self.sim_time)
+                } for t in self.get_active_thermals()
+            ],
+            "events": [
+                {
+                    "id": e.id,
+                    "level": e.level,
+                    "position": [e.cx, e.cy],
+                    "radius": e.radius,
+                    "age": e.age(self.sim_time)
+                } for e in self.get_active_events()
+            ]
+        }
+        with open(filename, "w") as f:
+            json.dump(snapshot, f, indent=2)
+        self.logger.info(f"Saved world snapshot to {filename}")
+
+    def load_snapshot(self, filename: str = "world_snapshot.json") -> bool:
+        try:
+            with open(filename, "r") as f:
+                snap = json.load(f)
+            self.sim_time = float(snap["sim_time"])
+            self.bounds = tuple(snap["bounds"])
+            self.stats = dict(snap["stats"])
+            self.logger.info(f"Loaded world snapshot from {filename}")
+            return True
+        except Exception as e:
+            self.logger.error(f"Failed to load snapshot: {e}")
+            return False
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    w = SimulationWorld(bounds=None, use_regions=True, selected_boroughs=None, enable_weather=False)
+    for _ in range(60):
+        w.update(1.0)
+    w.save_snapshot("test_world.json")

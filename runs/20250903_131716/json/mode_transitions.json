@@ -1,0 +1,459 @@
+{
+  "ahuntsic_cartierville__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 40.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 162.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 178.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 179.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 518.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 534.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 535.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    }
+  ],
+  "ahuntsic_cartierville__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 236.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 253.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    }
+  ],
+  "le_plateau_mont_royal__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 20.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 420.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 436.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 437.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 644.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 660.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 661.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    }
+  ],
+  "le_plateau_mont_royal__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 518.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 519.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 525.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 541.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 542.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 559.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 560.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 615.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 631.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 632.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 644.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 660.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 661.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 692.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    }
+  ],
+  "le_plateau_mont_royal__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 482.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 498.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 499.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 690.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    }
+  ],
+  "rosemont_la_petite_patrie__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 422.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 438.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 439.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 698.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 699.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    }
+  ],
+  "rosemont_la_petite_patrie__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 470.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 504.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 521.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 655.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    }
+  ],
+  "rosemont_la_petite_patrie__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 484.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 536.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 552.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 553.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 653.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 669.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 670.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 698.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 40.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 343.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 359.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 360.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 490.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 506.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 507.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 39.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 162.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 178.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 179.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 587.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 588.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 604.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 44.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 477.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 486.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 503.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 559.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 576.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 669.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 686.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    }
+  ]
+}
