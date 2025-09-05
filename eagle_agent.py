@@ -72,6 +72,8 @@ class EAGLEAgent:
         
         # Flight logging
         self.log = FlightLogger(self.uav_id)
+        self.flight_logger = FlightLogger(uav_id=self.uav_id)
+        self._last_state_str = None
 
         # Core flight state - using new state model
         self.flight_state = FlightState.TAKEOFF  # Start with takeoff
@@ -98,7 +100,7 @@ class EAGLEAgent:
         self.wp_dir = +1                    # +1 forward, −1 backward
         self.wp_accept_radius_m = 100.0     # 50–150 m is typical
         self.land_on_route_end = False      # prevent "land at end of list"
-        self.follow_plan_strict = True      # stay on the JSON route; ignore thermals/events
+        self.follow_plan_strict = False     # allow thermal exploitation and event investigation
 
         # Environment
         self.current_thermals: List[Thermal] = []
@@ -387,10 +389,11 @@ class EAGLEAgent:
                 self.exploitation_start_time = self.t
                 self._inside_thermal = False
                 
-                # Log thermal entry
+                # Log thermal entry with flight_logger
                 th = self.current_thermal
                 th_key = self._thermal_key(th.center, th.top_height, th.radius)
                 self.log.thermal_entry(self.tnow, th_key, self.pos[2])
+                self.flight_logger.thermal_entry(t=self.t, thermal_id=th_key, z=float(self.pos[2]))
                 
                 # Book expected benefit
                 if not self._thermal_gain_booked:
@@ -413,6 +416,7 @@ class EAGLEAgent:
                         "end_time": float(getattr(th, "end_time", self.t + 300.0))
                     })
                     self.log.thermal_inc_broadcast()
+                    self.flight_logger.thermal_inc_broadcast()
                     self.log.message(self.tnow, "THERMAL_DISCOVERED", {"thermal_id": th_key})
                     self._last_th_broadcast = self.t  # so periodic broadcasts resume after 3s
                     self.detected_thermal_ids.add(th_key)
@@ -483,6 +487,28 @@ class EAGLEAgent:
                       self.flight_state.value, self.battery_pct(), self.P_elec,
                       self.cmotor_J, self.egain_J, wind_w,
                       getattr(self, "_inside_thermal", False), curr_th_key, curr_evt_id)
+
+        # Flight logger tick with state transition tracking
+        state_str = self.flight_state.value  # Use enum value which should match expected strings
+        
+        # State transition logging
+        if self._last_state_str != state_str:
+            self.flight_logger.state_change(
+                t=self.t, old_state=(self._last_state_str or ""), new_state=state_str,
+                pos=self.pos, battery_pct=self.battery_pct()
+            )
+            self._last_state_str = state_str
+
+        # Per-tick logging
+        self.flight_logger.tick(
+            t=self.t, dt=dt, pos=self.pos, V_h=self.V_h, vz=self.vz, psi=self.psi,
+            state=state_str, battery_pct=self.battery_pct(),
+            P_elec=self.P_elec, cmotor_J=self.cmotor_J, egain_J=self.egain_J,
+            wind_w=wind_w,
+            inside_thermal=getattr(self, "_inside_thermal", False),
+            thermal_id=curr_th_key,
+            current_event_id=curr_evt_id
+        )
 
     def _execute_state_logic(self, dt: float, t: float):
         """Execute behavior based on current flight state."""
@@ -645,7 +671,9 @@ class EAGLEAgent:
             # Log thermal exit before transition
             if self.current_thermal is not None:
                 th_key = self._thermal_key(self.current_thermal.center, self.current_thermal.top_height, self.current_thermal.radius)
-                self.log.thermal_exit(self.tnow, self.pos[2], P_ref=self.P_ref)
+                P_ref = self._cruise_power(self.cfg.cruise_speed)
+                self.log.thermal_exit(self.tnow, self.pos[2], P_ref=P_ref)
+                self.flight_logger.thermal_exit(t=self.t, z=float(self.pos[2]), P_ref=float(P_ref))
             # before each 'self._transition_to_state(...)' that exits exploitation:
             self._open_thermal_offer_id = None
             self._transition_to_state(FlightState.GLIDING)
@@ -657,7 +685,9 @@ class EAGLEAgent:
             # Log thermal exit before transition
             if self.current_thermal is not None:
                 th_key = self._thermal_key(self.current_thermal.center, self.current_thermal.top_height, self.current_thermal.radius)
-                self.log.thermal_exit(self.tnow, self.pos[2], P_ref=self.P_ref)
+                P_ref = self._cruise_power(self.cfg.cruise_speed)
+                self.log.thermal_exit(self.tnow, self.pos[2], P_ref=P_ref)
+                self.flight_logger.thermal_exit(t=self.t, z=float(self.pos[2]), P_ref=float(P_ref))
             # before each 'self._transition_to_state(...)' that exits exploitation:
             self._open_thermal_offer_id = None
             self._transition_to_state(FlightState.EVENT_INVESTIGATION)
@@ -677,6 +707,7 @@ class EAGLEAgent:
                 "end_time": float(getattr(th, "end_time", self.t + 300.0))
             })
             self.log.thermal_inc_broadcast()
+            self.flight_logger.thermal_inc_broadcast()
             self.log.message(self.tnow, "THERMAL_DISCOVERED", {"thermal_id": th_key})
             self._last_th_broadcast = self.t
 
@@ -1510,6 +1541,10 @@ class EAGLEAgent:
 
     def _adopt_assignment(self, offer: TaskOffer):
         """Local transition upon being assigned."""
+        if offer is None:
+            # No local offer record - ignore assignment
+            return
+            
         if offer.task_type == "EVENT":
             self.assigned_event = offer.payload
             self._transition_to_state(FlightState.EVENT_INVESTIGATION)
@@ -1576,6 +1611,13 @@ class EAGLEAgent:
                 "timestamp": self.tnow
             }
         )
+        
+        # Log communication with flight_logger
+        self.flight_logger.message(
+            t=self.t,
+            kind="agent_state",
+            payload={"from": self.uav_id, "to": "ALL", "timestamp": self.tnow}
+        )
 
     # ----------------------- Objectives -----------------------
     def compute_FEnergy(self) -> float:
@@ -1618,6 +1660,14 @@ class EAGLEAgent:
                 self.event_value_log[eid]["detected"] = True
                 self.event_value_log[eid]["t_detect"] = float(getattr(e, "detection_time", t))
                 
+                # Log event detection with flight_logger
+                self.flight_logger.event_detected(
+                    event_id=eid, t_detect=t, spawn_t=getattr(e, "spawn_time", t),
+                    priority=str(getattr(e, "level", "Medium")), 
+                    region_id=getattr(e, "region_id", ""),
+                    in_aoi=True, detected_by=self.uav_id
+                )
+                
                 # Log event detection
                 region_id = getattr(self, "_region_of", lambda x,y: "")(e.cx, e.cy) if hasattr(self, "_region_of") else ""
                 in_aoi = getattr(self, "_in_aoi", lambda x,y,t: True)(e.cx, e.cy, t) if hasattr(self, "_in_aoi") else True
@@ -1640,6 +1690,11 @@ class EAGLEAgent:
         
         # Log event investigation
         self.log.event_investigated(event_id, t_inv=self.tnow, by_uav=self.uav_id)
+        
+        # Log event investigation with flight_logger
+        self.flight_logger.event_investigated(
+            event_id=event_id, t_inv=self.tnow, by_uav=self.uav_id
+        )
 
     # ----------------------- Probabilistic Map -----------------------
     def _search_probabilistic_map(self, t: float) -> Optional[Thermal]:

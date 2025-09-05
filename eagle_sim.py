@@ -60,12 +60,12 @@ class EAGLESimulation:
                  num_agents: Optional[int] = None,
                  dt: float = 1.0,
                  enable_visualization: bool = True,
-                 max_wall_clock_hours: float = 12.0):
+                 max_wall_clock_hours: Optional[float] = None):
         # runtime
         self.dt = float(dt)
         self.enable_viz = bool(enable_visualization)
         self.current_time = 0.0
-        self._wall_cap = max_wall_clock_hours * 3600.0
+        self._wall_cap = float("inf") if max_wall_clock_hours is None else max_wall_clock_hours * 3600.0
 
         # feature mode
         self.features = bool(ENABLE_ADVANCED_FEATURES)
@@ -219,7 +219,7 @@ class EAGLESimulation:
         t0 = time.time()
         step = 0
 
-        while not self._all_uavs_down() and (time.time() - t0) < self._wall_cap:
+        while not self._all_uavs_down():
             self.comm.set_sim_time(self.current_time)
 
             # environment step (spawn/expire events/thermals) – only in full mode
@@ -268,7 +268,7 @@ class EAGLESimulation:
             self.current_time += self.dt
             step += 1
 
-        self.logger.info("Stop: all UAVs down or wall-clock cap.")
+        self.logger.info("Stop: all UAVs landed (battery critical).")
         self._save_results()
 
     # ---------- helpers ----------
@@ -279,12 +279,10 @@ class EAGLESimulation:
         return (minx <= x <= maxx) and (miny <= y <= maxy)
 
     def _all_uavs_down(self) -> bool:
-        for a in self.agents:
-            landed = (a.flight_state == FlightState.LANDING and a.pos[2] <= 0.05)
-            lowbat = (a.battery_pct() < 8.0)
-            if not (landed or lowbat):
-                return False
-        return True
+        return all(
+            (a.flight_state == FlightState.LANDING and a.pos[2] <= 0.05) or (not a.is_active)
+            for a in self.agents
+        )
 
     def _render_mode(self, agent, avoidance_active: bool) -> str:
         """Map agent state (plus avoidance flag) to a render-mode label."""
@@ -704,10 +702,10 @@ class EAGLESimulation:
 
 if __name__ == "__main__":
     sim = EAGLESimulation(
-        num_agents=3,        # Use 3 agents for demo
+        num_agents=3,
         dt=1.0,
         enable_visualization=True,
-        max_wall_clock_hours=12.0
+        max_wall_clock_hours=None
     )
     try:
         sim.run()
