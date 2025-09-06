@@ -5,7 +5,7 @@ import numpy as np
 import unicodedata
 import math
 
-GEOJSON_PATH = "C:\\ETS\\research-3\\code4.1\\project_montreal_v4.1\\files\\limites-administratives-agglomeration-nad83.geojson"
+GEOJSON_PATH = "limites-administratives-agglomeration-nad83.geojson"
 UTM_CRS = "EPSG:32618"
 
 # ============================ Shared Utilities ============================

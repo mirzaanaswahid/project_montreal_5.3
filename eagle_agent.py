@@ -214,6 +214,10 @@ class EAGLEAgent:
         self.peer_thermals: Dict[str, dict] = {}
         self.peer_thermal_ttl_s = getattr(self.cfg, "peer_thermal_ttl_s", 120.0)  # seconds
 
+        # ========================= Patrol handover (task-offer style) =========================
+        # --- 1) state holder ---
+        self._handover_ctx = None  # {"task_id":str,"deadline":float,"offers":[(aid,dist,batt)]}
+
     # --------------------------- Properties ----------------------------
     @property
     def vel(self) -> np.ndarray:
@@ -509,6 +513,269 @@ class EAGLEAgent:
             thermal_id=curr_th_key,
             current_event_id=curr_evt_id
         )
+
+        # ========================= Patrol handover integration =========================
+        # (a) if about to land or critically low, start handover
+        if (self.flight_state.name.startswith("LAND")
+            or self.battery_pct() <= self.battery_critical_pct + 1.0):
+            self._begin_patrol_handover(t)
+
+        # (b) read inbox once per tick and route messages
+        # Replace the second fetch with reuse:
+        # inbox = self.comm.get_messages(self.uav_id, t)
+        inbox = messages
+        self._collect_handover_offers(inbox, t)
+        for m in inbox:
+            if m.msg_type.name == "PATROL_HANDOVER_REQUEST":
+                self._maybe_volunteer_for_handover(m, t)
+            elif m.msg_type.name == "TASK_ASSIGN" and m.data.get("task_type") == "PATROL_HANDOVER":
+                self._on_patrol_assignment(m, t)
+
+        # (c) close selection window deterministically
+        self._finalize_handover_if_due(t)
+
+    # ========================= Patrol handover methods =========================
+
+    # --- 2) start a handover window when we're about to land / critical battery ---
+    def _begin_patrol_handover(self, now: float):
+        if self._handover_ctx is not None:
+            return
+        task_id = f"patrol_{getattr(self, 'home_region', 'unknown')}"
+        self._handover_ctx = {"task_id": task_id,
+                              "deadline": now + getattr(self.cfg, "eagle_auction_timeout_s", 20.0),
+                              "offers": []}
+        start_idx = int(getattr(self, "current_wp_index", 0) or 0)
+        donor_wps = (self.waypoints[start_idx:] + self.waypoints[:start_idx]) if self.waypoints else []
+        msg = self.comm.factory.create_patrol_handover_request(
+            sender_id=self.uav_id,
+            patrol_area_id=getattr(self, "home_region", ""),
+            current_waypoints=donor_wps,
+            reason="low_battery_or_landing",
+            task_position=[float(self.pos[0]), float(self.pos[1]), float(self.pos[2])],
+            timestamp=now
+        )
+        self.comm.send_message(msg)
+        if hasattr(self, "flight_logger"):
+            self.flight_logger.message(now, "PATROL_HANDOVER_REQUEST", {"task_id": task_id})
+
+    # --- 3) decide to volunteer for someone else's handover (adjacent-first) ---
+    def _maybe_volunteer_for_handover(self, req_msg, now: float):
+        donor_wps = req_msg.data.get("current_waypoints", []) or []
+        if not donor_wps:
+            return
+        if self.battery_pct() < 15.0:  # guardrail
+            return
+
+        import numpy as np
+        cur = np.array([self.pos[0], self.pos[1]], dtype=float)
+        arr = np.array([[wp[0], wp[1]] for wp in donor_wps], dtype=float)
+        dists = np.linalg.norm(arr - cur[None, :], axis=1)
+        entry_idx = int(np.argmin(dists))
+        dist_m = float(dists[entry_idx])
+
+        acc = self.comm.factory.create_task_accept(
+            sender_id=self.uav_id,
+            task_id=f"patrol_{req_msg.data.get('patrol_area_id','')}",
+            task_type="PATROL_HANDOVER",
+            timestamp=now
+        )
+        acc.data.update({
+            "accepted_by": self.uav_id,
+            "dist_to_entry_m": dist_m,
+            "battery_pct": float(self.battery_pct()),
+            "entry_index": entry_idx
+        })
+        self.comm.send_message(acc)
+        if hasattr(self, "flight_logger"):
+            self.flight_logger.message(now, "TASK_ACCEPT", {
+                "task_id": acc.data["task_id"],
+                "dist_to_entry_m": dist_m, "battery_pct": float(self.battery_pct())
+            })
+
+    # --- 4) collect accepts for OUR handover window ---
+    def _collect_handover_offers(self, inbox_msgs, now: float):
+        ctx = self._handover_ctx
+        if not ctx:
+            return
+        for m in inbox_msgs:
+            if (m.msg_type.name == "TASK_ACCEPT"
+                and m.data.get("task_type") == "PATROL_HANDOVER"
+                and m.data.get("task_id") == ctx["task_id"]):
+                aid = m.data.get("accepted_by", m.sender_id)
+                dist = float(m.data.get("dist_to_entry_m", 1e9))
+                batt = float(m.data.get("battery_pct", 0.0))
+                ctx["offers"].append((aid, dist, batt))
+
+    # --- 5) choose winner at deadline: tie-break by (nearest, higher battery, id) ---
+    def _finalize_handover_if_due(self, now: float):
+        ctx = self._handover_ctx
+        if not ctx or now < ctx["deadline"]:
+            return
+        offers = sorted(ctx["offers"], key=lambda r: (r[1], -r[2], r[0]))  # nearest, higher batt, id
+        if offers:
+            winner = offers[0][0]
+
+            # Assign winner
+            payload = {
+                "patrol_area_id": getattr(self, "home_region", ""),
+                "donor_waypoints": self.waypoints,
+                "donor_current_index": int(getattr(self, "current_wp_index", 0) or 0)
+            }
+            msg = self.comm.factory.create_task_assign(
+                sender_id=self.uav_id,
+                task_id=ctx["task_id"],
+                task_type="PATROL_HANDOVER",
+                timestamp=now,
+                recipients={winner},
+                payload=payload,
+                priority=1
+            )
+            self.comm.send_message(msg)
+
+            # Build cancel set:
+            losers = {aid for (aid, _, _) in offers[1:]}
+            # Optionally inform same/neighbor region agents (no hard-coding)
+            regional_listeners = self._candidate_recipients_by_region(
+                include_neighbors=True,
+                max_range_m=None,              # or a number if you want a cap
+                require_connectivity=True,
+                tier_gate=None                 # or "healthy_nominal_state" if you want a gate
+            )
+            cancel_targets = losers | (regional_listeners - {winner})
+
+            cancel_payload = {
+                "task_id": ctx["task_id"],
+                "task_type": "PATROL_HANDOVER",
+                "reason": f"assigned_to:{winner}"
+            }
+            self._whisper_many(MessageType.TASK_CANCEL, cancel_payload, cancel_targets, priority=0)
+
+            if hasattr(self, "flight_logger"):
+                self.flight_logger.message(now, "TASK_ASSIGN",
+                                           {"task_id": ctx["task_id"], "winner": winner,
+                                            "notified": list(cancel_targets)})
+        self._handover_ctx = None
+
+    # --- 6) when we're assigned: merge donor loop after our current loop; enter at nearest point ---
+    def _on_patrol_assignment(self, assign_msg, now: float):
+        donor_wps = assign_msg.data.get("donor_waypoints", []) or []
+        if not donor_wps:
+            return
+        start_idx = int(assign_msg.data.get("donor_current_index", 0) or 0)
+        donor_loop = donor_wps[start_idx:] + donor_wps[:start_idx]
+
+        import numpy as np
+        cur = np.array([self.pos[0], self.pos[1]], dtype=float)
+        arr = np.array([[wp[0], wp[1]] for wp in donor_loop], dtype=float)
+        dists = np.linalg.norm(arr - cur[None, :], axis=1)
+        entry = int(np.argmin(dists))
+        donor_ordered = donor_loop[entry:] + donor_loop[:entry]
+
+        my_idx = int(getattr(self, "current_wp_index", 0) or 0)
+        my_tail = (self.waypoints[my_idx:] + self.waypoints[:my_idx]) if self.waypoints else []
+        self.waypoints = my_tail + donor_ordered
+        self.current_wp_index = 0
+
+        if hasattr(self, "flight_logger"):
+            self.flight_logger.message(now, "PATROL_MERGE_ROUTES",
+                                       {"donor": assign_msg.sender_id, "added_waypoints": len(donor_ordered)})
+
+    # === Example 2: when you want to "whisper" an offer/request to all agents in same/neighbor regions
+    def _announce_patrol_need(self, now: float):
+        recipients = self._candidate_recipients_by_region(include_neighbors=True,
+                                                          require_connectivity=True)
+        msg = self.comm.factory.create_patrol_handover_request(
+            sender_id=self.uav_id,
+            patrol_area_id=getattr(self, "home_region", ""),
+            current_waypoints=self.waypoints or [],
+            reason="low_battery_or_landing",
+            task_position=[float(self.pos[0]), float(self.pos[1]), float(self.pos[2])],
+            timestamp=now
+        )
+        # Convert factory message to many whispers:
+        for rid in recipients:
+            # reuse the same data; SEND_TO keeps it targeted
+            self.comm.send_to(self.uav_id, rid, msg.msg_type, msg.data, priority=msg.priority)
+
+    # --- Put these helpers inside EAGLEAgent -------------------------------------
+
+    def _resolve_region(self, pos_xy: np.ndarray) -> str:
+        """Return region name for a 2D position. Falls back to home_region or 'unknown'."""
+        if hasattr(self, "_region_of") and callable(self._region_of):
+            try:
+                return str(self._region_of(float(pos_xy[0]), float(pos_xy[1])) or "unknown")
+            except Exception:
+                pass
+        return str(self.home_region or "unknown")
+
+    def _candidate_recipients_by_region(self,
+                                        include_neighbors: bool = True,
+                                        max_range_m: float = None,
+                                        require_connectivity: bool = True,
+                                        tier_gate: str = None) -> set:
+        """
+        Auto-select peers:
+          - in my region, plus optional neighbor regions
+          - optionally within a range & connected
+          - optionally filtered by tier_gate (e.g., 'healthy_nominal_state')
+        """
+        my_region = str(self.home_region or "unknown")
+        allowed_regions = {my_region}
+
+        # include neighbor regions if configured
+        if include_neighbors and getattr(self, "_neighbor_regions", None):
+            nbrs = self._neighbor_regions.get(my_region, [])
+            allowed_regions.update(map(str, nbrs))
+
+        # my position for distance checks
+        my_pos = np.array(self.pos[:2], dtype=float)
+
+        recipients: set = set()
+        for aid, pstate in (self.peer_states or {}).items():
+            if aid == self.uav_id:
+                continue
+
+            # position (prefer comm table; fall back to last AGENT_STATE)
+            p = None
+            if hasattr(self.comm, "agent_positions") and aid in self.comm.agent_positions:
+                p = self.comm.agent_positions[aid]
+            elif pstate.get("position") is not None:
+                p = np.array(pstate["position"], dtype=float)
+            if p is None:
+                continue
+
+            # region check
+            region = self._resolve_region(np.array(p[:2], dtype=float))
+            if region not in allowed_regions:
+                continue
+
+            # connectivity / range check if requested
+            if require_connectivity:
+                if hasattr(self.comm, "check_connectivity"):
+                    if not self.comm.check_connectivity(self.uav_id, aid):
+                        continue
+            if max_range_m is not None:
+                if float(np.linalg.norm(np.array(p[:2], dtype=float) - my_pos)) > float(max_range_m):
+                    continue
+
+            # optional tier filter
+            if tier_gate is not None:
+                peer_tier = str(pstate.get("tier") or pstate.get("tier_status") or "").lower()
+                if peer_tier != str(tier_gate).lower():
+                    continue
+
+            recipients.add(aid)
+
+        return recipients
+
+    def _whisper_many(self, msg_type, data: dict, recipients: set, priority: int = 0):
+        """Send the same message to many specific agents (safe, scalable)."""
+        if not recipients:
+            return
+        for rid in recipients:
+            self.comm.send_to(self.uav_id, rid, msg_type, data, priority=priority)
+
+    # --- end helpers -------------------------------------------------------------
 
     def _execute_state_logic(self, dt: float, t: float):
         """Execute behavior based on current flight state."""
@@ -1911,6 +2178,12 @@ class EAGLEAgent:
         self.target_speed = self.cfg.cruise_speed
         self.target_alt = alt
 
+        # at the end of spawn_in_air_at_wp0_start_wp1():
+        try:
+            self.comm.update_agent_position(self.uav_id, self.pos)
+        except Exception:
+            pass
+
     def spawn_in_air_at_wp0(self):
         """Spawn at WP0 in air and start patrol"""
         x0, y0, z0 = self.waypoints[0]
@@ -1921,6 +2194,12 @@ class EAGLEAgent:
         self.current_wp_index = 0
         self.armed = True
         self.flight_state = FlightState.NOMINAL_PATROL
+
+        # update comms position after spawn
+        try:
+            self.comm.update_agent_position(self.uav_id, self.pos)
+        except Exception:
+            pass
 
     def arm(self):
         """Arm the UAV for flight."""

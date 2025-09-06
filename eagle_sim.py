@@ -165,6 +165,19 @@ class EAGLESimulation:
                 by = 2000 + (i // 3) * 3000
                 wps = [[bx, by, 400], [bx+2000, by, 400], [bx+2000, by+2000, 400], [bx, by+2000, 400], [bx, by, 400]]
                 a.set_waypoints(wps)
+                
+                # after a.set_waypoints(wps) in the "default patrol(s)" branch
+                try:
+                    self.comm.register_agent(agent_id, a.pos)
+                except Exception:
+                    pass
+                
+                # optional: initialize pos for comms before first update
+                try:
+                    self.comm.update_agent_position(agent_id, a.pos)
+                except Exception:
+                    pass
+                
                 # AOI expand
                 for x,y,_ in wps:
                     minx = min(minx, x); maxx = max(maxx, x)
@@ -181,6 +194,20 @@ class EAGLESimulation:
                 a.follow_plan_strict = not self.features
                 wps = [[wp["x"], wp["y"], wp["z"]] for wp in data["waypoints"]]
                 a.set_waypoints(wps)
+
+                # >>> NEW: ensure comms network knows this agent for delivery
+                try:
+                    self.comm.register_agent(agent_id, a.pos)
+                except Exception:
+                    pass
+                
+                # optional: initialize pos for comms before first update
+                try:
+                    self.comm.update_agent_position(agent_id, a.pos)
+                except Exception:
+                    pass
+                # <<< NEW
+
                 # AOI expand + region
                 for x,y,_ in wps:
                     minx = min(minx, x); maxx = max(maxx, x)
@@ -336,6 +363,14 @@ class EAGLESimulation:
             a.follow_plan_strict = not self.features
 
             a.update(self.dt, self.current_time, thermals, events, world_arg)
+
+            # >>> NEW: keep comms position table current (enables delivery & range)
+            try:
+                self.comm.update_agent_position(a.uav_id, a.pos)
+            except Exception:
+                pass
+            # <<< NEW
+
             if self.current_time % 10 < self.dt:
                 a.broadcast_state()
 
@@ -702,9 +737,9 @@ class EAGLESimulation:
 
 if __name__ == "__main__":
     sim = EAGLESimulation(
-        num_agents=3,
+        num_agents=None,
         dt=1.0,
-        enable_visualization=True,
+        enable_visualization=True,  # Enable visualization
         max_wall_clock_hours=None
     )
     try:

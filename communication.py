@@ -168,6 +168,28 @@ class MessageFactory:
         )
 
     @staticmethod
+    def create_task_assign(sender_id: str, task_id: str, task_type: str,
+                           timestamp: float, *, recipients: Optional[Set[str]] = None,
+                           payload: Optional[Dict[str, Any]] = None,
+                           priority: int = 1) -> Message:
+        """Used to assign patrol coverage to a chosen agent (handover)."""
+        return Message(
+            msg_id="",
+            msg_type=MessageType.TASK_ASSIGN,
+            sender_id=sender_id,
+            timestamp=timestamp,
+            data={
+                "task_id": task_id,
+                "task_type": task_type,
+                "assigned_by": sender_id,
+                "timestamp": timestamp,
+                **(payload or {})
+            },
+            recipients=recipients,
+            priority=priority
+        )
+
+    @staticmethod
     def create_fall_back_investigating(sender_id: str, event_id: str, position: List[float],
                                        reason: str, timestamp: float) -> Message:
         return Message(
@@ -595,9 +617,25 @@ class CommunicationNetwork:
         return stats
 
     def save_message_log(self, filename: str = "eagle_comms.json"):
+        def convert_numpy_to_list(obj):
+            """Recursively convert numpy arrays to lists for JSON serialization."""
+            if isinstance(obj, np.ndarray):
+                return obj.tolist()
+            elif isinstance(obj, dict):
+                return {k: convert_numpy_to_list(v) for k, v in obj.items()}
+            elif isinstance(obj, list):
+                return [convert_numpy_to_list(item) for item in obj]
+            elif isinstance(obj, tuple):
+                return tuple(convert_numpy_to_list(item) for item in obj)
+            elif hasattr(obj, '__dict__'):
+                # Handle objects with attributes
+                return convert_numpy_to_list(obj.__dict__)
+            else:
+                return obj
+
         log_data = {
-            "stats": self.get_network_stats(),
-            "messages": [msg.to_dict() for msg in self.message_history[-1000:]]
+            "stats": convert_numpy_to_list(self.get_network_stats()),
+            "messages": [convert_numpy_to_list(msg.to_dict()) for msg in self.message_history[-1000:]]
         }
         with open(filename, 'w') as f:
             json.dump(log_data, f, indent=2)
