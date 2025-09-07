@@ -134,6 +134,10 @@ class EAGLESimulation:
         self.mode_transitions = defaultdict(list)  # uav_id -> [(t, from, to)]
         self._last_mode = {}
 
+        # live thermal tracking sets
+        self._seen_exploited_thermals: set = set()
+        self._seen_discovered_thermals: set = set()
+
         if self.enable_viz:
             self.fig, self.ax = plt.subplots(figsize=(12, 10))
 
@@ -346,6 +350,33 @@ class EAGLESimulation:
             )
             self._last_mode[a.uav_id] = mode_label
 
+    def _live_counts(self):
+        """Return (events_detected, hp_investigated, thermals_discovered, thermals_exploited)."""
+        ev_detected, hp_investigated = set(), set()
+
+        for a in self.agents:
+            # events (use each UAV's event_value_log so it's real-time)
+            for eid, rec in (a.event_value_log or {}).items():
+                if rec.get("detected"):
+                    ev_detected.add(eid)
+                if rec.get("investigated") and str(rec.get("priority","")).lower() in ("high","hp","critical"):
+                    hp_investigated.add(eid)
+
+            # thermals discovered (union of all detected thermal IDs)
+            self._seen_discovered_thermals |= set(getattr(a, "detected_thermal_ids", set()))
+
+            # thermals exploited (capture entry into SOARING_EXPLOITATION)
+            if a.flight_state == FlightState.SOARING_EXPLOITATION and a.current_thermal is not None:
+                th_key = a._thermal_key(a.current_thermal.center,
+                                        a.current_thermal.top_height,
+                                        a.current_thermal.radius)
+                self._seen_exploited_thermals.add(th_key)
+
+        return (len(ev_detected),
+                len(hp_investigated),
+                len(self._seen_discovered_thermals),
+                len(self._seen_exploited_thermals))
+
     def _update_agents(self):
         # Feed environment only in full mode
         if self.features:
@@ -515,10 +546,11 @@ class EAGLESimulation:
                           for k,c in (("High","#7a0177"),("Medium","#c51b8a"),("Low","#f768a1"))]
             self.ax.legend(handles=legend_evt + legend_th, loc="upper left", fontsize=8, framealpha=0.85)
 
+        ev_det, hp_inv, th_disc, th_expl = self._live_counts()
         self.ax.set_title(
             f"EAGLE – t={self.current_time:.0f}s | "
-            f"Events {self.metrics['events_detected']}D/{self.metrics['events_investigated']}I | "
-            f"Thermals {self.metrics['thermals_exploited']}"
+            f"Events: {ev_det} detected, {hp_inv} HP investigated | "
+            f"Thermals: {th_disc} discovered, {th_expl} exploited"
         )
         self.ax.set_aspect("equal", adjustable="box")
         self.ax.grid(True, alpha=0.2)

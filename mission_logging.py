@@ -50,6 +50,9 @@ class FlightLogger:
     thermals: List[Dict[str, Any]] = field(default_factory=list)
     comms: List[Dict[str, Any]] = field(default_factory=list)
 
+    # NEW: per-detection records (thermal ID + coordinates + meta)
+    thermal_detections: List[Dict[str, Any]] = field(default_factory=list)
+
     # event detail keyed by event_id
     events: Dict[str, Dict[str, Any]] = field(default_factory=dict)
 
@@ -118,6 +121,22 @@ class FlightLogger:
         if self._open_thermal:
             if issued: self._open_thermal.offers_issued += 1
             if won:    self._open_thermal.offers_won   += 1
+
+    # NEW: call this once when a UAV first detects a thermal
+    def thermal_detected(self, t: float, thermal_id: str,
+                         x: float, y: float, radius: float,
+                         base_height: float, top_height: float,
+                         strength: float, source: str = "self"):
+        self.thermal_detections.append({
+            "t": float(t), "uav_id": self.uav_id,
+            "thermal_id": str(thermal_id),
+            "x": float(x), "y": float(y),
+            "radius_m": float(radius),
+            "base_height_m": float(base_height),
+            "top_height_m": float(top_height),
+            "strength": float(strength),
+            "source": source  # "self" or "peer_log"
+        })
 
     # ---------- events ----------
     def event_spawned(self, event_id: str, spawn_t: float, priority: str,
@@ -205,11 +224,16 @@ class MissionRunAggregator:
     def export_all(self):
         # combine raw logs
         ticks, transitions, thermals, comms, events = [], [], [], [], {}
+        # NEW:
+        th_dets = []
+
         for lg in self.uav_logs.values():
             ticks.extend(lg.ticks)
             transitions.extend(lg.transitions)
             thermals.extend(lg.thermals)
             comms.extend(lg.comms)
+            # NEW:
+            th_dets.extend(lg.thermal_detections)
             for eid, ed in lg.events.items():
                 # merge per event (prefer earliest spawn, earliest detect, earliest investigate)
                 r = events.setdefault(eid, dict(ed))
@@ -251,6 +275,8 @@ class MissionRunAggregator:
         _write_csv(os.path.join(self.run_dir, "thermal_sessions.csv"), thermals)
         _write_csv(os.path.join(self.run_dir, "event_detail.csv"), list(events.values()))
         _write_csv(os.path.join(self.run_dir, "comms.csv"), comms)
+        # NEW: detections CSV
+        _write_csv(os.path.join(self.run_dir, "thermal_detections.csv"), th_dets)
 
         # per-UAV slices (optional but handy)
         by_uav_dir = os.path.join(self.run_dir, "by_uav")
@@ -263,6 +289,9 @@ class MissionRunAggregator:
                        [r for r in transitions if r["uav_id"] == uid])
             _write_csv(os.path.join(by_uav_dir, f"{uid}_comms.csv"),
                        [r for r in comms if r["uav_id"] == uid])
+            # NEW:
+            _write_csv(os.path.join(by_uav_dir, f"{uid}_thermal_detections.csv"),
+                       [r for r in th_dets if r["uav_id"] == uid])
 
         # summaries / metrics
         self._export_metrics(ticks, transitions, thermals, events)

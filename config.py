@@ -59,7 +59,6 @@ class PhoenixConfig:
     max_motor_power_w: float = 400.0
     batt_capacity_ah: float = 5.20
     batt_nominal_v: float = 14.8
-    p_avionics: float = 3.0
     rho: float = 1.225
     wind_enu: np.ndarray = field(default_factory=lambda: np.zeros(3))
 
@@ -88,6 +87,12 @@ class PhoenixConfig:
     max_thermal_dwell_s: float = 300.0  # Max time in thermal
     motor_cut_fraction: float = 0.9  # Fraction of power saved when motor off
     thermal_detect_margin_m: float = 1.0  # Thermal detection margin in meters
+    
+    # --- thermal gating & spacing (new) ---
+    healthy_distance_gate_m: float = 150.0   # healthy drones chase only within 150 m
+    low_distance_gate_m: float     = 1000.0  # low-battery drones may chase within 1 km
+    coex_spacing_m: float          = 25.0    # spacing between low-battery co-exploiters
+    peer_thermal_ttl_s: float      = 120.0   # keep peer thermal logs for 2 minutes
     
     # Control parameters
     V_cmd_min: float = 12.0

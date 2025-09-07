@@ -84,7 +84,7 @@ class EAGLEAgent:
         self.t = 0.0            # sim time (s)
         self.energy_wh = cfg.batt_capacity_wh
         self.throttle = 0.0
-        self.P_elec = cfg.p_avionics  # electrical power draw
+        self.P_elec = 0.0             # no avionics baseline
 
         # Navigation
         self.waypoints: List[np.ndarray] = []
@@ -212,7 +212,13 @@ class EAGLEAgent:
         
         # Cache of peer-broadcast thermals (keyed by thermal_id)
         self.peer_thermals: Dict[str, dict] = {}
-        self.peer_thermal_ttl_s = getattr(self.cfg, "peer_thermal_ttl_s", 120.0)  # seconds
+        # use cfg override for TTL if present
+        self.peer_thermal_ttl_s = getattr(self.cfg, "peer_thermal_ttl_s", 120.0)
+        
+        # distance gates & spacing (new)
+        self.healthy_distance_gate_m = getattr(cfg, "healthy_distance_gate_m", 150.0)
+        self.low_distance_gate_m     = getattr(cfg, "low_distance_gate_m", 1000.0)
+        self.coex_spacing_m          = getattr(cfg, "coex_spacing_m", 25.0)
 
         # ========================= Patrol handover (task-offer style) =========================
         # --- 1) state holder ---
@@ -238,6 +244,33 @@ class EAGLEAgent:
 
     def battery_pct(self) -> float:
         return 100.0 * self.energy_wh / max(self.cfg.batt_capacity_wh, 1e-6)
+
+    def _battery_band(self) -> str:
+        """Return 'CRITICAL' (<=10%), 'LOW' (10–50%], or 'HEALTHY' (>50%)."""
+        pct = float(self.battery_pct())
+        if pct <= self.battery_critical_pct:
+            return "CRITICAL"
+        if pct <= self.battery_low_pct:
+            return "LOW"
+        return "HEALTHY"
+
+    def _low_batt_peers_in_thermal(self, th) -> int:
+        """Count low-battery peers already circling this thermal (≈inside its radius)."""
+        c = np.array(th.center[:2], dtype=float)
+        r = float(getattr(th, "radius", 50.0))
+        count = 0
+        for aid, ps in (self.peer_states or {}).items():
+            if aid == self.uav_id:
+                continue
+            pos = ps.get("position")
+            if pos is None:
+                continue
+            d = float(np.linalg.norm(np.array(pos[:2], dtype=float) - c))
+            if d <= (r + self.coex_spacing_m):
+                batt = float(ps.get("battery_pct") or ps.get("battery_level") or 0.0)
+                if 10.0 < batt <= 50.0:
+                    count += 1
+        return count
 
     # ------------------------- State Transitions -------------------------
     def _can_transition(self, from_state: FlightState, to_state: FlightState) -> bool:
@@ -321,20 +354,42 @@ class EAGLEAgent:
             self.peer_thermals.pop(k, None)
 
     def _get_best_peer_thermal(self, t: float) -> Optional[Thermal]:
-        """Pick best peer-broadcast thermal by benefit; return as Thermal object."""
+        """Pick a peer-broadcast thermal if it passes band distance + benefit gates."""
         self._purge_expired_peer_thermals(t)
-        best_id, best_msg, best_B = None, None, -1e18
+
+        band = self._battery_band()
+        if band == "CRITICAL":
+            return None  # landing; ignore thermals
+
+        # distance gate by band
+        d_gate = self.healthy_distance_gate_m if band == "HEALTHY" else self.low_distance_gate_m
+
+        best_msg = None
+        best_B = -1e18
+
         for th_id, d in self.peer_thermals.items():
-            # Only within its live window
+            # live window
             t0 = float(d.get("spawn_time", -1e12)); t1 = float(d.get("end_time", 1e12))
             if not (t0 <= t < t1):
                 continue
-            B = float(self.calculate_thermal_benefit(d))  # works on dict payloads
-            if B > self.benefit_threshold and B > best_B:
-                best_id, best_msg, best_B = th_id, d, B
+
+            # distance to center
+            center = np.array(d.get("position", self.pos[:2]), dtype=float)
+            dist_m = float(np.linalg.norm(self.pos[:2] - center))
+            if dist_m > d_gate:
+                continue  # too far for my band
+
+            # benefit gate
+            B = float(self.calculate_thermal_benefit(d))
+            if B < float(self.benefit_threshold):
+                continue
+
+            if B > best_B:
+                best_B = B
+                best_msg = d
+
         if best_msg is None:
             return None
-        # Convert dict -> Thermal object for exploitation state machine
         return self._deserialize_task_payload("THERMAL", best_msg)
 
     def _transition_to_state(self, new_state: FlightState):
@@ -423,7 +478,19 @@ class EAGLEAgent:
                     self.flight_logger.thermal_inc_broadcast()
                     self.log.message(self.tnow, "THERMAL_DISCOVERED", {"thermal_id": th_key})
                     self._last_th_broadcast = self.t  # so periodic broadcasts resume after 3s
-                    self.detected_thermal_ids.add(th_key)
+                    
+                    # NEW: log detection once
+                    if th_key not in self.detected_thermal_ids and hasattr(self, "flight_logger"):
+                        self.detected_thermal_ids.add(th_key)
+                        self.flight_logger.thermal_detected(
+                            t=self.tnow, thermal_id=th_key,
+                            x=float(th.center[0]), y=float(th.center[1]),
+                            radius=float(getattr(th, "radius", 50.0)),
+                            base_height=float(getattr(th, "base_height", 0.0)),
+                            top_height=float(th.top_height),
+                            strength=float(getattr(th, "strength", 1.0)),
+                            source="self"
+                        )
                 except Exception:
                     pass
 
@@ -456,10 +523,11 @@ class EAGLEAgent:
             if hasattr(world, 'get_wind_at_position'):
                 _, _, vz = world.get_wind_at_position(self.pos)
                 self.cfg.wind_enu[:] = [0.0, 0.0, vz]
-            else:
-                # Fallback: just use updraft for vertical component
+            elif hasattr(world, 'get_updraft_at_position'):
                 vz = world.get_updraft_at_position(self.pos)
                 self.cfg.wind_enu[:] = [0.0, 0.0, vz]
+            else:
+                self.cfg.wind_enu[:] = [0.0, 0.0, 0.0]
 
         # Update mission log for Objective 1
         self._log_event_detections(self.current_events, t)
@@ -526,9 +594,9 @@ class EAGLEAgent:
         inbox = messages
         self._collect_handover_offers(inbox, t)
         for m in inbox:
-            if m.msg_type.name == "PATROL_HANDOVER_REQUEST":
+            if m.msg_type == MessageType.PATROL_HANDOVER_REQUEST:
                 self._maybe_volunteer_for_handover(m, t)
-            elif m.msg_type.name == "TASK_ASSIGN" and m.data.get("task_type") == "PATROL_HANDOVER":
+            elif m.msg_type == MessageType.TASK_ASSIGN and m.data.get("task_type") == "PATROL_HANDOVER":
                 self._on_patrol_assignment(m, t)
 
         # (c) close selection window deterministically
@@ -598,7 +666,7 @@ class EAGLEAgent:
         if not ctx:
             return
         for m in inbox_msgs:
-            if (m.msg_type.name == "TASK_ACCEPT"
+            if (m.msg_type == MessageType.TASK_ACCEPT
                 and m.data.get("task_type") == "PATROL_HANDOVER"
                 and m.data.get("task_id") == ctx["task_id"]):
                 aid = m.data.get("accepted_by", m.sender_id)
@@ -781,7 +849,7 @@ class EAGLEAgent:
         """Execute behavior based on current flight state."""
 
         # Critical battery check — simple timed landing and retire
-        if self.battery_pct() < self.battery_critical_pct:
+        if self.battery_pct() <= self.battery_critical_pct:  # <= matches _battery_band()
             if self.landing_started_at is None:
                 self._abort_current_task(t)                      # clear offers/tasks
                 self.landing_started_at = t
@@ -880,6 +948,9 @@ class EAGLEAgent:
             self._transition_to_state(FlightState.NOMINAL_PATROL)
             return
 
+        if self.event_center is None and self.assigned_event is not None:
+            self.event_center = np.array([self.assigned_event.cx, self.assigned_event.cy], dtype=float)
+
         cx, cy = float(self.event_center[0]), float(self.event_center[1])
         self._loiter_around_point(cx, cy, self.event_radius)
 
@@ -909,6 +980,18 @@ class EAGLEAgent:
             self._orbit_accum_angle = 0.0
             self._transition_to_state(FlightState.NOMINAL_PATROL)
 
+    def _exit_thermal_to(self, next_state: FlightState):
+        """Clean thermal exit with consistent logging and state cleanup."""
+        if self.current_thermal is not None:
+            th_key = self._thermal_key(self.current_thermal.center,
+                                       self.current_thermal.top_height,
+                                       self.current_thermal.radius)
+            P_ref = self._cruise_power(self.cfg.cruise_speed)
+            self.log.thermal_exit(self.tnow, self.pos[2], P_ref=P_ref)
+            self.flight_logger.thermal_exit(t=self.t, z=float(self.pos[2]), P_ref=float(P_ref))
+        self._open_thermal_offer_id = None
+        self._transition_to_state(next_state)
+
     def _handle_soaring_exploration(self, t: float):
         """Search for thermal opportunities."""
         if self.follow_plan_strict:
@@ -924,9 +1007,7 @@ class EAGLEAgent:
     def _handle_soaring_exploitation(self):
         """Motor-off circling in thermal."""
         if self.current_thermal is None:
-            # before each 'self._transition_to_state(...)' that exits exploitation:
-            self._open_thermal_offer_id = None
-            self._transition_to_state(FlightState.GLIDING)
+            self._exit_thermal_to(FlightState.GLIDING)
             return
 
         th = self.current_thermal
@@ -935,29 +1016,13 @@ class EAGLEAgent:
         if (elapsed > self.cfg.max_thermal_dwell_s or
             not th.active(self.t) or
             self.pos[2] >= min(self.cfg.altitude_max_soar_m, th.top_height)):
-            # Log thermal exit before transition
-            if self.current_thermal is not None:
-                th_key = self._thermal_key(self.current_thermal.center, self.current_thermal.top_height, self.current_thermal.radius)
-                P_ref = self._cruise_power(self.cfg.cruise_speed)
-                self.log.thermal_exit(self.tnow, self.pos[2], P_ref=P_ref)
-                self.flight_logger.thermal_exit(t=self.t, z=float(self.pos[2]), P_ref=float(P_ref))
-            # before each 'self._transition_to_state(...)' that exits exploitation:
-            self._open_thermal_offer_id = None
-            self._transition_to_state(FlightState.GLIDING)
+            self._exit_thermal_to(FlightState.GLIDING)
             return
 
         hp_event = self._check_for_high_priority_events(self.current_events, self.t)
         if hp_event:
             self.assigned_event = hp_event
-            # Log thermal exit before transition
-            if self.current_thermal is not None:
-                th_key = self._thermal_key(self.current_thermal.center, self.current_thermal.top_height, self.current_thermal.radius)
-                P_ref = self._cruise_power(self.cfg.cruise_speed)
-                self.log.thermal_exit(self.tnow, self.pos[2], P_ref=P_ref)
-                self.flight_logger.thermal_exit(t=self.t, z=float(self.pos[2]), P_ref=float(P_ref))
-            # before each 'self._transition_to_state(...)' that exits exploitation:
-            self._open_thermal_offer_id = None
-            self._transition_to_state(FlightState.EVENT_INVESTIGATION)
+            self._exit_thermal_to(FlightState.EVENT_INVESTIGATION)
             return
 
         if self.t - self._last_th_broadcast >= 3.0 and self.current_thermal:
@@ -980,38 +1045,38 @@ class EAGLEAgent:
 
         dist_xy = float(np.linalg.norm(self.pos[:2] - np.array(th.center)))
         alt_ok = (self.pos[2] >= getattr(th, "base_height", 0.0)) and (self.pos[2] <= th.top_height)
-        self._inside_thermal = (dist_xy <= th.radius) and alt_ok
 
-        # ... after setting self._inside_thermal
-        if self._inside_thermal and self._open_thermal_offer_id is None and self.current_thermal:
-            th = self.current_thermal
-            th_key = self._thermal_key(th.center, th.top_height, th.radius)
-            self._broadcast_task_offer(
-                task_id=th_key,
-                task_type="THERMAL",
-                payload=th,
-                tier_gate="__THERMAL__",            # ignored by responders for thermals
-                deadline_s=self.offer_deadline_default,
-                t=self.t
-            )
-            self.log.thermal_note_offer(issued=True)
-            self._open_thermal_offer_id = th_key
+        # pick commanded radius
+        r_cmd = 0.8 * th.radius
+        if self._battery_band() == "LOW":
+            k = self._low_batt_peers_in_thermal(th)
+            r_cmd = min(0.8 * th.radius + k * self.coex_spacing_m,
+                        th.radius + 3 * self.coex_spacing_m)
+
+        # consider "inside" if we're within the commanded ring (with small slack)
+        margin = max(2.0, 0.2 * self.coex_spacing_m)
+        self._inside_thermal = (dist_xy <= r_cmd + margin) and alt_ok
 
         if not self._inside_thermal:
+            # go to center, slow
             self._goto(th.center[0], th.center[1])
-            self.target_speed = max(self.cfg.min_speed, self.cfg.V_cmd_min)
+            self.target_speed = self.cfg.V_cmd_min
             self._fly_towards_target()
         else:
-            angle = elapsed * 0.1
-            radius = 0.8 * th.radius
-            target = np.array([th.center[0] + radius * math.cos(angle),
-                               th.center[1] + radius * math.sin(angle)])
-            vec = target - self.pos[:2]
-            if np.linalg.norm(vec) > 1.0:
-                self.target_heading = math.atan2(vec[0], vec[1])
-                self.psi = self.target_heading
-            self.V_h = self.cfg.min_speed
-            self.vz = 0.0  # updraft from world applies
+            # orbit follower: tangent + radial correction (smooth, no zig-zag)
+            c = np.array(th.center, dtype=float)
+            p = self.pos[:2]
+            vec = p - c
+            d = float(np.linalg.norm(vec)) + 1e-6
+            u_r = vec / d                          # radial out
+            u_t = np.array([-u_r[1], u_r[0]])      # CCW tangent
+            e_r = r_cmd - d                        # radial error (positive if inside)
+            k_r = 0.8 / max(r_cmd, 1.0)            # gentle pull to the ring
+            v_dir = u_t + k_r * e_r * u_r
+            self.target_heading = math.atan2(v_dir[0], v_dir[1])
+            self.psi = self.target_heading
+            self.V_h = self.cfg.V_cmd_min
+            self.vz = 0.0
 
     def _handle_gliding(self):
         """Motor-off descent to return to patrol."""
@@ -1056,17 +1121,15 @@ class EAGLEAgent:
             self.cmotor_J += float(self.P_elec) * dt
 
     def _update_power(self):
-        """Compute power draw based on flight state."""
+        """Compute electrical power: propulsion only, no avionics baseline."""
         if self.flight_state == FlightState.GLIDING:
             self.throttle = 0.0
             self.P_elec = 0.0
             return
-
         if self.flight_state == FlightState.SOARING_EXPLOITATION and self._inside_thermal:
             self.throttle = 0.0
             self.P_elec = 0.0
             return
-
         if self.V_h < 0.1:
             self.throttle = 0.0
             self.P_elec = 0.0
@@ -1078,11 +1141,11 @@ class EAGLEAgent:
         k   = self.cfg.induced_drag_k
         W   = self.cfg.mass * 9.81
         eta = max(self.cfg.prop_eta, 1e-3)
-        V = max(self.V_h, 0.1)
-        q = 0.5 * rho * V**2
+        V   = max(self.V_h, 0.1)
+        q   = 0.5 * rho * V**2
 
-        D_par = q * S * CD0
-        D_ind = k * W**2 / (q * S)
+        D_par  = q * S * CD0
+        D_ind  = k * W**2 / (q * S)
         P_aero = (D_par + D_ind) * V
         self.P_elec = P_aero / eta
 
@@ -1568,6 +1631,21 @@ class EAGLEAgent:
                 continue
 
             self.detected_thermal_ids.add(th_key)
+
+            # NEW: persist coordinates + meta for future database use
+            if hasattr(self, "flight_logger"):
+                self.flight_logger.thermal_detected(
+                    t=t,
+                    thermal_id=th_key,
+                    x=float(th.center[0]),
+                    y=float(th.center[1]),
+                    radius=float(getattr(th, "radius", 50.0)),
+                    base_height=float(getattr(th, "base_height", 0.0)),
+                    top_height=float(getattr(th, "top_height", self.pos[2] + 50.0)),
+                    strength=float(getattr(th, "strength", 1.0)),
+                    source="self"
+                )
+
             # Share it once when actually experiencing the thermal
             self.comm.broadcast(self.uav_id, MessageType.THERMAL_DISCOVERED, {
                 "thermal_id": th_key,
@@ -1602,9 +1680,14 @@ class EAGLEAgent:
     def _handle_task_offer_msg(self, msg: Message):
         """Peer receives an offer; compute metric and accept once if eligible."""
         data = msg.data
+
+        # Ignore thermal offers entirely (thermals are not assignable tasks)
+        if data.get("task_type") == "THERMAL":
+            return
+
         task_id = data["task_id"]
 
-        # Avoid re-processing same offer (cache minimal shell so we can adopt if assigned)
+        # Cache the offer shell if first time we see it
         if task_id not in self.active_offers:
             payload = self._deserialize_task_payload(data["task_type"], data.get("payload", {}))
             self.active_offers[task_id] = TaskOffer(
@@ -1617,34 +1700,22 @@ class EAGLEAgent:
 
         offer = self.active_offers[task_id]
 
-        if offer.task_type == "THERMAL":
-            # Thermal acceptance rule: accept if low battery, regardless of current state
-            if self.battery_pct() >= self.battery_low_pct:
-                return
-        else:
-            # EVENT path keeps the tier gate
-            tier = self.get_tier()
-            if tier is None or tier.value != offer.tier_gate:
-                return
+        # Only EVENT offers are eligible
+        tier = self.get_tier()
+        if tier is None or tier.value != offer.tier_gate:
+            return
 
-        # Compute metric
-        if offer.task_type == "EVENT":
-            metric = self.calculate_investigation_cost(offer.payload)  # lower is better
-            feasible = (self.energy_wh*3600.0 - metric) >= getattr(self.cfg, "battery_reserve_J", 0.0)
-        else:  # "THERMAL"
-            metric = self.calculate_thermal_benefit(offer.payload)     # higher is better
-            feasible = metric > self.benefit_threshold
-
+        metric = self.calculate_investigation_cost(offer.payload)  # lower is better
+        feasible = (self.energy_wh*3600.0 - metric) >= getattr(self.cfg, "battery_reserve_J", 0.0)
         if not feasible:
             return
 
         # Accept once
-        tier = self.get_tier()  # Get tier for both types
         self.comm.broadcast(self.uav_id, MessageType.TASK_ACCEPT, {
             "task_id": task_id,
             "agent_id": self.uav_id,
             "metric": float(metric),
-            "tier": tier.value if tier else "unknown",          # no LOW_BATTERY default
+            "tier": tier.value,
             "timestamp": self.tnow
         })
 
@@ -1665,38 +1736,28 @@ class EAGLEAgent:
 
     def _handle_task_assign_msg(self, msg: Message):
         """Everyone learns who was assigned; assignee adopts."""
-        data = msg.data
-        task_id = data["task_id"]
-        assignee = data.get("assignee")
+        d = msg.data
+        task_id = d["task_id"]
+        assignee = d.get("assignee")
+        # hard ignore any thermal assignment messages
+        if d.get("task_type") == "THERMAL":
+            return
+
         offer = self.active_offers.get(task_id)
         if offer:
-            offer.resolved = True
-            offer.assignee = assignee
+            offer.resolved, offer.assignee = True, assignee
+        elif assignee == self.uav_id:
+            # reconstruct minimal EVENT offer so we can adopt
+            payload = self._deserialize_task_payload(d.get("task_type","EVENT"), d.get("payload", {}))
+            offer = TaskOffer(task_id=task_id, task_type="EVENT", payload=payload,
+                              initiator_id=msg.sender_id, start_time=self.tnow,
+                              deadline_s=0.0, tier_gate=self.offer_tier_sequence[0],
+                              accepts=[], resolved=True, assignee=assignee)
 
-        if assignee == self.uav_id:
-            # adopt task locally
-            if offer is None:
-                # reconstruct minimal payload from message if needed
-                pass
-            if offer and offer.task_type == "THERMAL":
-                self.log.thermal_note_offer(won=True)
+        if assignee == self.uav_id and offer:
             self._adopt_assignment(offer)
-        else:
-            # back-off if thermal assigned to someone else
-            if offer and offer.task_type == "THERMAL" and assignee != self.uav_id:
-                if self.current_thermal is not None:
-                    curr_key = self._thermal_key(self.current_thermal.center,
-                                                 self.current_thermal.top_height,
-                                                 self.current_thermal.radius)
-                    if curr_key == task_id and self.flight_state == FlightState.SOARING_EXPLOITATION:
-                        self._open_thermal_offer_id = None
-                        self._transition_to_state(FlightState.GLIDING)
 
-        # cleanup local record after resolution
-        if offer:
-            # Also clear the flag if it matches
-            if offer and offer.task_type == "THERMAL" and self._open_thermal_offer_id == task_id:
-                self._open_thermal_offer_id = None
+        if task_id in self.active_offers:
             del self.active_offers[task_id]
 
     def _handle_task_cancel_msg(self, msg: Message):
@@ -1716,11 +1777,12 @@ class EAGLEAgent:
     def _update_peer_state(self, msg: Message):
         """Update peer state information."""
         peer_id = msg.sender_id
+        d = msg.data or {}
         self.peer_states[peer_id] = {
-            "position": msg.data.get("position"),
-            "battery_pct": msg.data.get("battery_pct") or msg.data.get("battery_level"),
-            "tier": msg.data.get("tier") or msg.data.get("tier_status"),
-            "mode": msg.data.get("mode") or msg.data.get("state"),
+            "position": d.get("position"),
+            "battery_pct": d.get("battery_pct") or d.get("battery_level"),
+            "tier": d.get("tier") or d.get("tier_status"),
+            "mode": d.get("mode") or d.get("state"),
             "timestamp": msg.timestamp
         }
 
@@ -1745,8 +1807,12 @@ class EAGLEAgent:
                 else:
                     agent_id, metric, _ = max(offer.accepts, key=lambda r: (r[1], r[0]))
                 offer.assignee, offer.resolved = agent_id, True
-                self.comm.broadcast(self.uav_id, MessageType.TASK_ASSIGN,
-                                    {"task_id": task_id, "assignee": agent_id}, priority=1)
+                self.comm.broadcast(self.uav_id, MessageType.TASK_ASSIGN, {
+                    "task_id": task_id,
+                    "task_type": offer.task_type,
+                    "assignee": agent_id,
+                    "payload": self._serialize_task_payload(offer.payload)
+                }, priority=1)
 
                 # adopt if winner is self
                 if agent_id == self.uav_id:
@@ -1783,16 +1849,24 @@ class EAGLEAgent:
                             offer.resolved = True
                             self._is_fallback = True
                             offer.assignee = self.uav_id
-                            self.comm.broadcast(self.uav_id, MessageType.TASK_ASSIGN,
-                                                {"task_id": task_id, "assignee": self.uav_id}, priority=1)
+                            self.comm.broadcast(self.uav_id, MessageType.TASK_ASSIGN, {
+                                "task_id": task_id,
+                                "task_type": offer.task_type,
+                                "assignee": self.uav_id,
+                                "payload": self._serialize_task_payload(offer.payload)
+                            }, priority=1)
                             self._adopt_assignment(offer)
                     except ValueError:
                         # defensive: treat as no more tiers
                         offer.resolved = True
                         self._is_fallback = True
                         offer.assignee = self.uav_id
-                        self.comm.broadcast(self.uav_id, MessageType.TASK_ASSIGN,
-                                            {"task_id": task_id, "assignee": self.uav_id}, priority=1)
+                        self.comm.broadcast(self.uav_id, MessageType.TASK_ASSIGN, {
+                            "task_id": task_id,
+                            "task_type": offer.task_type,
+                            "assignee": self.uav_id,
+                            "payload": self._serialize_task_payload(offer.payload)
+                        }, priority=1)
                         self._adopt_assignment(offer)
                 else:
                     # THERMAL: no tier relaxation. No acceptors ⇒ keep exploiting.
@@ -1869,9 +1943,10 @@ class EAGLEAgent:
                 "agent_id": self.uav_id,
                 "position": self.pos.tolist(),
                 "battery_level": float(self.battery_pct()),
+                "battery_pct": float(self.battery_pct()),  # added for peers that read this key
                 "flight_state": self.flight_state.value,
                 "current_task": self.current_event.id if self.current_event else "",
-                "health_status": "OK" if self.battery_pct() >= self.battery_critical_pct else "CRITICAL",
+                "health_status": "OK" if self.battery_pct() > self.battery_critical_pct else "CRITICAL",
                 "tier_status": tier_str,
                 "FEnergy_J": self.compute_FEnergy(),
                 "J_value": self.mission_value_J(),
@@ -2153,7 +2228,8 @@ class EAGLEAgent:
 
     def spawn_in_air_at_wp0_start_wp1(self):
         """Spawn UAV in the air at WP0 and set heading towards WP1."""
-        assert self.waypoints
+        if not self.waypoints:
+            return
         x0, y0, z0 = self.waypoints[0]
         alt = float(z0) if z0 is not None else 400.0
 
