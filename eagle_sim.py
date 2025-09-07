@@ -771,7 +771,7 @@ if __name__ == "__main__":
     sim = EAGLESimulation(
         num_agents=None,
         dt=1.0,
-        enable_visualization=True,  # Enable visualization
+        enable_visualization=False,  # Enable visualization
         max_wall_clock_hours=None
     )
     try:

@@ -1,0 +1,10374 @@
+{
+  "ahuntsic_cartierville__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 81.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 98.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 510.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 527.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 816.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 833.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 874.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 891.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1084.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1548.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1737.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2564.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2580.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2581.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3172.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3244.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3261.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3298.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3369.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3385.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3386.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3421.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3437.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3438.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4107.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4108.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4124.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4146.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4163.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4180.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4197.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4207.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4224.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4225.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4242.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4301.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4438.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4573.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4590.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4841.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4858.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5012.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5029.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5080.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5097.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5201.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5218.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5518.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5535.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5555.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5634.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5650.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5651.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7116.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7117.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7133.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7251.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7950.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7999.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8016.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8025.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8042.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8290.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8307.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8338.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8355.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8359.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8379.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8395.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8396.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8434.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8450.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8451.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8480.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8496.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8497.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8640.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8656.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8657.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8940.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9034.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9051.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9063.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9080.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9087.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9104.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9181.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9198.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9283.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9300.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9308.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9311.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9328.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9329.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9336.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9352.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9353.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9427.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9443.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9444.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9448.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9465.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9466.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10096.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10112.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10384.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10401.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10446.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10463.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10589.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10606.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11205.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11722.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11796.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 13077.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13085.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 13216.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13464.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13481.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13603.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13620.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13645.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13662.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13703.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13720.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13750.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13767.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13796.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13813.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13840.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "ahuntsic_cartierville__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 543.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 560.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 703.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 720.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1295.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1312.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1409.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1426.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1610.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1627.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1932.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1949.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2303.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2320.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2361.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2378.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2829.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2846.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2856.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2873.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3515.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3532.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3579.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3919.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3944.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3964.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4051.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4116.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4132.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4133.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4980.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5107.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5124.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5127.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5144.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5439.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6982.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7093.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7110.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7252.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7574.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7590.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7591.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7937.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7966.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7983.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8048.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8065.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8154.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9187.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9268.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9316.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9332.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9333.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10272.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10372.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10389.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10394.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10411.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10421.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10438.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10439.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10456.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10569.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10586.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10727.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10744.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10896.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10913.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10914.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10931.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11059.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11062.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11076.0,
+      "from": "INVEST",
+      "to": "LAND"
+    }
+  ],
+  "le_plateau_mont_royal__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 331.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 348.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 540.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 557.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 608.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 669.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 685.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 686.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 831.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 847.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 848.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 898.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 914.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 915.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 992.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1008.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1009.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1545.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1570.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1646.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1662.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1663.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2371.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2470.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2487.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2492.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2509.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2528.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2545.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2546.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2563.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2564.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2581.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2603.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2625.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2641.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2642.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2643.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2660.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2664.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2678.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2694.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2695.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2712.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2728.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2729.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2730.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2747.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2751.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2762.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2778.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2779.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2803.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2819.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2820.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3042.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3058.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3059.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3154.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3155.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3171.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3271.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3288.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3290.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3399.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3415.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3416.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4681.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4697.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4698.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4699.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4716.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4717.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4798.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4814.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4815.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5008.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5024.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5025.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5251.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5261.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5278.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5364.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5381.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5383.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5400.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5424.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5441.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5449.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5466.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5467.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5484.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5495.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5512.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5538.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5555.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5561.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5578.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5639.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5697.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5713.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5714.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6454.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6470.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6471.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6802.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6818.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6819.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6822.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6839.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6840.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6862.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6878.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6879.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6880.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6897.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6898.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7028.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7029.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7045.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7102.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8078.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8079.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8095.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8096.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8113.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8114.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8131.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8166.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8183.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8212.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8229.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8261.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8416.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8417.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8433.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8504.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8521.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8715.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8732.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8737.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8754.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8831.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8848.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9082.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9099.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9100.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9117.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9141.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9158.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9165.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9182.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9310.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9327.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9391.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9408.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9569.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9586.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9905.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9922.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9934.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9951.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9971.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9988.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10008.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10025.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10199.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10216.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10231.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10248.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10259.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10276.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10395.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10485.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10501.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10502.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10640.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10656.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10657.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10845.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10861.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10862.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11437.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11453.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11454.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11455.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11472.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11473.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11762.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11763.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11779.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11780.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11797.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11798.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11815.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11905.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11922.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11939.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11956.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12116.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12133.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12274.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12291.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12293.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12310.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12313.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12330.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12350.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12367.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12373.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12390.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12406.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12423.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12442.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12459.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12460.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12477.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12478.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12495.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12516.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12536.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12552.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12553.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12580.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12596.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12597.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12615.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12631.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12632.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12644.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12660.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12661.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12750.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12766.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12767.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12962.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12978.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12979.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 13287.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13339.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13356.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13373.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13390.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13417.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13434.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13466.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 13582.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13598.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13599.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 13624.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13640.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13641.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 14478.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 14494.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 14495.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 14803.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 14916.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 14933.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 14949.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 15063.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 15084.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 15101.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 15168.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 15215.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 15231.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 15232.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 15259.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 15275.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 15276.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 15641.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 15657.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 15658.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 15672.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 15688.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 15689.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 15808.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 15847.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 15849.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 15866.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 15867.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 16030.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 16046.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 16047.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 16189.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 16190.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 16206.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 16260.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 16277.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 16288.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 16305.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 16329.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 16346.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 16426.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 16443.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 16456.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 16473.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 16474.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 16491.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 16563.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 16580.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 16582.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "le_plateau_mont_royal__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 800.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 817.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1037.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1054.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1126.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1143.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1147.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1164.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1214.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1231.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1233.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1250.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1269.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1286.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1501.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1518.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1541.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1559.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1575.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1576.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1679.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1712.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1729.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1990.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2007.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2077.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2094.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2301.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2318.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2352.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2369.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2370.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2387.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2416.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2433.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2664.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2681.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2716.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2733.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2749.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2766.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2767.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2784.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2868.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2885.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2930.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2947.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3108.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3125.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3224.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3241.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3289.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4707.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4708.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4724.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4725.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4742.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4743.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4760.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4761.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5008.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5024.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5025.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5082.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5098.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5099.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5215.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5320.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5337.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5344.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5361.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5379.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5396.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5398.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5415.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5421.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5438.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5439.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5498.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5514.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5515.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5599.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5615.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5616.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6609.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6610.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6626.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6627.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6644.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6645.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6662.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6663.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6680.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6681.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6698.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6699.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6716.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6731.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6748.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6760.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6777.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6791.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6827.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6843.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6844.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6890.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6906.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6907.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6941.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6957.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6958.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6959.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6976.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6977.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7601.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7617.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7618.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7710.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7711.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7774.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7790.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7791.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7855.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7871.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7872.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7986.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8034.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8051.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8197.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8214.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8328.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8372.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8388.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8389.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8439.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8455.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8456.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8512.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8530.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8547.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8697.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8714.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8770.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8787.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8990.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9010.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9026.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9027.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9085.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9101.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9102.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9116.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9132.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9133.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9342.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9358.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9359.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9749.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9751.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9816.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9832.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9833.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9968.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9984.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9985.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10010.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10023.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10040.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10043.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10060.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10076.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10093.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10124.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10141.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10142.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10159.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10313.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10330.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10435.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10452.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10466.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10483.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10484.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10485.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10502.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10717.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10734.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10816.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10833.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10917.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10934.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11015.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "le_plateau_mont_royal__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 540.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 557.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 660.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 677.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 791.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 808.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1200.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1308.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1324.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1325.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1440.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1456.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1457.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1491.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1731.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1748.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1755.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1772.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1978.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1995.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2509.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2526.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3099.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3116.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3180.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3197.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3214.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3231.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3308.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3325.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3488.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3525.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3542.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3543.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3560.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3561.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3965.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3966.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3982.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3985.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4020.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4037.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4038.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4068.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4084.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4085.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4276.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4354.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4371.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4457.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4474.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4697.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4714.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4845.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4862.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4914.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4933.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4949.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4950.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5110.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5147.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5164.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5191.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5208.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5265.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5282.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5469.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5486.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5505.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5522.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5575.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5592.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5671.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5688.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5727.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5791.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5807.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5808.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5835.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5851.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5852.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6554.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6632.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6649.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6705.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6722.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6723.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6727.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6744.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6745.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6874.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6890.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6891.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6956.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6972.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6973.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8203.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8204.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8220.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8221.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8238.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8576.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8792.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8808.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8809.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9195.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9211.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9212.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9282.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9298.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9299.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9429.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9445.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9446.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10024.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10026.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10043.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10312.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "rosemont_la_petite_patrie__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 267.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 284.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 574.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 591.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 758.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 775.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1317.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1334.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1703.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2276.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2292.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2293.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2515.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2516.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2532.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2981.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2998.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3047.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3064.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3089.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3106.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3127.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3172.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3188.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3189.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3190.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3207.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3211.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3996.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3997.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4013.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4034.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4051.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4457.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4474.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4697.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4714.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5102.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5119.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5133.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5150.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5377.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5394.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5584.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5648.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5664.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5665.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5671.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5688.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5689.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6564.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6730.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6747.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6794.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6851.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6867.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6868.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6891.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6907.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6908.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6922.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6938.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6939.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6953.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6969.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6970.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6971.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6988.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6989.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7006.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7007.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7036.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7052.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7053.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7099.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7115.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7116.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8253.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8340.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8357.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8690.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8760.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8776.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8777.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8792.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8808.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8809.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8854.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8870.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8871.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8933.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8949.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8950.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9189.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9205.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9206.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9282.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9298.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9299.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9993.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10009.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10561.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10629.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10645.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10646.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10722.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10738.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10739.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10754.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10770.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10771.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10839.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10855.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10856.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11195.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11225.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "rosemont_la_petite_patrie__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 305.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 322.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 490.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 507.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 975.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 992.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1056.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1073.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1267.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1284.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1285.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1302.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1535.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1552.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1590.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1607.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1612.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1629.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1632.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1649.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1667.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1684.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1725.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1742.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1800.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1817.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1831.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1848.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1849.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1866.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1938.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1955.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2096.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2113.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2294.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2311.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2317.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2334.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2621.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2638.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2654.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2671.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2694.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2725.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2741.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2742.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3047.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3063.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3064.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3095.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3111.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3112.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3982.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3998.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3999.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4000.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4017.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4018.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4043.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4059.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4060.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4076.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4092.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4093.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4279.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4302.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4319.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4320.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4337.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4343.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4360.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4361.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4378.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4395.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4412.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4413.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4430.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4436.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4453.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4465.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4482.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4483.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4500.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4501.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4518.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4530.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4547.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4554.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4571.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4584.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4601.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4602.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4619.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4633.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4650.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4931.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5627.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5643.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5644.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5777.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5793.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5794.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6093.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6110.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6358.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6420.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6437.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6496.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6513.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6534.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6551.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6568.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6585.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6741.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7054.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7070.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7071.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7289.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7305.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7306.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7712.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7881.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7926.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7942.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7943.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7965.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7981.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7982.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8602.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8618.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8619.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8847.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8848.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8864.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8865.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8882.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8883.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8900.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8901.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8918.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8919.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8935.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8951.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8952.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8977.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8993.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8994.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9025.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9041.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9042.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9105.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9121.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9122.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9282.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9298.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9299.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9946.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9962.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9982.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9999.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10000.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10017.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10018.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10035.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10064.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10081.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10085.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10102.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10109.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10126.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10142.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10159.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10166.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10183.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10232.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10249.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10250.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10267.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10325.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10356.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10373.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10374.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10599.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10615.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10616.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10722.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10738.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10739.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11214.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11348.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11365.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11374.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11682.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11842.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11859.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11862.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11879.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11926.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11943.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11973.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11990.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12002.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12003.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12020.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12021.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12050.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12066.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12067.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12090.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12106.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12107.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12130.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12146.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12147.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12165.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12181.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12182.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12183.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12200.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12201.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12215.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12231.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12232.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12279.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12295.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12296.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12458.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12474.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12475.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12644.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12660.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12661.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12719.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12735.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12736.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12962.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12978.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12979.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 13293.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13325.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13342.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13343.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13360.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13374.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13391.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13392.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13409.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13410.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13427.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13498.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13515.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13517.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13534.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13537.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13554.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13555.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13572.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13596.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13613.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13640.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13657.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13679.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13696.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13764.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13781.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13783.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13800.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13809.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13826.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13842.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13859.0,
+      "from": "INVEST",
+      "to": "LAND"
+    }
+  ],
+  "rosemont_la_petite_patrie__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 470.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 942.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 958.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 959.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1093.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1109.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1110.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1270.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1286.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1287.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1364.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1429.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1446.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1487.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1504.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1566.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1583.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1598.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1615.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1618.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1635.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1697.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1714.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1760.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1777.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1783.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1800.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1890.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1907.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1921.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1938.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1973.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1990.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2017.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2034.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2082.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2099.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2214.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2231.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2374.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2391.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2416.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2433.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2500.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2517.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2554.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2571.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2585.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2602.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2607.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2624.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2634.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2651.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2657.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2674.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2713.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2730.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2741.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2758.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2775.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2792.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2839.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2856.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2863.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2880.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2897.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2914.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2924.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2941.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3128.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3145.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3174.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3191.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3215.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3369.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3385.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3386.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3629.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3653.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3683.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3699.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3700.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3733.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3749.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3750.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5057.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5178.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5195.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5272.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5289.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5303.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5320.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5333.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5350.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5363.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5380.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5381.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5398.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5416.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5433.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5454.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5471.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5475.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5492.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5514.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5531.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5541.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5558.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5570.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5587.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5595.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5612.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5627.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5644.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6021.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6038.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6146.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6163.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6223.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6240.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6278.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6295.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6317.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6334.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6342.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6359.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6390.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6407.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6413.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6430.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6446.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6463.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6469.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6486.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6503.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6520.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6537.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6554.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6617.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6634.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6648.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6665.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7080.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7169.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7185.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7186.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7187.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7204.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7205.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7775.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7793.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7810.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7849.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7866.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7881.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7898.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7985.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8002.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8028.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8045.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8112.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8129.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8130.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8147.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8159.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8176.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8180.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8197.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8278.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8298.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8314.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8315.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8351.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8367.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8368.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8533.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8549.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8550.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8608.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8669.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8686.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8690.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8707.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8762.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8779.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8814.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9902.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10227.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10244.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10306.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10353.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10369.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10370.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10403.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10419.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10420.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10421.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10438.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10439.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10562.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10578.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10579.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10746.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10762.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10763.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11213.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11226.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11243.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11244.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11261.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11275.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11292.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11314.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11331.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11336.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11353.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11354.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11371.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11386.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11403.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11407.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11424.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11425.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11439.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11455.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11456.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11491.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11507.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11508.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11509.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11526.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11527.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11840.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11846.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u1": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 156.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 173.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 467.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 484.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 524.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 541.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 949.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 966.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 967.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 984.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1088.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1105.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1274.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1291.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1399.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1416.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1465.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1482.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1497.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1514.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1771.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1788.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1811.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1828.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1890.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1907.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1963.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1980.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2025.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2042.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2312.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2329.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2873.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2890.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2907.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2924.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2958.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2975.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3203.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3220.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3413.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3430.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3574.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3591.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3674.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3691.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3748.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3940.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3956.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3957.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4034.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4050.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4051.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4396.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4398.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4415.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4545.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4562.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4563.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4580.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4581.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4598.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4608.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4625.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4646.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5510.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5568.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5585.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5596.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5597.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5614.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5625.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5642.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5644.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5661.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5726.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5743.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5758.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5775.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5881.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5899.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5915.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5916.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5934.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5950.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5952.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5969.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5984.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6001.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6034.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6051.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6074.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6091.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6193.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6210.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6315.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6332.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6439.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6456.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6610.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6665.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6712.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6729.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6752.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6769.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7171.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7188.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7317.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7338.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7355.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7356.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7361.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7378.0,
+      "from": "INVEST",
+      "to": "LAND"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u2": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 94.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 111.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 196.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 213.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 225.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 242.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 364.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1230.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1246.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1247.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1550.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1566.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1567.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1808.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1824.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1825.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1978.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1979.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1995.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1996.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2013.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2014.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2031.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2032.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2049.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2086.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2103.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2122.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2139.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2156.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2173.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2193.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2210.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2555.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2572.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2647.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2664.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2790.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2807.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2888.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2905.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2906.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2923.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2962.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2979.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2980.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2997.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3007.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3047.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3063.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3064.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3297.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3439.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3456.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3483.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3500.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3502.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3519.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3683.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3700.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3724.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3741.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3742.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 3769.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3785.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3786.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 4552.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4553.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4569.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4579.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4596.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4707.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4724.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4740.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4757.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4758.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4775.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4861.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4878.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4886.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4903.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4918.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4935.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4950.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4967.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4992.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5009.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5010.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5027.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5069.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5441.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5517.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5534.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5589.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5630.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5646.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5647.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5713.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5729.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5730.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7117.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7118.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7134.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7151.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7168.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7170.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7209.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7225.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7226.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7252.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7268.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7269.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7335.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7351.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7352.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7469.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7485.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7486.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7749.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7750.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7766.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7784.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7801.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7839.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7856.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7862.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7879.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7885.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7902.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7920.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7937.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7938.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7955.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7962.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7979.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8077.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8094.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8127.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8144.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8230.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8247.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8255.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8272.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8307.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8324.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8325.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8342.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8372.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8389.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8411.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8417.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8433.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8434.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8758.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8774.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8791.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8961.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8977.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8978.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8979.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8996.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8997.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9684.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9700.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9701.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9849.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9850.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9866.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9950.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9967.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9968.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9985.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10038.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10055.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10056.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10073.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10092.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10109.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10123.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10140.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10231.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10248.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10253.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10270.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10482.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10499.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10530.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10595.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10611.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10612.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10774.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10790.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10791.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10793.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10810.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10811.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11041.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11057.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11058.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11091.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11107.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11108.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11109.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11126.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11127.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11156.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11172.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11173.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11400.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11416.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11417.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11471.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11472.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11511.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11527.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11528.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11543.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11559.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11560.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11561.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11578.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11579.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11589.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11605.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11606.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11625.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11641.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11642.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11691.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11707.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11708.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11837.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11838.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11854.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11870.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11887.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12095.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12112.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12134.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12238.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12254.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12255.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12256.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12273.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12274.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12578.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12581.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12598.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12608.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12625.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12633.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12650.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12652.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12669.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12680.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12697.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12720.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12737.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12738.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12755.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12757.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12774.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12807.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12824.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12900.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12917.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12922.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12939.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12969.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12986.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13008.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13025.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13041.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13058.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13067.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13084.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13207.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13224.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13238.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 13255.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13553.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 13636.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 13653.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 14836.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 14840.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 14857.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 14869.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 14886.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 14889.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 14906.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 14956.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 14973.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 15085.0,
+      "from": "PATROL",
+      "to": "LAND"
+    }
+  ],
+  "villeray_saint_michel_parc_extension__u3": [
+    {
+      "time_s": 0.0,
+      "from": null,
+      "to": "PATROL"
+    },
+    {
+      "time_s": 114.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 666.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 726.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 743.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 882.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1051.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1067.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1068.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1069.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1086.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1087.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1104.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1120.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1121.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1146.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1162.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1163.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1178.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1194.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1195.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1590.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1606.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1607.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 1862.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 1878.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 1879.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2184.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2200.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2201.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2279.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2295.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2296.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 2350.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2351.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2367.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2377.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2394.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2396.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2413.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2414.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2431.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2522.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2539.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2613.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2630.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2653.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2670.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2709.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2726.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 2897.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 2914.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3087.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3104.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3530.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3547.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3689.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3706.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3815.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3832.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3898.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 3915.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 3983.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4000.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4001.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4018.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4096.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 4113.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 4658.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 5422.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5448.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5465.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5620.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5637.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5837.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5854.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5918.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5935.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5959.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 5976.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 5977.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 6091.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 6107.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 6108.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 7103.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7104.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7120.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7253.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7270.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7279.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7296.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7358.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7375.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7377.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7394.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7506.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7523.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7624.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7641.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7705.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7722.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7736.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7753.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7754.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7771.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7812.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7829.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7855.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7872.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7908.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7925.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7935.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7952.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 7969.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 7986.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8000.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8017.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8022.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8039.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8067.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8084.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8130.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8147.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8171.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8188.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8193.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8210.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8211.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8228.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8248.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8265.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8280.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8297.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8358.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8369.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8385.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8386.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8399.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8415.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8416.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 8461.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 8477.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 8478.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9013.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9029.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9030.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9723.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9739.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9740.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 9904.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9922.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9939.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9953.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9970.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 9979.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 9996.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10001.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10018.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10071.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10088.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10105.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10122.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10126.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10143.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10154.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10171.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10272.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10289.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10361.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10378.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10382.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10399.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10401.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10418.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10557.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10810.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10826.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10827.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10980.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 10996.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 10997.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 10999.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11016.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11017.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11117.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11133.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11134.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11156.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11172.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11173.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11196.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11212.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11213.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11400.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11416.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11417.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11471.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11737.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11801.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11817.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11818.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 11819.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 11836.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 11837.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12011.0,
+      "from": "THERMAL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12027.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12028.0,
+      "from": "PATROL",
+      "to": "THERMAL"
+    },
+    {
+      "time_s": 12593.0,
+      "from": "THERMAL",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12594.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12610.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12614.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12631.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12634.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12651.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12659.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12676.0,
+      "from": "INVEST",
+      "to": "PATROL"
+    },
+    {
+      "time_s": 12677.0,
+      "from": "PATROL",
+      "to": "INVEST"
+    },
+    {
+      "time_s": 12693.0,
+      "from": "INVEST",
+      "to": "LAND"
+    }
+  ]
+}
