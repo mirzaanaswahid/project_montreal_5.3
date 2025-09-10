@@ -5,7 +5,7 @@ import numpy as np
 import unicodedata
 import math
 
-GEOJSON_PATH = "limites-administratives-agglomeration-nad83.geojson"
+GEOJSON_PATH = "data/limites-administratives-agglomeration-nad83.geojson"
 UTM_CRS = "EPSG:32618"
 
 # Probabilistic thermal map file paths
@@ -27,6 +27,27 @@ PROBMAP_JITTER_SIGMA_M = 100.0     # small offset so it's not on exact cell cent
 pm_meta  = "probmap_out/probability_map_metadata.json"
 pm_prob  = "probmap_out/conditional_probability_map.npy"
 pm_lc    = "path/to/your/land_cover.tif"
+
+# ============= Centralized File Paths =============
+# Asset paths
+ASSETS_DIR = "assets"
+IMAGES_DIR = f"{ASSETS_DIR}/images"
+WAYPOINTS_DIR = f"{ASSETS_DIR}/waypoints"
+
+# Data paths
+DATA_DIR = "data"
+
+# Config paths
+CONFIG_DIR = "config"
+
+# Specific file paths
+WAYPOINTS_PLANNING_PATH = f"{WAYPOINTS_DIR}/waypoints_planning.json"
+WAYPOINTS_WGS84_PATH = f"{WAYPOINTS_DIR}/waypoints_wgs84.json"
+WAYPOINTS_AGENT_TEMPLATE = f"{WAYPOINTS_DIR}/waypoints_agent__{{uav_id}}.json"
+COVERAGE_PLOT_PATH = f"{IMAGES_DIR}/coverage.png"
+EAGLE_COMMS_CONFIG = f"{CONFIG_DIR}/eagle_comms.json"
+MODE_TRANSITIONS_CONFIG = f"{CONFIG_DIR}/mode_transitions.json"
+UAV_PATH_SUMMARY_CSV = f"{DATA_DIR}/uav_path_summary.csv"
 
 # ============================ Shared Utilities ============================
 def normalize_region_key(s: str) -> str:
@@ -127,10 +148,10 @@ class PhoenixConfig:
     thermal_conf_min: float = 0.6  # min confidence to engage
     
     # Probability map configuration - Updated to match your files directory
-    probmap_meta_path: str = "C:/code/codev4.0/project_montreal_v4.0/project_montreal_v4.0/files/probability_map_metadata.json"
-    probmap_prob_path: str = "C:/code/codev4.0/project_montreal_v4.0/project_montreal_v4.0/files/conditional_probability_map.npy"
-    probmap_avg_npz_path: str = "C:/code/codev4.0/project_montreal_v4.0/project_montreal_v4.0/files/average_thermal_metrics.npz"
-    probmap_lc_raster_path: str = "C:/code/codev4.0/project_montreal_v4.0/project_montreal_v4.0/files/landcover-2020-classification.tif"
+    probmap_meta_path: str = "files/probability_map_metadata.json"
+    probmap_prob_path: str = "files/conditional_probability_map.npy"
+    probmap_avg_npz_path: str = "files/average_thermal_metrics.npz"
+    probmap_lc_raster_path: str = "files/landcover-2020-classification.tif"
 
     # Sensor configuration
     sensor_slant_max_m: float = 1000.0

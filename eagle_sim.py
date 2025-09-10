@@ -28,9 +28,11 @@ from config import (
     PROBMAP_META_PATH,
     PROBMAP_PROB_PATH,
     PROBMAP_LC_RASTER,
+    WAYPOINTS_PLANNING_PATH,
+    WAYPOINTS_AGENT_TEMPLATE,
 )
 from probmap.online import ProbMapRuntime, ProbabilisticThermalMap
-from probmap import ProbabilisticThermalMap, ProbMapRuntime
+from probmap import ProbabilisticThermalMap
 from config import (
     PROBMAP_ENABLED, PROBMAP_LOW_BATT_PCT, PROBMAP_MIN_PROB,
     PROBMAP_SPAWN_BASE, PROBMAP_SPAWN_GAIN, PROBMAP_COOLDOWN_S,
@@ -55,14 +57,14 @@ THERMAL_COLORS = {"High": "#7a0177", "Medium": "#c51b8a", "Low": "#f768a1"}  # m
 
 # -------- helpers --------
 def waypoint_files() -> List[str]:
-    return sorted(glob.glob("waypoints_agent__*.json"))
+    return sorted(glob.glob(WAYPOINTS_AGENT_TEMPLATE.replace("{uav_id}", "*")))
 
 def planned_uav_count() -> int:
     files = waypoint_files()
     if files:
         return len(files)
-    if os.path.exists("waypoints_planning.json"):
-        with open("waypoints_planning.json") as f:
+    if os.path.exists(WAYPOINTS_PLANNING_PATH):
+        with open(WAYPOINTS_PLANNING_PATH) as f:
             meta = json.load(f).get("meta", {})
             if "total_uavs" in meta:
                 return int(meta["total_uavs"])
@@ -269,8 +271,8 @@ class EAGLESimulation:
             try:
                 for fp in waypoint_files():
                     shutil.copy2(fp, os.path.join(self.out_dir, "plan", os.path.basename(fp)))
-                if os.path.exists("waypoints_planning.json"):
-                    shutil.copy2("waypoints_planning.json", os.path.join(self.out_dir, "plan", "waypoints_planning.json"))
+                if os.path.exists(WAYPOINTS_PLANNING_PATH):
+                    shutil.copy2(WAYPOINTS_PLANNING_PATH, os.path.join(self.out_dir, "plan", "waypoints_planning.json"))
             except Exception as e:
                 self.logger.info(f"[info] could not copy planner files: {e}")
 

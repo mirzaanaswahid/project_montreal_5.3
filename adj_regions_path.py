@@ -73,10 +73,13 @@ def _compress_collinear_pts(points: list[tuple[float, float]],
 
 # ---------------------------- CONFIG -----------------------------
 # I/O (edit as needed) - Import centralized path from config
-from config import GEOJSON_PATH, UTM_CRS, normalize_region_key
-COMBINED_JSON_PATH = "waypoints_planning.json"     # planning view (regions/uavs)
-WGS84_JSON_PATH    = "waypoints_wgs84.json"        # optional GIS output
-PLOT_PATH          = "coverage.png"
+from config import (GEOJSON_PATH, UTM_CRS, normalize_region_key, 
+                   WAYPOINTS_PLANNING_PATH, WAYPOINTS_WGS84_PATH, 
+                   WAYPOINTS_AGENT_TEMPLATE, COVERAGE_PLOT_PATH,
+                   UAV_PATH_SUMMARY_CSV)
+COMBINED_JSON_PATH = WAYPOINTS_PLANNING_PATH     # planning view (regions/uavs)
+WGS84_JSON_PATH    = WAYPOINTS_WGS84_PATH        # optional GIS output
+PLOT_PATH          = COVERAGE_PLOT_PATH
 
 # What to write
 WRITE_AGENT_JSON    = True     # per-UAV files compatible with agent.py
@@ -84,7 +87,7 @@ WRITE_COMBINED_JSON = True     # single planning JSON
 WRITE_WGS84_JSON    = False    # combined lat/lon JSON (for GIS/GCS)
 
 # Agent-JSON naming (per UAV)
-AGENT_JSON_TEMPLATE = "waypoints_agent__{uav_id}.json"  # use safe uav_id below
+AGENT_JSON_TEMPLATE = WAYPOINTS_AGENT_TEMPLATE  # use safe uav_id below
 
 # Plot control
 SHOW_PLOT = True
@@ -562,7 +565,7 @@ def main():
             ax_i.set_aspect("equal"); ax_i.axis("off")
 
             plt.tight_layout()
-            fig_i.savefig(f"{uav_id}_lanes.png", dpi=200)
+            fig_i.savefig(f"assets/images/{uav_id}_lanes.png", dpi=200)
             plt.close(fig_i)
             # --------------------------------------------
 
@@ -577,7 +580,7 @@ def main():
         combined["regions"].append(region_entry)
 
     import csv
-    with open("uav_path_summary.csv", "w", newline="") as csvf:
+    with open(UAV_PATH_SUMMARY_CSV, "w", newline="") as csvf:
         wr = csv.writer(csvf)
         wr.writerow(["uav_id", "region", "waypoints", "path_km"])
         for r in combined["regions"]:
@@ -586,7 +589,7 @@ def main():
                 wps = info["waypoints_xy"]
                 d = sum(leg_lengths_m([(p["x"], p["y"]) for p in wps])) / 1000.0
                 wr.writerow([info["uav_id"], r["name"], len(wps), f"{d:.3f}"])
-    print("[OK] wrote uav_path_summary.csv")
+    print(f"[OK] wrote {UAV_PATH_SUMMARY_CSV}")
 
     # Write combined planning JSON
     if WRITE_COMBINED_JSON:

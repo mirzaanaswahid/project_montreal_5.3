@@ -33,7 +33,7 @@ from shapely.ops import unary_union
 
 # Path to your borough polygons (same file used by the planner)
 # Each feature should have a name in the "NOM" column (French borough names)
-GEOJSON_PATH = "C:/code/codev4.0/project_montreal_v4.0/project_montreal_v4.0/files/limites-administratives-agglomeration-nad83.geojson"   # Updated to match your files
+GEOJSON_PATH = "data/limites-administratives-agglomeration-nad83.geojson"   # Updated to match new structure
 
 # Coordinate Reference System expected by your sim (meters).
 # Set to your UTM; it must be projected (NOT lat/lon).

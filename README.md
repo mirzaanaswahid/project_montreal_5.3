@@ -39,19 +39,47 @@ This project implements the EAGLE (Enhanced Agent-based Guidance for Low-energy 
 ## 📁 Project Structure
 
 ```
-project_montreal_v2.0/
-├── eagle_agent.py          # Core EAGLE agent implementation
-├── eagle_sim.py           # Main simulation orchestrator
-├── communication.py       # Inter-agent communication network
-├── config.py             # Configuration parameters
-├── world.py              # Simulation world and environment
-├── thermals.py           # Thermal modeling (external dependency)
-├── events.py             # Ground event modeling (external dependency)
+project_montreal_v5.0_prob_map/
+├── assets/                 # Asset files
+│   ├── images/            # Generated plots and visualizations
+│   │   ├── coverage.png
+│   │   ├── *_lanes.png    # UAV lane visualization plots
+│   │   └── flight_paths_3d.png
+│   └── waypoints/         # Waypoint and navigation files
+│       ├── waypoints_planning.json
+│       ├── waypoints_wgs84.json
+│       └── waypoints_agent__*.json
+├── config/                # Configuration files
+│   ├── eagle_comms.json
+│   └── mode_transitions.json
+├── data/                  # Data files
+│   ├── uav_path_summary.csv
+│   └── limites-administratives-agglomeration-nad83.geojson
+├── files/                 # Probability map and analysis files
+│   ├── probability_map_metadata.json
+│   ├── conditional_probability_map.npy
+│   ├── average_thermal_metrics.npz
+│   ├── synthetic_thermal_data_5yr_landcover.csv
+│   ├── df.geojson
+│   └── montreal_boundary.geojson
 ├── probmap/              # Probabilistic thermal map package
 │   ├── __init__.py       # Package initialization
 │   ├── offline.py        # Offline map generation and building
 │   └── online.py         # Online probability map querying
-└── README.md             # This file
+├── runs/                 # Simulation output directory
+├── eagle_agent.py        # Core EAGLE agent implementation
+├── eagle_sim.py         # Main simulation orchestrator
+├── communication.py     # Inter-agent communication network
+├── config.py           # Configuration parameters and file paths
+├── world.py            # Simulation world and environment
+├── thermals.py         # Thermal modeling (external dependency)
+├── events.py           # Ground event modeling (external dependency)
+├── adj_regions_path.py # Path planning and waypoint generation
+├── guidance.py         # Guidance algorithms
+├── mission_logging.py  # Mission logging and analysis
+├── patrol_sector.py    # Patrol sector management
+├── event_detection.py  # Event detection algorithms
+└── README.md           # This file
 ```
 
 ## 🚀 Quick Start
@@ -73,7 +101,37 @@ cd project_montreal_v2.0
 python eagle_sim.py
 ```
 
-## 🔧 Configuration
+## � File Organization
+
+The codebase has been organized into a clean, modular structure:
+
+### 🎯 **Centralized File Paths**
+All file paths are managed through `config.py` for easy maintenance and configuration:
+
+- **Assets** (`assets/`): Generated plots, images, and waypoint files
+- **Data** (`data/`): Input data files (GeoJSON, CSV)  
+- **Config** (`config/`): Configuration JSON files
+- **Files** (`files/`): Probability maps and analysis outputs
+
+### 🔄 **Path Configuration**
+To access files from any module, import from the centralized config:
+
+```python
+from config import (
+    WAYPOINTS_PLANNING_PATH,     # assets/waypoints/waypoints_planning.json
+    GEOJSON_PATH,               # data/limites-administratives-agglomeration-nad83.geojson
+    COVERAGE_PLOT_PATH,         # assets/images/coverage.png
+    UAV_PATH_SUMMARY_CSV        # data/uav_path_summary.csv
+)
+```
+
+This structure ensures:
+- ✅ **Consistent file access** across all modules
+- ✅ **Easy path management** through single configuration point
+- ✅ **Clean separation** of different file types
+- ✅ **Maintainable codebase** with organized assets
+
+## �🔧 Configuration
 
 Key parameters can be adjusted in `config.py`:
 
