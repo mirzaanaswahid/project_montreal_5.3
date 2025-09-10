@@ -11,8 +11,16 @@ from dataclasses import dataclass
 from typing import List, Dict, Optional, Tuple, Any
 
 import numpy as np
+from shapely.geometry import box as _box
 
-from thermals import Thermal, spawn_random_thermal, MAX_THERMALS
+# add near other imports
+from typing import List, Tuple, Optional
+try:
+    from probmap import ProbabilisticThermalMap
+except Exception:
+    ProbabilisticThermalMap = None  # keeps world.py import-safe if probmap not present
+
+from thermals import Thermal, spawn_random_thermal, MAX_THERMALS, MIN_SEPARATION_MULTIPLIER, THERMAL_PARAMS
 from events import GroundEvent, RegionEventGenerator, load_region_catalog, spawn_random_event
 from config import GEOJSON_PATH, UTM_CRS
 
@@ -40,6 +48,9 @@ class SimulationWorld:
                  enable_weather: bool = False):
         self.sim_time = 0.0
         self.logger = logging.getLogger("SimWorld")
+
+        # ---------- Probabilistic thermal map ----------
+        self.probmap = None   # type: Optional[ProbabilisticThermalMap]
 
         # ---------- Regions / bounds ----------
         self.use_regions = bool(use_regions)
@@ -69,6 +80,9 @@ class SimulationWorld:
                 self.bounds = bounds if bounds else (0, 10000, 0, 10000)
         else:
             self.bounds = bounds if bounds else (0, 10000, 0, 10000)
+
+        self.aoi_polygon = _box(self.bounds[0], self.bounds[2], self.bounds[1], self.bounds[3])
+        self._last_probmap_spawn_t = -1e9  # cooldown timer for on-demand spawns
 
         # ---------- Weather (optional) ----------
         self.weather_enabled = bool(enable_weather)
@@ -100,6 +114,98 @@ class SimulationWorld:
         }
 
         self._initialize_world()
+
+    def attach_probmap(self, pm) -> None:
+        """Wire a ProbabilisticThermalMap into the world (optional)."""
+        self.probmap = pm
+
+    def query_thermal_hotspots(
+        self,
+        center_xy: Tuple[float, float],
+        half_width_m: float,
+        now_month: int,
+        now_hour: int,
+        prob_threshold: float = 0.5
+    ):
+        """
+        Returns probmap cells within an AOI: [((r,c), prob, (x,y)), ...]
+        Safe to call even if no probmap is attached.
+        """
+        if self.probmap is None:
+            return []
+        try:
+            return self.probmap.query_aoi(
+                center_xy_m=center_xy,
+                aoi_half_width_m=half_width_m,
+                now_month=now_month,
+                now_hour=now_hour,
+                prob_threshold=prob_threshold
+            )
+        except Exception:
+            return []
+
+    def ensure_prob_thermal_near(self,
+                                 xy: Tuple[float, float],
+                                 now_month: int,
+                                 now_hour: int,
+                                 p_min: float = 0.6,
+                                 base: float = 0.05,
+                                 gain: float = 0.9,
+                                 cooldown_s: float = 20.0,
+                                 near_radius_m: float = 250.0,
+                                 jitter_sigma_m: float = 100.0):
+        """
+        *Does nothing* unless there is a high-prob cell near xy.
+        If there is, materialize one thermal *randomly* with chance = base + gain*p.
+        This keeps global/live thermals random; only spawns when a low-battery UAV is on site.
+        """
+        if self.probmap is None:
+            return None
+        # cooldown
+        if (self.sim_time - getattr(self, "_last_probmap_spawn_t", -1e9)) < float(cooldown_s):
+            return None
+
+        # ask probmap for cells near the UAV
+        cells = self.query_thermal_hotspots(center_xy=xy,
+                                            half_width_m=float(near_radius_m),
+                                            now_month=int(now_month),
+                                            now_hour=int(now_hour),
+                                            prob_threshold=float(p_min))
+        if not cells:
+            return None
+
+        # pick the cell *closest* to UAV to honor "I'm here for a reason"
+        cx, cy = float(xy[0]), float(xy[1])
+        cells.sort(key=lambda c: (c[2][0]-cx)**2 + (c[2][1]-cy)**2)  # nearest first
+        (_rc, p, (x, y)) = cells[0]
+
+        # chance to materialize increases with p
+        spawn_prob = float(np.clip(base + gain * float(p), 0.0, 1.0))
+        if np.random.random() >= spawn_prob:
+            return None
+
+        # small jitter and clamp to AOI
+        x = float(np.clip(x + np.random.normal(0.0, jitter_sigma_m), self.bounds[0], self.bounds[1]))
+        y = float(np.clip(y + np.random.normal(0.0, jitter_sigma_m), self.bounds[2], self.bounds[3]))
+
+        # sample condition, build a candidate thermal
+        condition = np.random.choice(['Low','Medium','High'], p=[0.2, 0.5, 0.3])
+        cand = Thermal(center=(x, y), condition=condition, t0=self.sim_time)
+
+        # separation check vs existing thermals
+        for th in self.thermals:
+            dx, dy = cand.center[0] - th.center[0], cand.center[1] - th.center[1]
+            d = (dx*dx + dy*dy) ** 0.5
+            min_sep = MIN_SEPARATION_MULTIPLIER * max(th.radius, cand.radius)
+            if d < min_sep:
+                return None  # too close; skip silently
+
+        # accept
+        self.thermals.append(cand)
+        self.stats["total_thermals_spawned"] += 1
+        self._last_probmap_spawn_t = self.sim_time
+        self.logger.info(f"[probmap:on-demand] Thermal @ ({x:.0f},{y:.0f}) cond={condition} p={p:.2f}")
+        return cand
 
     # ---------------- lifecycle ----------------
     def _initialize_world(self):

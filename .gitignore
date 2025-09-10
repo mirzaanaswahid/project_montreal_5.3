@@ -1,3 +1,40 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Jupyter/IPython
+.ipynb_checkpoints/
+
+# Logs and local runs
+runs/
+*.log
+
+# Data / artifacts
+*.npz
+*.npy
+*.csv
+!uav_path_summary.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Environment
+.env
+*.env
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

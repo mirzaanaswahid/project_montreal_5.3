@@ -8,6 +8,26 @@ import math
 GEOJSON_PATH = "limites-administratives-agglomeration-nad83.geojson"
 UTM_CRS = "EPSG:32618"
 
+# Probabilistic thermal map file paths
+PROBMAP_META_PATH = "probmap_out/probability_map_metadata.json"
+PROBMAP_PROB_PATH = "probmap_out/conditional_probability_map.npy"
+PROBMAP_LC_RASTER = "path/to/your/land_cover.tif"  # MUST point to your land cover raster
+
+# --- ProbMap runtime hooks (for low-battery assist) ---
+PROBMAP_ENABLED = True
+PROBMAP_LOW_BATT_PCT = 25.0        # trigger when UAV battery <= this %
+PROBMAP_MIN_PROB = 0.60            # only act if cell prob >= this
+PROBMAP_SPAWN_BASE = 0.05          # base chance to materialize per check
+PROBMAP_SPAWN_GAIN = 0.90          # extra chance scaled by p (0..1)
+PROBMAP_COOLDOWN_S = 20.0          # don't spawn again within this many seconds
+PROBMAP_NEAR_RADIUS_M = 250.0      # cell search radius around UAV
+PROBMAP_JITTER_SIGMA_M = 100.0     # small offset so it's not on exact cell center
+
+# Existing paths you said you moved here:
+pm_meta  = "probmap_out/probability_map_metadata.json"
+pm_prob  = "probmap_out/conditional_probability_map.npy"
+pm_lc    = "path/to/your/land_cover.tif"
+
 # ============================ Shared Utilities ============================
 def normalize_region_key(s: str) -> str:
     """

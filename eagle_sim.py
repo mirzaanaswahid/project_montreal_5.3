@@ -22,7 +22,21 @@ from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 from collections import defaultdict
 import csv
 
-from config import PhoenixConfig
+# NEW: prob-map config + runtime
+from config import (
+    PhoenixConfig,
+    PROBMAP_META_PATH,
+    PROBMAP_PROB_PATH,
+    PROBMAP_LC_RASTER,
+)
+from probmap.online import ProbMapRuntime, ProbabilisticThermalMap
+from probmap import ProbabilisticThermalMap, ProbMapRuntime
+from config import (
+    PROBMAP_ENABLED, PROBMAP_LOW_BATT_PCT, PROBMAP_MIN_PROB,
+    PROBMAP_SPAWN_BASE, PROBMAP_SPAWN_GAIN, PROBMAP_COOLDOWN_S,
+    PROBMAP_NEAR_RADIUS_M, PROBMAP_JITTER_SIGMA_M,
+    pm_meta, pm_prob, pm_lc
+)
 from communication import CommunicationNetwork
 from eagle_agent import EAGLEAgent, FlightState
 from world import SimulationWorld
@@ -108,6 +122,35 @@ class EAGLESimulation:
             selected_boroughs=self.selected_boroughs or None,
             enable_weather=False
         )
+
+        # --- Try to attach probabilistic thermal map (optional but recommended)
+        try:
+            have_paths = (
+                os.path.isfile(PROBMAP_META_PATH)
+                and os.path.isfile(PROBMAP_PROB_PATH)
+                and os.path.isfile(PROBMAP_LC_RASTER)
+            )
+            if have_paths and hasattr(self.world, "attach_probmap"):
+                runtime = ProbMapRuntime(
+                    meta_path=PROBMAP_META_PATH,
+                    prob_path=PROBMAP_PROB_PATH,
+                    lc_raster_path=PROBMAP_LC_RASTER,
+                )
+                probmap = ProbabilisticThermalMap(runtime)
+                self.world.attach_probmap(probmap)
+                self.logger.info("[probmap] Probabilistic thermal map attached.")
+            else:
+                self.logger.info("[probmap] Missing files or world has no attach_probmap(); running without probmap.")
+        except Exception as e:
+            self.logger.info(f"[probmap] Could not attach probmap: {e}")
+
+        if PROBMAP_ENABLED:
+            try:
+                pm_cfg = ProbMapRuntime(meta_path=pm_meta, prob_path=pm_prob, lc_raster_path=pm_lc)
+                self.world.attach_probmap(ProbabilisticThermalMap(pm_cfg))
+                self.logger.info("[probmap] attached to world (on-demand only)")
+            except Exception as e:
+                self.logger.info(f"[probmap] not attached: {e}")
 
         # Initialize mission logging aggregator
         self.mission_aggregator = MissionRunAggregator(
@@ -394,6 +437,25 @@ class EAGLESimulation:
             a.follow_plan_strict = not self.features
 
             a.update(self.dt, self.current_time, thermals, events, world_arg)
+
+            # --- On-demand probmap materialization for low-battery UAVs ---
+            try:
+                if (self.world.probmap is not None) and (a.battery_pct() <= PROBMAP_LOW_BATT_PCT):
+                    # simple "summer afternoon" context; replace with real date-time if you have it
+                    now_month, now_hour = 7, 14
+                    self.world.ensure_prob_thermal_near(
+                        xy=(float(a.pos[0]), float(a.pos[1])),
+                        now_month=now_month,
+                        now_hour=now_hour,
+                        p_min=PROBMAP_MIN_PROB,
+                        base=PROBMAP_SPAWN_BASE,
+                        gain=PROBMAP_SPAWN_GAIN,
+                        cooldown_s=PROBMAP_COOLDOWN_S,
+                        near_radius_m=PROBMAP_NEAR_RADIUS_M,
+                        jitter_sigma_m=PROBMAP_JITTER_SIGMA_M
+                    )
+            except Exception:
+                pass
 
             # >>> NEW: keep comms position table current (enables delivery & range)
             try:
@@ -771,7 +833,7 @@ if __name__ == "__main__":
     sim = EAGLESimulation(
         num_agents=None,
         dt=1.0,
-        enable_visualization=False,  # Enable visualization
+        enable_visualization=True,  # Enable visualization
         max_wall_clock_hours=None
     )
     try:
