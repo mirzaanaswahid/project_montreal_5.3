@@ -185,3 +185,6 @@ Thumbs.db
 # Large data files (exceed GitHub 100MB limit)
 files/conditional_probability_map.npy
 files/landcover-2020-classification.tif
+
+# Generated probability map outputs
+probmap/probmap_output/
