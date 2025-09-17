@@ -8,10 +8,10 @@ import math
 GEOJSON_PATH = "data/limites-administratives-agglomeration-nad83.geojson"
 UTM_CRS = "EPSG:32618"
 
-# Probabilistic thermal map file paths
-PROBMAP_META_PATH = "probmap_out/probability_map_metadata.json"
-PROBMAP_PROB_PATH = "probmap_out/conditional_probability_map.npy"
-PROBMAP_LC_RASTER = "path/to/your/land_cover.tif"  # MUST point to your land cover raster
+# Probabilistic thermal map file paths (aligned with generated probmap_output)
+PROBMAP_META_PATH = "probmap/probmap_output/metadata_4boroughs.json"
+PROBMAP_PROB_PATH = "probmap/probmap_output/prob_map_4boroughs.npy"
+PROBMAP_LC_RASTER = "files/landcover-2020-classification.tif"  # land cover raster used to build map
 
 # --- ProbMap runtime hooks (for low-battery assist) ---
 PROBMAP_ENABLED = True
@@ -23,10 +23,10 @@ PROBMAP_COOLDOWN_S = 20.0          # don't spawn again within this many seconds
 PROBMAP_NEAR_RADIUS_M = 250.0      # cell search radius around UAV
 PROBMAP_JITTER_SIGMA_M = 100.0     # small offset so it's not on exact cell center
 
-# Existing paths you said you moved here:
-pm_meta  = "probmap_out/probability_map_metadata.json"
-pm_prob  = "probmap_out/conditional_probability_map.npy"
-pm_lc    = "path/to/your/land_cover.tif"
+# Normalized (legacy compatibility) aliases
+pm_meta  = PROBMAP_META_PATH
+pm_prob  = PROBMAP_PROB_PATH
+pm_lc    = PROBMAP_LC_RASTER
 
 # ============= Centralized File Paths =============
 # Asset paths

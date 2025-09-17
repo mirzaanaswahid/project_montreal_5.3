@@ -8,19 +8,17 @@ from __future__ import annotations
 import json
 import logging
 from dataclasses import dataclass
-from typing import List, Dict, Optional, Tuple, Any
+from typing import List, Optional, Tuple
 
 import numpy as np
 from shapely.geometry import box as _box
 
-# add near other imports
-from typing import List, Tuple, Optional
 try:
     from probmap import ProbabilisticThermalMap
-except Exception:
+except Exception:  # pragma: no cover
     ProbabilisticThermalMap = None  # keeps world.py import-safe if probmap not present
 
-from thermals import Thermal, spawn_random_thermal, MAX_THERMALS, MIN_SEPARATION_MULTIPLIER, THERMAL_PARAMS
+from thermals import Thermal, spawn_random_thermal, MAX_THERMALS, MIN_SEPARATION_MULTIPLIER
 from events import GroundEvent, RegionEventGenerator, load_region_catalog, spawn_random_event
 from config import GEOJSON_PATH, UTM_CRS
 
@@ -50,7 +48,7 @@ class SimulationWorld:
         self.logger = logging.getLogger("SimWorld")
 
         # ---------- Probabilistic thermal map ----------
-        self.probmap = None   # type: Optional[ProbabilisticThermalMap]
+        self.probmap = None  # set via attach_probmap()
 
         # ---------- Regions / bounds ----------
         self.use_regions = bool(use_regions)
@@ -89,24 +87,23 @@ class SimulationWorld:
         self.weather = _WeatherStub() if self.weather_enabled else _WeatherStub()
 
         # ---------- Thermals ----------
-        self.thermals: List[Thermal] = []
+        self.thermals = []  # type: List[Thermal]
         self.thermal_spawn_rate = 1.0 / 60.0  # expected thermals per second
         self.max_thermals = MAX_THERMALS
 
         # ---------- Events ----------
         if self.use_regions and self.regions:
-            # base_events_per_min and alpha are population/area weighting controls
             self.event_generator = RegionEventGenerator(
                 regions=self.regions,
-                base_events_per_min=6.0,  # global “clock” (60-min cadence inside generator)
-                alpha=0.5                 # blend population & area
+                base_events_per_min=6.0,
+                alpha=0.5
             )
         else:
             self.event_generator = None
-            self.events: List[GroundEvent] = []
+            self.events = []  # type: List[GroundEvent]
 
         # ---------- Stats ----------
-        self.stats: Dict[str, int] = {
+        self.stats = {
             "total_thermals_spawned": 0,
             "total_events_spawned": 0,
             "active_thermals": 0,
@@ -116,8 +113,16 @@ class SimulationWorld:
         self._initialize_world()
 
     def attach_probmap(self, pm) -> None:
-        """Wire a ProbabilisticThermalMap into the world (optional)."""
+        """Wire a ProbabilisticThermalMap into the world (optional) and register hotspots."""
         self.probmap = pm
+        try:
+            # expose hotspot circles for task assignment
+            self.hotspots = pm.list_hotspots() if hasattr(pm, "list_hotspots") else getattr(pm, "hotspots", [])
+        except Exception:
+            self.hotspots = []
+
+    def get_hotspots(self):  # convenience accessor
+        return getattr(self, "hotspots", [])
 
     def query_thermal_hotspots(
         self,
@@ -309,7 +314,7 @@ class SimulationWorld:
         self.stats["active_thermals"] = len(self.get_active_thermals())
         self.stats["active_events"] = len(self.get_active_events())
 
-    def get_metrics(self) -> Dict[str, float]:
+    def get_metrics(self):
         th = self.get_active_thermals()
         ev = self.get_active_events()
 

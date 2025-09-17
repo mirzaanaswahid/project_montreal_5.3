@@ -31,8 +31,7 @@ from config import (
     WAYPOINTS_PLANNING_PATH,
     WAYPOINTS_AGENT_TEMPLATE,
 )
-from probmap.online import ProbMapRuntime, ProbabilisticThermalMap
-from probmap import ProbabilisticThermalMap
+from probmap import ProbMapRuntime, ProbabilisticThermalMap
 from config import (
     PROBMAP_ENABLED, PROBMAP_LOW_BATT_PCT, PROBMAP_MIN_PROB,
     PROBMAP_SPAWN_BASE, PROBMAP_SPAWN_GAIN, PROBMAP_COOLDOWN_S,
@@ -126,33 +125,23 @@ class EAGLESimulation:
         )
 
         # --- Try to attach probabilistic thermal map (optional but recommended)
-        try:
-            have_paths = (
-                os.path.isfile(PROBMAP_META_PATH)
-                and os.path.isfile(PROBMAP_PROB_PATH)
-                and os.path.isfile(PROBMAP_LC_RASTER)
-            )
-            if have_paths and hasattr(self.world, "attach_probmap"):
-                runtime = ProbMapRuntime(
-                    meta_path=PROBMAP_META_PATH,
-                    prob_path=PROBMAP_PROB_PATH,
-                    lc_raster_path=PROBMAP_LC_RASTER,
-                )
-                probmap = ProbabilisticThermalMap(runtime)
-                self.world.attach_probmap(probmap)
-                self.logger.info("[probmap] Probabilistic thermal map attached.")
-            else:
-                self.logger.info("[probmap] Missing files or world has no attach_probmap(); running without probmap.")
-        except Exception as e:
-            self.logger.info(f"[probmap] Could not attach probmap: {e}")
-
+        # Unified probmap attach (single path set)
         if PROBMAP_ENABLED:
             try:
-                pm_cfg = ProbMapRuntime(meta_path=pm_meta, prob_path=pm_prob, lc_raster_path=pm_lc)
-                self.world.attach_probmap(ProbabilisticThermalMap(pm_cfg))
-                self.logger.info("[probmap] attached to world (on-demand only)")
+                have_paths = (
+                    os.path.isfile(PROBMAP_META_PATH)
+                    and os.path.isfile(PROBMAP_PROB_PATH)
+                )
+                if have_paths and hasattr(self.world, "attach_probmap"):
+                    pm_cfg = ProbMapRuntime(meta_path=PROBMAP_META_PATH,
+                                            prob_path=PROBMAP_PROB_PATH,
+                                            lc_raster_path=PROBMAP_LC_RASTER)
+                    self.world.attach_probmap(ProbabilisticThermalMap(pm_cfg))
+                    self.logger.info("[probmap] Probabilistic thermal map + hotspots attached.")
+                else:
+                    self.logger.info("[probmap] Map files missing; running without probmap.")
             except Exception as e:
-                self.logger.info(f"[probmap] not attached: {e}")
+                self.logger.info(f"[probmap] attach failed: {e}")
 
         # Initialize mission logging aggregator
         self.mission_aggregator = MissionRunAggregator(
