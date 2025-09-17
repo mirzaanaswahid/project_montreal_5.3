@@ -1,9 +1,9 @@
 {
     "description": "P(Thermal | GridCell, Season, TimeOfDay, LandCoverCode)",
     "generated_on": "2025-09-16T12:53:40.215533",
-    "source_synthetic_data": "C:\\ETS\\research-3\\probmap2.0\\project_montreal_v5.0_prob_map\\files\\synthetic_output\\synthetic_thermal_data_20yr_landcover.csv",
-    "source_land_cover_data": "C:\\ETS\\research-3\\probmap2.0\\project_montreal_v5.0_prob_map\\files\\landcover-2020-classification.tif",
-    "source_geojson_boundaries": "C:\\ETS\\research-3\\probmap2.0\\project_montreal_v5.0_prob_map\\files\\limites-administratives-agglomeration-nad83.geojson",
+    "source_synthetic_data": "C:\\ETS\\research-3\\probmap2.0\\project_montreal_v5.2\\files\\synthetic_output\\synthetic_thermal_data_20yr_landcover.csv",
+    "source_land_cover_data": "C:\\ETS\\research-3\\probmap2.0\\project_montreal_v5.2\\files\\landcover-2020-classification.tif",
+    "source_geojson_boundaries": "C:\\ETS\\research-3\\probmap2.0\\project_montreal_v5.2\\files\\limites-administratives-agglomeration-nad83.geojson",
     "grid_crs": "EPSG:3979",
     "grid_dimensions": {
         "height": 481,

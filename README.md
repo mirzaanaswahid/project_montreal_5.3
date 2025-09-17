@@ -39,7 +39,7 @@ This project implements the EAGLE (Enhanced Agent-based Guidance for Low-energy 
 ## 📁 Project Structure
 
 ```
-project_montreal_v5.0_prob_map/
+project_montreal_v5.2/
 ├── assets/                 # Asset files
 │   ├── images/            # Generated plots and visualizations
 │   │   ├── coverage.png

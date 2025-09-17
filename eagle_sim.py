@@ -20,6 +20,7 @@ import matplotlib.patches as mpatches
 import math
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 from collections import defaultdict
+import pandas as pd  # for optional hotspot CSV overlay
 import csv
 
 # NEW: prob-map config + runtime
@@ -53,20 +54,45 @@ EVENT_COLORS   = {"High": "crimson", "Medium": "gold", "Low": "lightskyblue"}
 THERMAL_COLORS = {"High": "#7a0177", "Medium": "#c51b8a", "Low": "#f768a1"}  # magenta family (distinct from events)
 # ================================================================
 
+# Visualization toggles
+SHOW_ONLY_WITHIN_AOI = True  # set False to see all events/thermals regardless of AOI
+
 
 # -------- helpers --------
 def waypoint_files() -> List[str]:
-    return sorted(glob.glob(WAYPOINTS_AGENT_TEMPLATE.replace("{uav_id}", "*")))
+    """Return list of waypoint agent JSON files.
+
+    We first try the template path exactly as provided (relative to CWD).
+    If none are found and the template is a relative path, we retry relative
+    to the directory of this script (so running from repo root still works).
+    """
+    pattern_primary = WAYPOINTS_AGENT_TEMPLATE.replace("{uav_id}", "*")
+    files = sorted(glob.glob(pattern_primary))
+    if not files:
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        # If the template is absolute we already tried it; only adjust if relative
+        if not os.path.isabs(WAYPOINTS_AGENT_TEMPLATE):
+            pattern_alt = os.path.join(script_dir, WAYPOINTS_AGENT_TEMPLATE).replace("{uav_id}", "*")
+            files = sorted(glob.glob(pattern_alt))
+    return files
 
 def planned_uav_count() -> int:
     files = waypoint_files()
     if files:
         return len(files)
-    if os.path.exists(WAYPOINTS_PLANNING_PATH):
-        with open(WAYPOINTS_PLANNING_PATH) as f:
-            meta = json.load(f).get("meta", {})
-            if "total_uavs" in meta:
-                return int(meta["total_uavs"])
+    # Try to resolve planning file relative to script directory if missing
+    planning_paths = [WAYPOINTS_PLANNING_PATH]
+    if not os.path.isabs(WAYPOINTS_PLANNING_PATH):
+        planning_paths.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), WAYPOINTS_PLANNING_PATH))
+    for pp in planning_paths:
+        if os.path.exists(pp):
+            try:
+                with open(pp, "r", encoding="utf-8") as f:
+                    meta = json.load(f).get("meta", {})
+                    if "total_uavs" in meta:
+                        return int(meta["total_uavs"])
+            except Exception:
+                pass
     return 0
 
 
@@ -118,11 +144,63 @@ class EAGLESimulation:
 
         # environment (fully owned by world.py) — constrain to AOI + selected boroughs
         self.world = SimulationWorld(
-            bounds=self.aoi_bounds,                 # (minx,maxx,miny,maxy) — spawns limited here
+            bounds=self.aoi_bounds,
             use_regions=True,
             selected_boroughs=self.selected_boroughs or None,
             enable_weather=False
         )
+
+        # --- Optional: static hotspot-circle overlays from CSV ---
+        self.hotspot_circles = []
+        try:
+            csv_candidates = [
+                "/mnt/data/hotspots_circles_SELECTED.csv",
+                r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\probmap\probmap_output\hotspots_circles_SELECTED.csv",
+                r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\probmap\hotspots_circles_SELECTED.csv",
+            ]
+            csv_path = next((p for p in csv_candidates if os.path.isfile(p)), None)
+            if csv_path:
+                df = pd.read_csv(csv_path)
+
+                def pick(cands):
+                    for c in cands:
+                        if c in df.columns:
+                            return c
+                    return None
+
+                cx_col = pick(["x_center_600m","x","cx","center_x","lon","lng","easting"])
+                cy_col = pick(["y_center_600m","y","cy","center_y","lat","northing"])
+                r_col  = pick(["radius_m","radius","r"])
+
+                if not (cx_col and cy_col):
+                    self.logger.info(f"[hotspots] CSV found but missing coordinate cols; cols={list(df.columns)}")
+                else:
+                    default_r = 338.6
+                    try:
+                        if os.path.isfile(PROBMAP_META_PATH):
+                            with open(PROBMAP_META_PATH, 'r') as _mf:
+                                _meta = json.load(_mf)
+                                default_r = float(_meta.get('hotspot_radius_m', default_r))
+                    except Exception:
+                        pass
+                    recs = []
+                    for _, row in df.iterrows():
+                        try:
+                            cx = float(row[cx_col]); cy = float(row[cy_col])
+                            r_val = None
+                            if r_col and r_col in row and not pd.isna(row[r_col]):
+                                r_val = float(row[r_col])
+                            if r_val is None or r_val <= 0:
+                                r_val = default_r
+                            recs.append({"center": (cx, cy), "radius_m": r_val})
+                        except Exception:
+                            continue
+                    self.hotspot_circles = recs
+                    self.logger.info(f"[hotspots] Loaded {len(self.hotspot_circles)} hotspot circles from {csv_path}")
+            else:
+                self.logger.info("[hotspots] CSV not found; skipping static hotspot overlay.")
+        except Exception as e:
+            self.logger.info(f"[hotspots] Failed to load hotspot circles: {e}")
 
         # --- Try to attach probabilistic thermal map (optional but recommended)
         # Unified probmap attach (single path set)
@@ -137,7 +215,13 @@ class EAGLESimulation:
                                             prob_path=PROBMAP_PROB_PATH,
                                             lc_raster_path=PROBMAP_LC_RASTER)
                     self.world.attach_probmap(ProbabilisticThermalMap(pm_cfg))
-                    self.logger.info("[probmap] Probabilistic thermal map + hotspots attached.")
+                    # Diagnostics: log hotspot ingestion
+                    hs = getattr(self.world, 'hotspots', [])
+                    if hs:
+                        sample = ", ".join(f"({h.get('center')[0]:.0f},{h.get('center')[1]:.0f})" for h in hs[:3] if h.get('center'))
+                        self.logger.info(f"[probmap] Map attached with {len(hs)} hotspots. First centers: {sample}")
+                    else:
+                        self.logger.info("[probmap] Map attached but 0 hotspots loaded.")
                 else:
                     self.logger.info("[probmap] Map files missing; running without probmap.")
             except Exception as e:
@@ -169,8 +253,8 @@ class EAGLESimulation:
         self._last_mode = {}
 
         # live thermal tracking sets
-        self._seen_exploited_thermals: set = set()
-        self._seen_discovered_thermals: set = set()
+        self._seen_exploited_thermals = set()
+        self._seen_discovered_thermals = set()
 
         if self.enable_viz:
             self.fig, self.ax = plt.subplots(figsize=(12, 10))
@@ -271,6 +355,35 @@ class EAGLESimulation:
             self.aoi_bounds = (minx - pad, maxx + pad, miny - pad, maxy + pad)  # (minx,maxx,miny,maxy)
         else:
             self.aoi_bounds = None
+        # --- NEW: extend AOI using planning JSON full-region bounds if available ---
+        try:
+            planning_paths = [WAYPOINTS_PLANNING_PATH]
+            if not os.path.isabs(WAYPOINTS_PLANNING_PATH):
+                planning_paths.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), WAYPOINTS_PLANNING_PATH))
+            for _pp in planning_paths:
+                if os.path.exists(_pp):
+                    with open(_pp, 'r', encoding='utf-8') as _pf:
+                        _planning = json.load(_pf)
+                    meta = _planning.get('meta', {})
+                    # Prefer explicit aoi_bounds_xy (minx,maxx,miny,maxy)
+                    p_bounds = meta.get('aoi_bounds_xy') or meta.get('aoi_bounds')
+                    if p_bounds and isinstance(p_bounds, (list, tuple)) and len(p_bounds) == 4:
+                        pminx, pmaxx, pminy, pmaxy = map(float, p_bounds)
+                        if self.aoi_bounds is None:
+                            self.aoi_bounds = (pminx, pmaxx, pminy, pmaxy)
+                            self.logger.info(f"[AOI] Adopted planning bounds {self.aoi_bounds} from {os.path.basename(_pp)}")
+                        else:
+                            cminx, cmaxx, cminy, cmaxy = self.aoi_bounds
+                            u_bounds = (min(cminx, pminx), max(cmaxx, pmaxx), min(cminy, pminy), max(cmaxy, pmaxy))
+                            if u_bounds != self.aoi_bounds:
+                                self.logger.info(f"[AOI] Expanded waypoint-derived AOI {self.aoi_bounds} -> {u_bounds} (union with planning bounds)")
+                                self.aoi_bounds = u_bounds
+                        break  # stop after first successful planning file
+        except Exception as _e:
+            try:
+                self.logger.info(f"[AOI] Could not extend AOI from planning JSON: {_e}")
+            except Exception:
+                pass
         self.selected_boroughs = sorted(region_set)
 
     # ---------- run loop ----------
@@ -290,6 +403,13 @@ class EAGLESimulation:
             # environment step (spawn/expire events/thermals) – only in full mode
             if self.features:
                 self.world.update(self.dt)
+                if (step % 50 == 0):
+                    try:
+                        evs = self.world.get_active_events() or []
+                        ths = self.world.get_active_thermals() or []
+                        self.logger.info(f"[viz] active events={len(evs)} thermals={len(ths)}; AOI={self.aoi_bounds} boroughs={self.selected_boroughs}")
+                    except Exception:
+                        pass
                 # Register newly spawned events and thermals with mission aggregator
                 for event in self.world.get_active_events():
                     self.mission_aggregator.register_event_appearance(
@@ -360,8 +480,9 @@ class EAGLESimulation:
             return "AVOID"
         if "INVEST" in state:                  # EVENT_INVESTIGATION
             return "INVEST"
-        if "SOAR" in state or "THERM" in state or "GLID" in state:
-            return "THERMAL"                   # SOARING_*, GLIDING
+        s = state
+        if any(k in s for k in ("SOAR", "THERM", "GLID", "EXPLOIT")):
+            return "THERMAL"                   # SOARING_*, GLIDING, EXPLOITATION
         if "LAND" in state:
             return "LAND"
         if "TAKE" in state:
@@ -487,6 +608,10 @@ class EAGLESimulation:
             "total_energy_saved": float(sum(a.egain_J for a in self.agents)),
         })
 
+    def _passes_aoi(self, x: float, y: float) -> bool:
+        """Return True if (x,y) should be rendered given AOI toggle."""
+        return self._within_aoi(x, y) if SHOW_ONLY_WITHIN_AOI else True
+
     def _draw(self):
         self.ax.clear()
 
@@ -543,11 +668,13 @@ class EAGLESimulation:
         if self.features:
             # Events
             try:
-                events = self.world.get_active_events()
-                for e in events or []:
+                events = self.world.get_active_events() or []
+                total_events = len(events)
+                rendered_events = 0
+                for e in events:
                     cx = float(getattr(e, "cx", getattr(e, "x", 0.0)))
                     cy = float(getattr(e, "cy", getattr(e, "y", 0.0)))
-                    if not self._within_aoi(cx, cy):
+                    if not self._passes_aoi(cx, cy):
                         continue
                     rad = float(getattr(e, "radius", 50.0))
                     level = str(getattr(e, "level", "Medium"))
@@ -558,22 +685,28 @@ class EAGLESimulation:
                     age = max(0.0, self.current_time - t0)
                     life = max(1.0, dur)
                     alpha = float(np.clip(1.0 - age/life, 0.25, 0.9))
-                    ring = mpatches.Circle((cx, cy), rad, fill=False, ec=color, lw=2.0, alpha=alpha)
+                    ring = mpatches.Circle((cx, cy), rad, fill=False, ec=color, lw=2.0, alpha=alpha, zorder=8)
                     self.ax.add_patch(ring)
                     self.ax.text(cx, cy, f"E:{level[0]}", fontsize=7, ha="center", va="center",
-                                 color=color, bbox=dict(boxstyle="round,pad=0.15", facecolor="white", alpha=0.6, ec="none"))
+                                 color=color, bbox=dict(boxstyle="round,pad=0.15", facecolor="white", alpha=0.6, ec="none"),
+                                 zorder=9)
+                    rendered_events += 1
+                if total_events > 0 and rendered_events == 0:
+                    self.logger.warning(f"[viz] {total_events} active events but 0 rendered inside AOI {self.aoi_bounds}; consider SHOW_ONLY_WITHIN_AOI=False")
             except Exception:
                 pass
 
             # Thermals
             try:
-                thermals = self.world.get_active_thermals()
-                for th in thermals or []:
+                thermals = self.world.get_active_thermals() or []
+                total_thermals = len(thermals)
+                rendered_thermals = 0
+                for th in thermals:
                     if hasattr(th, "center"):
                         cx, cy = float(th.center[0]), float(th.center[1])
                     else:
                         cx = float(getattr(th, "x", 0.0)); cy = float(getattr(th, "y", 0.0))
-                    if not self._within_aoi(cx, cy):
+                    if not self._passes_aoi(cx, cy):
                         continue
                     r   = float(getattr(th, "radius", getattr(th, "radius_m", 150.0)))
                     cond = str(getattr(th, "condition", "Medium"))
@@ -583,12 +716,51 @@ class EAGLESimulation:
                     age  = max(0.0, self.current_time - t0)
                     alpha_edge = float(np.clip(1.0 - age/max(1.0, life), 0.25, 0.85))
                     fill_alpha = 0.10 + (0.20 if cond == "High" else 0.14 if cond == "Medium" else 0.08)
-                    disk = mpatches.Circle((cx, cy), r, fc=color, ec="none", alpha=fill_alpha)
+                    disk = mpatches.Circle((cx, cy), r, fc=color, ec="none", alpha=fill_alpha, zorder=6)
                     self.ax.add_patch(disk)
-                    outline = mpatches.Circle((cx, cy), r, fill=False, ec=color, lw=1.5, alpha=alpha_edge)
+                    outline = mpatches.Circle((cx, cy), r, fill=False, ec=color, lw=1.5, alpha=alpha_edge, zorder=7)
                     self.ax.add_patch(outline)
                     self.ax.text(cx, cy, f"T:{cond[0]}", fontsize=7, ha="center", va="center",
-                                 color="white", bbox=dict(boxstyle="round,pad=0.15", facecolor=color, alpha=0.6, ec="none"))
+                                 color="white", bbox=dict(boxstyle="round,pad=0.15", facecolor=color, alpha=0.6, ec="none"),
+                                 zorder=9)
+                    rendered_thermals += 1
+                if total_thermals > 0 and rendered_thermals == 0:
+                    self.logger.warning(f"[viz] {total_thermals} active thermals but 0 rendered inside AOI {self.aoi_bounds}; consider SHOW_ONLY_WITHIN_AOI=False")
+            except Exception:
+                pass
+
+            # Hotspot circles (probmap) overlay
+            try:
+                if getattr(self.world, 'hotspots', None):
+                    for hs in self.world.hotspots:
+                        ctr = hs.get('center')
+                        r = hs.get('radius_m') or 0.0
+                        if not ctr or r <= 0:
+                            continue
+                        cx, cy = float(ctr[0]), float(ctr[1])
+                        if not self._passes_aoi(cx, cy):
+                            continue
+                        circ = mpatches.Circle((cx, cy), r, fill=False, ec='#222222', lw=2.0, ls='--', alpha=0.7, zorder=3)
+                        self.ax.add_patch(circ)
+                        self.ax.text(cx, cy, 'HS', fontsize=7, ha='center', va='center',
+                                     color='black', bbox=dict(boxstyle='round,pad=0.15', facecolor='white', alpha=0.5, ec='none'),
+                                     zorder=4)
+            except Exception:
+                pass
+
+            # Static hotspot-circle overlays from CSV (if loaded)
+            try:
+                if getattr(self, "hotspot_circles", None):
+                    for hs in self.hotspot_circles:
+                        (cx, cy) = hs["center"]; r = float(hs["radius_m"])
+                        if not self._passes_aoi(cx, cy):
+                            continue
+                        circ = mpatches.Circle((cx, cy), r, fill=False, ec="#0044cc", lw=2.0, ls="--", alpha=0.8, zorder=3)
+                        self.ax.add_patch(circ)
+                        self.ax.text(cx, cy, 'HS', fontsize=7, ha='center', va='center',
+                                     color='white', bbox=dict(boxstyle='round,pad=0.15',
+                                     facecolor="#0044cc", alpha=0.65, ec='none'),
+                                     zorder=4)
             except Exception:
                 pass
 
@@ -747,11 +919,37 @@ class EAGLESimulation:
             except Exception:
                 pass
 
+        # optional hotspot ground outlines
+        try:
+            if getattr(self.world, 'hotspots', None):
+                for hs in self.world.hotspots:
+                    ctr = hs.get('center'); r = hs.get('radius_m') or 0.0
+                    if not ctr or r <= 0:
+                        continue
+                    cx, cy = float(ctr[0]), float(ctr[1])
+                    tt = np.linspace(0, 2*np.pi, 100)
+                    ax.plot(cx + r*np.cos(tt), cy + r*np.sin(tt), np.zeros_like(tt),
+                            color="#222222", linestyle='--', linewidth=1.2, alpha=0.7)
+        except Exception:
+            pass
+
+        # static hotspot ground outlines from CSV
+        try:
+            if getattr(self, "hotspot_circles", None):
+                tt = np.linspace(0, 2*np.pi, 100)
+                for hs in self.hotspot_circles:
+                    cx, cy = hs["center"]; r = float(hs["radius_m"])
+                    ax.plot(cx + r*np.cos(tt), cy + r*np.sin(tt), np.zeros_like(tt),
+                            color="#0044cc", linestyle="--", linewidth=1.6, alpha=0.8)
+        except Exception:
+            pass
+
         # legend for modes
         mode_lines = [plt.Line2D([0],[0], color=c, lw=3, label=k.title()) for k,c in mode_color.items()]
         planned_line = plt.Line2D([0],[0], color="#555555", lw=1.2, ls="--", label="Planned route")
         wp_dot = plt.Line2D([0],[0], color="black", marker="o", lw=0, markersize=4, label="Waypoints")
-        ax.legend(handles=[planned_line, wp_dot] + mode_lines, loc="upper right", fontsize=8)
+        hotspot_patch = plt.Line2D([0],[0], color="#222222", lw=2, ls='--', label='Hotspot (probmap)')
+        ax.legend(handles=[planned_line, wp_dot, hotspot_patch] + mode_lines, loc="upper right", fontsize=8)
 
         ax.set_title(f"UAV Flight Paths (3D) – t={self.current_time:.0f}s")
         ax.set_xlabel("X [m]"); ax.set_ylabel("Y [m]"); ax.set_zlabel("Z [m]")

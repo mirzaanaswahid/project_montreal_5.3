@@ -12,7 +12,7 @@ User still must: add printed public key to GitHub (one‑time) & authorize repo 
 [CmdletBinding()]
 param(
     [string]$GitHubUser = 'mirzaanaswahid',
-    [string]$RepoName   = 'project_montreal_v5.0_prob_map',
+    [string]$RepoName   = 'project_montreal_v5.2',
     [switch]$SkipRepoCreate,          # Skip gh repo create even if gh exists
     [switch]$ForceNewKey,             # Regenerate SSH key
     [switch]$NoTag                    # Skip v5.0 tag

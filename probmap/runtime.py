@@ -28,6 +28,7 @@ class ProbMapRuntime:
     prob_path: str
     lc_raster_path: str | None = None
     hotspots_geojson: str | None = None
+    hotspots_csv: str | None = None  # fallback: hotspots_circles_SELECTED.csv (centers only)
 
     def __post_init__(self):
         if not os.path.isfile(self.meta_path):
@@ -52,29 +53,74 @@ class ProbMapRuntime:
             # Trust array shape if mismatch
             self.shape_rc = self.prob_grid.shape
 
-        # Hotspots geojson autodetect if not provided
+        # --------------- Hotspots discovery ---------------
+        base_dir = os.path.dirname(self.meta_path)
+        # Auto‑detect GeoJSON
         if self.hotspots_geojson is None:
-            cand = os.path.join(os.path.dirname(self.meta_path), "hotspot_circles.geojson")
+            cand = os.path.join(base_dir, "hotspot_circles.geojson")
             if os.path.isfile(cand):
                 self.hotspots_geojson = cand
+        # Auto‑detect CSV (selection export) if not explicitly given
+        if self.hotspots_csv is None:
+            cand_csv = os.path.join(base_dir, "hotspots_circles_SELECTED.csv")
+            if os.path.isfile(cand_csv):
+                self.hotspots_csv = cand_csv
 
         self.hotspots: List[Dict[str, Any]] = []
-        if self.hotspots_geojson and gpd is not None and os.path.isfile(self.hotspots_geojson):
+
+        # --- Preferred: GeoJSON (has buffered circle geometries so we can derive radius) ---
+        if not self.hotspots and self.hotspots_geojson and gpd is not None and os.path.isfile(self.hotspots_geojson):
             try:
                 gdf = gpd.read_file(self.hotspots_geojson)
                 for _, row in gdf.iterrows():
                     geom = row.geometry
-                    cx, cy = (geom.centroid.x, geom.centroid.y) if geom is not None else (None, None)
+                    if geom is None:
+                        continue
+                    cx, cy = geom.centroid.x, geom.centroid.y
                     self.hotspots.append({
                         "region_name": row.get("region_name"),
                         "prob_max": float(row.get("prob_max", np.nan)),
                         "prob_mean": float(row.get("prob_mean", np.nan)),
-                        "center": (float(cx), float(cy)) if cx is not None else None,
-                        "radius_m": float(np.sqrt(geom.area / np.pi)) if geom is not None else None,
+                        "center": (float(cx), float(cy)),
+                        # radius from equal‑area circle (geometry already buffered)
+                        "radius_m": float(np.sqrt(geom.area / np.pi)),
                     })
-            except Exception:
-                # Graceful degradation – hotspots remain empty
-                pass
+            except Exception as e:  # pragma: no cover
+                # Fall back to CSV below
+                print(f"[probmap-runtime] GeoJSON load failed ({e}); trying CSV fallback.")
+
+        # --- Fallback: CSV of selected hotspot centers (no geometry) ---
+        if not self.hotspots and self.hotspots_csv and os.path.isfile(self.hotspots_csv):
+            try:
+                import csv  # stdlib
+                # If metadata stored hotspot radius use it; else default to 338.6 (area equivalent to 600x600 m)
+                default_r = float(self.meta.get("hotspot_radius_m", 338.6))
+                with open(self.hotspots_csv, "r", newline="", encoding="utf-8") as f:
+                    reader = csv.DictReader(f)
+                    for row in reader:
+                        try:
+                            cx = float(row.get("x_center_600m"))
+                            cy = float(row.get("y_center_600m"))
+                        except (TypeError, ValueError):
+                            continue
+                        self.hotspots.append({
+                            "region_name": row.get("region_name"),
+                            "prob_max": float(row.get("prob_max", "nan") or np.nan),
+                            "prob_mean": float(row.get("prob_mean", "nan") or np.nan),
+                            "center": (cx, cy),
+                            "radius_m": default_r,
+                        })
+                if self.hotspots:
+                    print(f"[probmap-runtime] Loaded {len(self.hotspots)} hotspots from CSV fallback '{os.path.basename(self.hotspots_csv)}'.")
+            except Exception as e:  # pragma: no cover
+                print(f"[probmap-runtime] CSV hotspot load failed: {e}")
+
+        if not self.hotspots:
+            print("[probmap-runtime] No hotspots loaded (geojson/csv not found or empty).")
+        else:
+            # brief diagnostic (first 3)
+            head = ", ".join(f"({h['center'][0]:.1f},{h['center'][1]:.1f})" for h in self.hotspots[:3])
+            print(f"[probmap-runtime] Hotspots ready: {len(self.hotspots)} centers. First: {head} ...")
 
     def cell_center_xy(self, row: int, col: int) -> Tuple[float, float]:
         """Return (x,y) of the center of a cell given row/col using the affine."""

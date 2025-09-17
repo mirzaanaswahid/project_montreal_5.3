@@ -35,10 +35,10 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 # -------------------------------
 # PATHS
 # -------------------------------
-LANDCOVER_TIF = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.0_prob_map\files\landcover-2020-classification.tif"
-REGION_GEOJSON = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.0_prob_map\files\limites-administratives-agglomeration-nad83.geojson"
-THERMALS_CSV = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.0_prob_map\files\synthetic_thermal_data_20yr_landcover.csv"
-OUT_DIR = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.0_prob_map\probmap\probmap_output"
+LANDCOVER_TIF = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\files\landcover-2020-classification.tif"
+REGION_GEOJSON = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\files\limites-administratives-agglomeration-nad83.geojson"
+THERMALS_CSV = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\files\synthetic_thermal_data_20yr_landcover.csv"
+OUT_DIR = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\probmap\probmap_output"
 
 # -------------------------------
 # SETTINGS
@@ -68,12 +68,37 @@ AGG_HOTSPOT_CELL_M = 600.0
 # Circle radius: pick equal-area to a 600m x 600m square (≈338.6 m), or set your own.
 HOTSPOT_RADIUS_M = math.sqrt((AGG_HOTSPOT_CELL_M ** 2) / math.pi)  # ≈338.6
 
-TARGET_NAMES = [
+# --- Dynamic target region support ---
+# We allow overriding the static borough list using the coverage planner's
+# planning JSON (waypoints_planning.json) so that probability map generation
+# and coverage planning are always aligned.
+DEFAULT_TARGET_NAMES = [
     "Ahuntsic-Cartierville",
     "Villeray-Saint-Michel-Parc-Extension",
     "Rosemont-La Petite-Patrie",
     "Le Plateau-Mont-Royal",
 ]
+
+WAYPOINTS_PLANNING_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)),  # project root of probmap package
+    "assets", "waypoints", "waypoints_planning.json"
+)
+
+def load_target_names():
+    if os.path.exists(WAYPOINTS_PLANNING_PATH):
+        try:
+            with open(WAYPOINTS_PLANNING_PATH, "r", encoding="utf-8") as f:
+                plan = json.load(f)
+            sel = plan.get("cluster_summary", {}).get("selected_boroughs")
+            if isinstance(sel, list) and sel:
+                print(f"[regions] Using {len(sel)} selected boroughs from planning JSON.")
+                return sel
+        except Exception as e:
+            print(f"[warn] failed to load planning JSON regions ({e}); using defaults")
+    print("[regions] Using default target borough list (no planning JSON override).")
+    return DEFAULT_TARGET_NAMES
+
+TARGET_NAMES = load_target_names()
 
 # -------------------------------
 # HELPERS
@@ -586,8 +611,15 @@ def main():
         "affine_gdal": list(affine.to_gdal()),
         "raster_crs": str(raster_crs),
         "shape_rc": list(prob_map_2d.shape),
-        "description": "Thermal presence probability per cell (time-agnostic), four boroughs only.",
+        "description": "Thermal presence probability per cell (time-agnostic) for selected borough cluster.",
         "regions": TARGET_NAMES,
+        "hotspot_radius_m": float(HOTSPOT_RADIUS_M),
+        "grid_bounds_xy": {
+            "min_x": float(affine.c),
+            "max_x": float(affine.c + affine.a * prob_map_2d.shape[1]),
+            "max_y": float(affine.f),
+            "min_y": float(affine.f + affine.e * prob_map_2d.shape[0])
+        },
         "cv_summary": cv_summary
     }
     with open(os.path.join(OUT_DIR, "metadata_4boroughs.json"), "w") as f:
@@ -721,7 +753,16 @@ def main():
     print("[hotspots] quotas:", quotas)
     print("[hotspots] selected per region:", counts)
 
+    # Include explicit radius column for downstream consumers
+    if not hotspots_sel.empty and "radius_m" not in hotspots_sel.columns:
+        hotspots_sel["radius_m"] = float(HOTSPOT_RADIUS_M)
     hotspots_sel.to_csv(os.path.join(OUT_DIR, "hotspots_circles_SELECTED.csv"), index=False)
+    # Duplicate to alternate location (legacy/simulator fallback)
+    try:
+        alt_copy = os.path.join(os.path.dirname(OUT_DIR), "hotspots_circles_SELECTED.csv")
+        hotspots_sel.to_csv(alt_copy, index=False)
+    except Exception as e:
+        print(f"[warn] could not duplicate hotspot CSV: {e}")
     # Apply circular mask suppression
     # We have 100m cell centers in cells_with_region["x_center","y_center"]
     prob_new = cells_with_region["probability"].to_numpy()

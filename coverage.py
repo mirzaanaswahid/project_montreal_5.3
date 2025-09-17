@@ -1,20 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-coverage_planner.py — Montréal 4-borough cluster
-Generates lawnmower lanes, splits them among UAVs, renders a plot, and writes JSON.
 
-Designed to be compatible with:
-- detection.py FOV model (swath = 2*h*tan(FOV/2))
-- agent.py load_waypoints_from_json(): expects {"waypoints":[{"x","y","z"}]}
-
-Outputs (configurable):
-- Per-UAV agent JSON files with {"waypoints":[{"x","y","z"}], "mission_info":{...}}  [meters]
-- Optional combined planning JSON (regions/uavs)
-- Optional WGS84 lat/lon JSON file for GIS/GCS
-
-Author: (you)
-"""
 import json
 import math
 from dataclasses import dataclass
@@ -76,7 +62,7 @@ def _compress_collinear_pts(points: list[tuple[float, float]],
 from config import (GEOJSON_PATH, UTM_CRS, normalize_region_key, 
                    WAYPOINTS_PLANNING_PATH, WAYPOINTS_WGS84_PATH, 
                    WAYPOINTS_AGENT_TEMPLATE, COVERAGE_PLOT_PATH,
-                   UAV_PATH_SUMMARY_CSV)
+                   UAV_PATH_SUMMARY_CSV, PROBMAP_LC_RASTER)
 COMBINED_JSON_PATH = WAYPOINTS_PLANNING_PATH     # planning view (regions/uavs)
 WGS84_JSON_PATH    = WAYPOINTS_WGS84_PATH        # optional GIS output
 PLOT_PATH          = COVERAGE_PLOT_PATH
@@ -94,8 +80,27 @@ SHOW_PLOT = True
 SAVE_PLOT = True
 
 # CRS
-UTM_CRS = "EPSG:32618"    # projected CRS used for geometry & agent waypoints (meters)
+# We now derive the projected CRS dynamically from the land-cover raster used by
+# the probabilistic thermal map. Keep imported UTM_CRS as fallback.
 WGS84   = "EPSG:4326"     # optional export for GIS/GCS
+
+def _dynamic_projected_crs():
+    """Return CRS string from land-cover raster; fallback to configured UTM_CRS.
+
+    Ensures coverage planning and prob-map hotspots share identical coordinates.
+    """
+    try:
+        import rasterio
+        with rasterio.open(PROBMAP_LC_RASTER) as ds:
+            crs = ds.crs
+            if crs:
+                return str(crs)
+    except Exception as e:
+        print(f"[warn] dynamic CRS detection failed ({e}); fallback {UTM_CRS}")
+    return UTM_CRS
+
+PLANNER_CRS = _dynamic_projected_crs()
+print(f"[crs] coverage planner using CRS: {PLANNER_CRS}")
 
 # Platform / sensing (consistent with detection.py defaults)
 OP_ALT_M = 400.0
@@ -182,7 +187,9 @@ LANE_SPACING = swath_width_from_fov(OP_ALT_M, FOV_DEG) / OVERLAP  # ~667 m at 40
 
 # ------------------------ DATA LOADING ----------------------------
 def load_and_merge(path: str, crs: str) -> gpd.GeoDataFrame:
-    g = gpd.read_file(path).to_crs(crs)
+    g = gpd.read_file(path)
+    if str(g.crs) != str(crs):
+        g = g.to_crs(crs)
     g["key"] = g["NOM"].apply(normalize)
     df_attr["key"] = df_attr["Name"].apply(normalize)
     g = g.merge(df_attr, on="key", how="left")
@@ -416,22 +423,26 @@ def plot_cluster_with_lanes(subset: gpd.GeoDataFrame,
 
 # -------------------------- MAIN ---------------------------------
 def main():
-    # Load data & find cluster
-    gdf = load_and_merge(GEOJSON_PATH, UTM_CRS)
+    # Load data & find cluster (dynamic CRS)
+    gdf = load_and_merge(GEOJSON_PATH, PLANNER_CRS)
     adj = build_adjacency(gdf)
     indices, (num_high, score) = find_connected_four(gdf, adj, min_high=1)
     subset = gdf.iloc[indices].copy()
-
     # Transformers
-    to_wgs84 = Transformer.from_crs(UTM_CRS, WGS84, always_xy=True)
+    to_wgs84 = Transformer.from_crs(PLANNER_CRS, WGS84, always_xy=True)
+    # AOI bounds (union of selected regions)
+    union_geom = unary_union(subset.geometry)
+    minx, miny, maxx, maxy = union_geom.bounds
 
     # Planning JSON (combined)
     combined = {
         "meta": {
-            "crs_xy": UTM_CRS,
+            "crs_xy": PLANNER_CRS,
+            "crs_xy_source": "landcover_raster" if PLANNER_CRS != UTM_CRS else "config_fallback",
             "crs_ll": WGS84,
             "created_by": "coverage_planner",
-            "note": "boustrophedon lanes; contiguous column blocks per UAV"
+            "note": "boustrophedon lanes; contiguous column blocks per UAV",
+            "aoi_bounds_xy": {"min_x": minx, "min_y": miny, "max_x": maxx, "max_y": maxy}
         },
         "config": {
             "altitude_m": OP_ALT_M,

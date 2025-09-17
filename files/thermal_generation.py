@@ -424,8 +424,8 @@ if __name__ == "__main__":
     # GeoJSON (relative to repository as requested)
     GEOJSON = os.path.join(os.path.dirname(BASE_DIR), "files", "limites-administratives-agglomeration-nad83.geojson")
     # Landcover raster (absolute path as provided)
-    LANDCOVER = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.0_prob_map\files\landcover-2020-classification.tif"
-    # Output folder inside repo: project_montreal_v5.0_prob_map/files/synthetic_output
+    LANDCOVER = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\files\landcover-2020-classification.tif"
+    # Output folder inside repo: project_montreal_v5.2/files/synthetic_output
     OUT_DIR = os.path.join(BASE_DIR, "synthetic_output")
 
     os.makedirs(OUT_DIR, exist_ok=True)
