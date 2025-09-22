@@ -27,6 +27,18 @@ from typing import Tuple, Optional, Union, List, Dict, Any
 import numpy as np
 import math
 from shapely.geometry import Point, MultiPoint  # for AOI constraint validation and creation
+import random
+
+# Optional CSV support for hotspot-aware spawning
+try:
+    import pandas as pd  # noqa: F401
+except Exception:  # pragma: no cover
+    pd = None  # Fallback: we can later use csv if needed
+
+try:  # Try to leverage config paths if available
+    from config import PROBMAP_META_PATH, PROBMAP_PROB_PATH
+except Exception:  # pragma: no cover
+    PROBMAP_META_PATH, PROBMAP_PROB_PATH = None, None
 
 # ---------------------------- Limits / knobs -----------------------------
 
@@ -67,6 +79,94 @@ THERMAL_PARAMS: Dict[str, Dict[str, Tuple[float, float]]] = {
 def _sample_pos(mu_sigma: Tuple[float, float], low_clip: float = 1.0) -> float:
     mu, sigma = mu_sigma
     return float(max(low_clip, np.random.normal(mu, sigma)))
+
+
+# --------------------------- Hotspot utilities ---------------------------
+
+def _default_hotspot_candidates() -> List[str]:
+    """Return likely paths for hotspots CSV (best-first)."""
+    cands: List[str] = []
+    try:
+        import os
+        if PROBMAP_META_PATH:
+            cands.append(os.path.join(os.path.dirname(PROBMAP_META_PATH), "hotspots_circles_SELECTED.csv"))
+        if PROBMAP_PROB_PATH and (os.path.dirname(PROBMAP_PROB_PATH) != os.path.dirname(PROBMAP_META_PATH or "")):
+            cands.append(os.path.join(os.path.dirname(PROBMAP_PROB_PATH), "hotspots_circles_SELECTED.csv"))
+        # Workspace default
+        cands.append(r"C:\code\baseline\assets\probmap_out\hotspots_circles_SELECTED.csv")
+    except Exception:
+        pass
+    return cands
+
+
+def load_hotspots_from_csv(csv_path: Optional[str] = None) -> List[Dict[str, Any]]:
+    """
+    Load hotspot circles from CSV. Returns list of dicts with keys:
+      { 'cx': float, 'cy': float, 'radius_m': float, 'prob_mean': Optional[float] }
+    If pandas is not available or CSV not found, returns empty list.
+    """
+    import os
+    if pd is None:
+        return []
+    paths: List[str] = []
+    if csv_path:
+        paths.append(csv_path)
+    paths.extend([p for p in _default_hotspot_candidates() if p not in paths])
+    path = next((p for p in paths if os.path.isfile(p)), None)
+    if not path:
+        return []
+    try:
+        df = pd.read_csv(path)
+        # Column picking compatible with exporter
+        def pick(cands):
+            for c in cands:
+                if c in df.columns:
+                    return c
+            return None
+        cx_col = pick(["x_center_600m", "x", "cx", "center_x", "easting"])  # meters
+        cy_col = pick(["y_center_600m", "y", "cy", "center_y", "northing"])  # meters
+        r_col  = pick(["radius_m", "radius", "r"])  # meters
+        pm_col = pick(["prob_mean", "p_mean", "p"])
+        out = []
+        for _, row in df.iterrows():
+            try:
+                cx = float(row[cx_col]) if cx_col else None
+                cy = float(row[cy_col]) if cy_col else None
+                if cx is None or cy is None:
+                    continue
+                r = None
+                if r_col and (r_col in row) and (not pd.isna(row[r_col])):
+                    r = float(row[r_col])
+                if r is None or r <= 0:
+                    r = 338.6  # default
+                pm = None
+                if pm_col and (pm_col in row) and (not pd.isna(row[pm_col])):
+                    pm = float(row[pm_col])
+                out.append({"cx": cx, "cy": cy, "radius_m": r, "prob_mean": pm})
+            except Exception:
+                continue
+        return out
+    except Exception:
+        return []
+
+
+def _hotspot_weights(hotspots: List[Dict[str, Any]], mode: str = "area", alpha: float = 0.5) -> np.ndarray:
+    """Compute selection weights for hotspots by area, density (prob_mean), or a blend."""
+    if not hotspots:
+        return np.array([], dtype=float)
+    # Areas (pi r^2)
+    areas = np.array([math.pi * float(max(1.0, h.get("radius_m", 0.0))) ** 2 for h in hotspots], dtype=float)
+    areas = areas / areas.sum() if areas.sum() > 0 else np.ones(len(areas)) / max(1, len(areas))
+    if mode == "area":
+        return areas
+    dens = np.array([float(h.get("prob_mean") or 0.0) for h in hotspots], dtype=float)
+    s = dens.sum()
+    dens = dens / s if s > 0 else np.ones(len(dens)) / max(1, len(dens))
+    if mode == "density":
+        return dens
+    w = (1.0 - float(alpha)) * areas + float(alpha) * dens
+    ws = w.sum()
+    return w / ws if ws > 0 else np.ones(len(w)) / max(1, len(w))
 
 
 # ------------------------------- Model -----------------------------------
@@ -287,6 +387,12 @@ def spawn_random_thermal_in_regions(
     max_attempts: int = 80,
     rng: Optional[np.random.Generator] = None,
     aoi_polygon: Optional[Any] = None,             # << NEW: AOI constraint
+    # --- Hotspot-aware knobs ---
+    hotspots: Optional[List[Dict[str, Any]]] = None,
+    hotspot_csv_path: Optional[str] = None,
+    p_hotspot: float = 0.5,
+    hotspot_weight_mode: str = "area",
+    hotspot_alpha: float = 0.5,
 ) -> Optional[Thermal]:
     """
     Region-aware spawner: pick a region (weighted), sample inside its polygon,
@@ -302,6 +408,12 @@ def spawn_random_thermal_in_regions(
     existing_thermals = existing_thermals or []
     rng = rng or np.random.default_rng()
 
+    # Load hotspots only once if not provided
+    if hotspots is None:
+        hotspots = load_hotspots_from_csv(hotspot_csv_path)
+    # Precompute hotspot weights if any
+    hs_weights = _hotspot_weights(hotspots, mode=hotspot_weight_mode, alpha=hotspot_alpha) if hotspots else np.array([])
+
     weights = _region_weights(regions, mode=weight_mode, alpha=alpha)
 
     # Precompute mean radius by condition for a conservative separation test
@@ -312,25 +424,41 @@ def spawn_random_thermal_in_regions(
     }
     
     for _ in range(max_attempts):
-        # choose region
-        idx = int(rng.choice(len(regions), p=weights))
-        region = regions[idx]
+        # Decide sampling source: hotspot vs region polygon
+        use_hotspot = (hotspots is not None and len(hotspots) > 0 and rng.random() < float(p_hotspot))
+        if use_hotspot:
+            # Weighted hotspot selection
+            if hs_weights.size == 0:
+                use_hotspot = False
+            else:
+                idx = int(rng.choice(len(hotspots), p=hs_weights))
+                hs = hotspots[idx]
+                cx = float(hs.get('cx'))
+                cy = float(hs.get('cy'))
+                r  = float(max(1.0, hs.get('radius_m', 0.0)))
+                # Uniform in circle via polar sampling with radius sqrt(U)*r
+                ang = rng.uniform(0.0, 2.0 * math.pi)
+                rad = math.sqrt(rng.uniform(0.0, 1.0)) * r
+                x = cx + rad * math.cos(ang)
+                y = cy + rad * math.sin(ang)
+                # AOI constraint if provided
+                if aoi_polygon is not None:
+                    if not aoi_polygon.contains(Point(float(x), float(y))):
+                        continue
+        if not use_hotspot:
+            # choose region and sample inside polygon
+            idx = int(rng.choice(len(regions), p=weights))
+            region = regions[idx]
+            geom = region.geom if aoi_polygon is None else region.geom.intersection(aoi_polygon)
+            if geom.is_empty or getattr(geom, "area", 0.0) <= 0.0:
+                continue
+            pt = _sample_point_in_polygon(geom, rng, max_tries=120)
+            if pt is None:
+                continue
+            x, y = pt
 
-        # NEW: clip region to AOI if provided
-        geom = region.geom if aoi_polygon is None else region.geom.intersection(aoi_polygon)
-        if geom.is_empty or getattr(geom, "area", 0.0) <= 0.0:
-            continue
-
-        # sample a point inside region polygon (or clipped region)
-        pt = _sample_point_in_polygon(geom, rng, max_tries=120)
-        if pt is None:
-            continue
-        x, y = pt
-
-        # draw condition
+        # draw condition and enforce separation
         condition = str(rng.choice(THERMAL_CONDITIONS, p=condition_weights))
-
-        # coarse separation using candidate mean radius
         cand_r_mean = max(1.0, float(radius_mean[condition]))
         ok = True
         for th in existing_thermals:
@@ -344,7 +472,6 @@ def spawn_random_thermal_in_regions(
         if not ok:
             continue
 
-        # create thermal with exact sampled parameters; final separation naturally satisfied
         t0 = 0.0 if now is None else float(now)
         return Thermal(center=(x, y), condition=condition, t0=t0)
 
@@ -362,6 +489,12 @@ def spawn_random_thermal(
     condition_weights: Tuple[float, float, float] = (0.25, 0.50, 0.25),
     max_attempts: int = 80,
     aoi_polygon: Optional[Any] = None,             # << NEW: AOI constraint
+    # --- Hotspot-aware knobs ---
+    hotspots: Optional[List[Dict[str, Any]]] = None,
+    hotspot_csv_path: Optional[str] = None,
+    p_hotspot: float = 0.5,
+    hotspot_weight_mode: str = "area",
+    hotspot_alpha: float = 0.5,
 ) -> Optional[Thermal]:
     """
     Backward-compatible wrapper.
@@ -377,13 +510,23 @@ def spawn_random_thermal(
             alpha=alpha,
             condition_weights=condition_weights,
             max_attempts=max_attempts,
-            aoi_polygon=aoi_polygon,   # << pass through AOI constraint
+            aoi_polygon=aoi_polygon,
+            hotspots=hotspots,
+            hotspot_csv_path=hotspot_csv_path,
+            p_hotspot=p_hotspot,
+            hotspot_weight_mode=hotspot_weight_mode,
+            hotspot_alpha=hotspot_alpha,
         )
 
     # --- legacy rectangular spawning ---
     existing_thermals = existing_thermals or []
     minx, maxx, miny, maxy = area_bounds
     rng = np.random.default_rng()
+
+    # Prepare hotspots if requested
+    if hotspots is None:
+        hotspots = load_hotspots_from_csv(hotspot_csv_path)
+    hs_weights = _hotspot_weights(hotspots, mode=hotspot_weight_mode, alpha=hotspot_alpha) if hotspots else np.array([])
 
     # conservative radius by condition for separation check
     radius_mean = {
@@ -393,8 +536,22 @@ def spawn_random_thermal(
     }
 
     for _ in range(max_attempts):
-        x = float(rng.uniform(minx, maxx))
-        y = float(rng.uniform(miny, maxy))
+        use_hotspot = (hotspots is not None and len(hotspots) > 0 and rng.random() < float(p_hotspot))
+        if use_hotspot and hs_weights.size > 0:
+            idx = int(rng.choice(len(hotspots), p=hs_weights))
+            hs = hotspots[idx]
+            cx = float(hs.get('cx'))
+            cy = float(hs.get('cy'))
+            r  = float(max(1.0, hs.get('radius_m', 0.0)))
+            ang = rng.uniform(0.0, 2.0 * math.pi)
+            rad = math.sqrt(rng.uniform(0.0, 1.0)) * r
+            x = cx + rad * math.cos(ang)
+            y = cy + rad * math.sin(ang)
+            if aoi_polygon is not None and not aoi_polygon.contains(Point(float(x), float(y))):
+                continue
+        else:
+            x = float(rng.uniform(minx, maxx))
+            y = float(rng.uniform(miny, maxy))
         condition = str(rng.choice(THERMAL_CONDITIONS, p=condition_weights))
         cand_r_mean = max(1.0, float(radius_mean[condition]))
 
