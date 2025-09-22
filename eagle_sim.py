@@ -22,6 +22,7 @@ from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 from collections import defaultdict
 import pandas as pd  # for optional hotspot CSV overlay
 import csv
+from shapely.geometry import Point as _SPoint, LineString as _SLine, MultiLineString as _SMultiLine
 
 # NEW: prob-map config + runtime
 from config import (
@@ -56,6 +57,17 @@ THERMAL_COLORS = {"High": "#7a0177", "Medium": "#c51b8a", "Low": "#f768a1"}  # m
 
 # Visualization toggles
 SHOW_ONLY_WITHIN_AOI = True  # set False to see all events/thermals regardless of AOI
+
+# Designated regions filter (display only inside these boroughs)
+DESIGNATED_BOROUGHS = [
+    "Ahuntsic-Cartierville",
+    "Villeray-Saint-Michel-Parc-Extension",
+    "Rosemont-La Petite-Patrie",
+    "Le Plateau-Mont-Royal",
+]
+
+# Proximity threshold to planned path/waypoints (meters)
+PATH_PROXIMITY_M = 600.0
 
 
 # -------- helpers --------
@@ -139,16 +151,19 @@ class EAGLESimulation:
         # AOI holders
         self.aoi_bounds = None            # (minx, maxx, miny, maxy)
         self.selected_boroughs = []       # names coming from waypoint JSONs
+        self._planned_path_geom = None    # shapely MultiLineString of planned paths
         
         self._create_agents_from_waypoints(num_agents)
 
-        # environment (fully owned by world.py) — constrain to AOI + selected boroughs
+        # environment (fully owned by world.py) — constrain to AOI + designated boroughs
         self.world = SimulationWorld(
             bounds=self.aoi_bounds,
             use_regions=True,
-            selected_boroughs=self.selected_boroughs or None,
+            selected_boroughs=DESIGNATED_BOROUGHS,
             enable_weather=False
         )
+        # Override selected_boroughs to designated list for clarity/logging
+        self.selected_boroughs = list(DESIGNATED_BOROUGHS)
 
         # --- Optional: static hotspot-circle overlays from CSV ---
         self.hotspot_circles = []
@@ -386,6 +401,29 @@ class EAGLESimulation:
                 pass
         self.selected_boroughs = sorted(region_set)
 
+        # Build planned path geometry (union of all agent waypoint segments)
+        try:
+            segs = []
+            for a in self.agents:
+                wps = getattr(a, "waypoints", []) or []
+                if len(wps) < 2:
+                    continue
+                for i in range(len(wps) - 1):
+                    (x1, y1, _z1) = wps[i]
+                    (x2, y2, _z2) = wps[i + 1]
+                    if (x1, y1) != (x2, y2):
+                        segs.append(_SLine([(float(x1), float(y1)), (float(x2), float(y2))]))
+            if segs:
+                self._planned_path_geom = _SMultiLine(segs)
+                self.logger.info(f"[path] Planned path geometry built with {len(segs)} segments.")
+            else:
+                self._planned_path_geom = None
+        except Exception as _e:
+            try:
+                self.logger.info(f"[path] Could not build planned-path geometry: {_e}")
+            except Exception:
+                pass
+
     # ---------- run loop ----------
     def run(self):
         self.logger.info(f"Starting simulation with {len(self.agents)} agents.")
@@ -612,6 +650,37 @@ class EAGLESimulation:
         """Return True if (x,y) should be rendered given AOI toggle."""
         return self._within_aoi(x, y) if SHOW_ONLY_WITHIN_AOI else True
 
+    def _inside_designated_regions(self, x: float, y: float) -> bool:
+        """Check if a point lies inside any of the designated region polygons (if available)."""
+        try:
+            regs = getattr(self.world, "regions", []) or []
+            if not regs:
+                # If region shapes aren't available, fall back to name filter via world.selected_boroughs
+                return True
+            pt = _SPoint(float(x), float(y))
+            for r in regs:
+                name = getattr(r, "name", None)
+                if name not in DESIGNATED_BOROUGHS:
+                    continue
+                geom = getattr(r, "geom", None)
+                if geom is not None and geom.buffer(0).contains(pt):
+                    return True
+            return False
+        except Exception:
+            return True
+
+    def _close_to_planned(self, x: float, y: float) -> bool:
+        """Check proximity to the planned path geometry within PATH_PROXIMITY_M."""
+        try:
+            if self._planned_path_geom is None:
+                # If no geometry, don't filter by proximity
+                return True
+            pt = _SPoint(float(x), float(y))
+            d = float(self._planned_path_geom.distance(pt))
+            return d <= float(PATH_PROXIMITY_M)
+        except Exception:
+            return True
+
     def _draw(self):
         self.ax.clear()
 
@@ -666,7 +735,7 @@ class EAGLESimulation:
 
         # ----- LIVE overlays (clipped to AOI) -----
         if self.features:
-            # Events
+            # Events (filter: inside designated regions AND close to planned path)
             try:
                 events = self.world.get_active_events() or []
                 total_events = len(events)
@@ -674,7 +743,12 @@ class EAGLESimulation:
                 for e in events:
                     cx = float(getattr(e, "cx", getattr(e, "x", 0.0)))
                     cy = float(getattr(e, "cy", getattr(e, "y", 0.0)))
+                    # Spatial filters
                     if not self._passes_aoi(cx, cy):
+                        continue
+                    if not self._inside_designated_regions(cx, cy):
+                        continue
+                    if not self._close_to_planned(cx, cy):
                         continue
                     rad = float(getattr(e, "radius", 50.0))
                     level = str(getattr(e, "level", "Medium"))
@@ -696,7 +770,7 @@ class EAGLESimulation:
             except Exception:
                 pass
 
-            # Thermals
+            # Thermals (filter: inside designated regions AND close to planned path)
             try:
                 thermals = self.world.get_active_thermals() or []
                 total_thermals = len(thermals)
@@ -706,7 +780,12 @@ class EAGLESimulation:
                         cx, cy = float(th.center[0]), float(th.center[1])
                     else:
                         cx = float(getattr(th, "x", 0.0)); cy = float(getattr(th, "y", 0.0))
+                    # Spatial filters
                     if not self._passes_aoi(cx, cy):
+                        continue
+                    if not self._inside_designated_regions(cx, cy):
+                        continue
+                    if not self._close_to_planned(cx, cy):
                         continue
                     r   = float(getattr(th, "radius", getattr(th, "radius_m", 150.0)))
                     cond = str(getattr(th, "condition", "Medium"))
