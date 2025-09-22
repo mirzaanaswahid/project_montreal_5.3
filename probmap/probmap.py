@@ -35,10 +35,10 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 # -------------------------------
 # PATHS
 # -------------------------------
-LANDCOVER_TIF = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\files\landcover-2020-classification.tif"
-REGION_GEOJSON = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\files\limites-administratives-agglomeration-nad83.geojson"
-THERMALS_CSV = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\files\synthetic_thermal_data_20yr_landcover.csv"
-OUT_DIR = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\probmap\probmap_output"
+LANDCOVER_TIF = r"C:\code\baseline\files\landcover-2020-classification.tif"
+REGION_GEOJSON = r"C:\code\baseline\files\limites-administratives-agglomeration-nad83.geojson"
+THERMALS_CSV = r"C:\code\baseline\files\synthetic_output\synthetic_thermal_data_20yr_landcover.csv"
+OUT_DIR = r"C:\code\baseline\assets\probmap_out"
 
 # -------------------------------
 # SETTINGS
@@ -79,23 +79,41 @@ DEFAULT_TARGET_NAMES = [
     "Le Plateau-Mont-Royal",
 ]
 
-WAYPOINTS_PLANNING_PATH = os.path.join(
-    os.path.dirname(os.path.dirname(__file__)),  # project root of probmap package
-    "assets", "waypoints", "waypoints_planning.json"
-)
+WAYPOINTS_PLANNING_PATH = r"C:\code\baseline\assets\waypoints\waypoints_planning.json"
 
 def load_target_names():
-    if os.path.exists(WAYPOINTS_PLANNING_PATH):
+    p = WAYPOINTS_PLANNING_PATH
+    if os.path.isfile(p):
         try:
-            with open(WAYPOINTS_PLANNING_PATH, "r", encoding="utf-8") as f:
+            with open(p, "r", encoding="utf-8") as f:
                 plan = json.load(f)
             sel = plan.get("cluster_summary", {}).get("selected_boroughs")
             if isinstance(sel, list) and sel:
                 print(f"[regions] Using {len(sel)} selected boroughs from planning JSON.")
                 return sel
         except Exception as e:
-            print(f"[warn] failed to load planning JSON regions ({e}); using defaults")
-    print("[regions] Using default target borough list (no planning JSON override).")
+            print(f"[warn] failed to load planning JSON regions ({e}); trying directory aggregation…")
+    # Fallback: aggregate unique region names from individual agent files in directory
+    way_dir = os.path.dirname(p) if os.path.splitext(p)[1] else p
+    try:
+        names = set()
+        for fn in os.listdir(way_dir):
+            if not fn.lower().startswith("waypoints_agent__") or not fn.lower().endswith(".json"):
+                continue
+            fp = os.path.join(way_dir, fn)
+            with open(fp, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            # Optional: pre-embedded region list
+            meta = data.get("mission_info", {})
+            region = meta.get("region") or meta.get("borough")
+            if region:
+                names.add(str(region))
+        if names:
+            print(f"[regions] Using {len(names)} regions inferred from agent JSON metadata.")
+            return sorted(names)
+    except Exception as e:
+        print(f"[warn] directory aggregation failed ({e})")
+    print("[regions] Using default target borough list (no planning info).")
     return DEFAULT_TARGET_NAMES
 
 TARGET_NAMES = load_target_names()

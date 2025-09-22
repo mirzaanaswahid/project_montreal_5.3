@@ -10,33 +10,76 @@ import rasterio
 import matplotlib.pyplot as plt
 
 # ---------- YOUR PATHS ----------
-LANDCOVER_TIF   = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\files\landcover-2020-classification.tif"
-REGION_GEOJSON  = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\files\limites-administratives-agglomeration-nad83.geojson"
-PLAN_JSON       = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_planning.json"
-AGENTS_DIR      = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints"
+LANDCOVER_TIF   = r"C:\code\baseline\files\landcover-2020-classification.tif"
+REGION_GEOJSON  = r"C:\code\baseline\files\limites-administratives-agglomeration-nad83.geojson"
+PLAN_JSON       = r"C:\code\baseline\assets\waypoints"  # can be a folder or a JSON file
+AGENTS_DIR      = r"C:\code\baseline\assets\waypoints"
 AGENTS_GLOB     = os.path.join(AGENTS_DIR, "waypoints_agent__*.json")
-HOTSPOTS_CSV    = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\probmap\probmap_output\hotspots_circles_SELECTED.csv"
+HOTSPOTS_CSV    = r"C:\code\baseline\assets\probmap_out\hotspots_circles_SELECTED.csv"
 
 # ---------- LOAD COMMON CRS FROM RASTER ----------
 with rasterio.open(LANDCOVER_TIF) as ds:
     RASTER_CRS = ds.crs
 
-# ---------- READ SELECTED REGIONS FROM PLANNING JSON ----------
-with open(PLAN_JSON, "r", encoding="utf-8") as f:
-    plan = json.load(f)
+# ---------- READ SELECTED REGIONS FROM PLANNING JSON (OR FOLDER) ----------
+plan = None
+plan_path = PLAN_JSON
+if os.path.isdir(plan_path):
+    candidate = os.path.join(plan_path, "waypoints_planning.json")
+    if os.path.isfile(candidate):
+        plan_path = candidate
+if os.path.isfile(plan_path):
+    with open(plan_path, "r", encoding="utf-8") as f:
+        plan = json.load(f)
 
-if "cluster_summary" in plan and "selected_boroughs" in plan["cluster_summary"]:
-    targets = plan["cluster_summary"]["selected_boroughs"]
-else:
-    # fallback: names listed under regions[]
-    targets = [r["name"] for r in plan.get("regions", [])]
+targets = None
+if isinstance(plan, dict):
+    if "cluster_summary" in plan and "selected_boroughs" in plan["cluster_summary"]:
+        targets = plan["cluster_summary"]["selected_boroughs"]
+    elif "regions" in plan:
+        targets = [r.get("name") for r in plan.get("regions", []) if isinstance(r, dict) and r.get("name")]
 
 g_all = gpd.read_file(REGION_GEOJSON)
 # pick a name column
-name_col = next((c for c in ["NOM","name","NOM_OFF","NOM_ABR","borough"] if c in g_all.columns), None)
+name_col = next((c for c in ["NOM","name","NOM_OFF","NOM_ABR","borough","arrond"] if c in g_all.columns), None)
 if name_col is None:
     # pick first object dtype column
     name_col = next(c for c in g_all.columns if g_all[c].dtype == object)
+
+# ---------- LOAD WAYPOINT FILES (needed if we must derive targets) ----------
+agent_files = sorted(glob.glob(AGENTS_GLOB))
+if not agent_files:
+    # explicit fallback list (user-provided EAGLE files)
+    explicit_candidates = [
+        r"C:\code\baseline\assets\waypoints\waypoints_agent__EAGLE_1.json",
+        r"C:\code\baseline\assets\waypoints\waypoints_agent__EAGLE_2.json",
+        r"C:\code\baseline\assets\waypoints\waypoints_agent__EAGLE_3.json",
+        r"C:\code\baseline\assets\waypoints\waypoints_agent__EAGLE_4.json",
+        r"C:\code\baseline\assets\waypoints\waypoints_agent__EAGLE_5.json",
+        r"C:\code\baseline\assets\waypoints\waypoints_agent__EAGLE_6.json",
+    ]
+    agent_files = [p for p in explicit_candidates if os.path.isfile(p)]
+
+# Derive targets from agent waypoints if planning JSON absent or empty
+if not targets or len(targets) == 0:
+    rows = []
+    for fp in agent_files:
+        with open(fp, "r", encoding="utf-8") as jf:
+            data = json.load(jf)
+        for wp in data.get("waypoints", []):
+            x = wp.get("x"); y = wp.get("y")
+            if x is None or y is None:
+                continue
+            rows.append((float(x), float(y)))
+    if not rows:
+        raise RuntimeError("Cannot derive target regions: no waypoints found and no planning JSON with selected_boroughs.")
+    # Construct points in raster CRS (assumed consistent with waypoints)
+    g_pts = gpd.GeoDataFrame(geometry=[Point(x,y) for x,y in rows], crs=RASTER_CRS)
+    g_reg = g_all.to_crs(RASTER_CRS) if g_all.crs != RASTER_CRS else g_all
+    joined = gpd.sjoin(g_pts, g_reg[[name_col, "geometry"]], how="left", predicate="covered_by")
+    targets = sorted(set(joined[name_col].dropna().astype(str).tolist()))
+    if not targets:
+        raise RuntimeError("Failed to infer target regions from waypoint locations.")
 
 # filter to selected boroughs and project to raster CRS
 g_sel = g_all[g_all[name_col].isin(targets)].copy()
@@ -45,36 +88,47 @@ if g_sel.empty:
 g_sel = g_sel.to_crs(RASTER_CRS)
 union_regions = unary_union(g_sel.geometry)
 
-# ---------- LOAD WAYPOINT FILES ----------
-agent_files = sorted(glob.glob(AGENTS_GLOB))
-if not agent_files:
-    # allow running with just a subset (explicit files) if needed
-    explicit_candidates = [
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__villeray_saint_michel_parc_extension__u3.json",
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__villeray_saint_michel_parc_extension__u2.json",
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__villeray_saint_michel_parc_extension__u1.json",
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__rosemont_la_petite_patrie__u3.json",
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__rosemont_la_petite_patrie__u2.json",
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__rosemont_la_petite_patrie__u1.json",
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__le_plateau_mont_royal__u3.json",
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__le_plateau_mont_royal__u2.json",
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__le_plateau_mont_royal__u1.json",
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__ahuntsic_cartierville__u2.json",
-        r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\assets\waypoints\waypoints_agent__ahuntsic_cartierville__u1.json",
-    ]
-    agent_files = [p for p in explicit_candidates if os.path.isfile(p)]
-
 if not agent_files:
     raise RuntimeError("No waypoint agent JSONs found. Check AGENTS_GLOB or explicit list.")
 
-lines, pts = [], []
+raw_lines, raw_pts = [], []
 for fp in agent_files:
     with open(fp, "r", encoding="utf-8") as jf:
         data = json.load(jf)
     wps = [(wp["x"], wp["y"]) for wp in data["waypoints"]]
     if len(wps) >= 2:
-        lines.append(LineString(wps))
-    pts.extend(wps)
+        raw_lines.append(LineString(wps))
+    raw_pts.extend(wps)
+
+# Detect waypoint CRS by trying common candidates and maximizing in-region coverage
+from rasterio.crs import CRS
+import pyproj
+
+candidates = [
+    CRS.from_epsg(32618),  # WGS84 / UTM 18N
+    CRS.from_epsg(26918),  # NAD83 / UTM 18N
+]
+
+best = {"crs": None, "pct": -1.0}
+if raw_pts:
+    for cand in candidates:
+        g_tmp = gpd.GeoDataFrame(geometry=[Point(x, y) for x, y in raw_pts], crs=cand)
+        g_tmp = g_tmp.to_crs(RASTER_CRS)
+        pct = float(g_tmp.covered_by(union_regions).sum()) / max(1, len(g_tmp)) * 100.0
+        if pct > best["pct"]:
+            best = {"crs": cand, "pct": pct}
+
+# Build final waypoint points/lines in raster CRS
+if best["crs"] is not None:
+    g_wp = gpd.GeoDataFrame(geometry=[Point(x, y) for x, y in raw_pts], crs=best["crs"])\
+            .to_crs(RASTER_CRS)
+    # transform lines
+    project = pyproj.Transformer.from_crs(best["crs"], RASTER_CRS, always_xy=True).transform
+    lines = [LineString([project(x, y) for x, y in ln.coords]) for ln in raw_lines]
+else:
+    # assume already in raster CRS
+    g_wp = gpd.GeoDataFrame(geometry=[Point(x, y) for x, y in raw_pts], crs=RASTER_CRS)
+    lines = raw_lines
 
 wp_union = unary_union(lines) if lines else None
 
@@ -102,7 +156,6 @@ if n_out > 0:
         dists_out.append(union_regions.distance(p))
 min_dist_out = (min(dists_out) if dists_out else 0.0)
 
-g_wp = gpd.GeoDataFrame(geometry=[Point(x,y) for x,y in pts], crs=RASTER_CRS)
 pct_wp_in = 100.0 * float(g_wp.covered_by(union_regions).sum()) / max(1, len(g_wp))
 
 dist_lines_to_regions = float(wp_union.distance(union_regions)) if wp_union is not None else 0.0
@@ -136,6 +189,6 @@ def show_plot():
 
 if __name__ == "__main__":
     # set to True if you want the visualization to pop up
-    WANT_PLOT = True
+    WANT_PLOT = False
     if WANT_PLOT:
         show_plot()

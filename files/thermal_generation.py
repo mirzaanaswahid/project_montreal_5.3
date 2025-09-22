@@ -421,10 +421,10 @@ def build_probability_map(cfg: ProbMapConfig) -> Tuple[str, str]:
 if __name__ == "__main__":
     # Inputs (updated to local repo paths)
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    # GeoJSON (relative to repository as requested)
-    GEOJSON = os.path.join(os.path.dirname(BASE_DIR), "files", "limites-administratives-agglomeration-nad83.geojson")
-    # Landcover raster (absolute path as provided)
-    LANDCOVER = r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\files\landcover-2020-classification.tif"
+    # GeoJSON (absolute local path as requested)
+    GEOJSON = r"C:\code\baseline\files\limites-administratives-agglomeration-nad83.geojson"
+    # Landcover raster (absolute local path as requested)
+    LANDCOVER = r"C:\code\baseline\files\landcover-2020-classification.tif"
     # Output folder inside repo: project_montreal_v5.2/files/synthetic_output
     OUT_DIR = os.path.join(BASE_DIR, "synthetic_output")
 

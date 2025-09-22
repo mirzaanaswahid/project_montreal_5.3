@@ -23,6 +23,9 @@ from collections import defaultdict
 import pandas as pd  # for optional hotspot CSV overlay
 import csv
 from shapely.geometry import Point as _SPoint, LineString as _SLine, MultiLineString as _SMultiLine
+from rasterio.crs import CRS as _CRS
+import rasterio as _rio
+import pyproj as _pyproj
 
 # NEW: prob-map config + runtime
 from config import (
@@ -168,11 +171,44 @@ class EAGLESimulation:
         # --- Optional: static hotspot-circle overlays from CSV ---
         self.hotspot_circles = []
         try:
-            csv_candidates = [
+            # Attempt to infer simulation CRS from waypoints
+            def _infer_sim_crs_from_waypoints():
+                xs, ys = [], []
+                for a in self.agents:
+                    for wp in getattr(a, 'waypoints', []) or []:
+                        if len(wp) >= 2:
+                            xs.append(float(wp[0])); ys.append(float(wp[1]))
+                if not xs or not ys:
+                    return None
+                mx, my = float(np.mean(xs)), float(np.mean(ys))
+                # Heuristics: UTM18N (EPSG:32618) ~ x 300k-700k, y 4.5M-5.5M
+                if 300000.0 <= mx <= 800000.0 and 4.0e6 <= my <= 6.0e6:
+                    return _CRS.from_epsg(32618)
+                # Montreal local grid (EPSG:3979) looks like x ~ 1.6e6 and y ~ -1e5
+                if 1.3e6 <= mx <= 1.8e6 and -3.0e5 <= my <= 3.0e5:
+                    return _CRS.from_epsg(3979)
+                return None
+
+            sim_crs = _infer_sim_crs_from_waypoints()
+
+            # Prefer paths relative to configured probmap outputs, then fall back to known absolute paths
+            csv_candidates = []
+            try:
+                # same directory as probmap metadata/probability files
+                if PROBMAP_META_PATH:
+                    csv_candidates.append(os.path.join(os.path.dirname(PROBMAP_META_PATH), "hotspots_circles_SELECTED.csv"))
+                if PROBMAP_PROB_PATH and os.path.dirname(PROBMAP_PROB_PATH) != os.path.dirname(PROBMAP_META_PATH):
+                    csv_candidates.append(os.path.join(os.path.dirname(PROBMAP_PROB_PATH), "hotspots_circles_SELECTED.csv"))
+            except Exception:
+                pass
+            # common workspace location for generated probmap outputs
+            csv_candidates.append(r"C:\code\baseline\assets\probmap_out\hotspots_circles_SELECTED.csv")
+            # legacy fallbacks
+            csv_candidates.extend([
                 "/mnt/data/hotspots_circles_SELECTED.csv",
                 r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\probmap\probmap_output\hotspots_circles_SELECTED.csv",
                 r"C:\ETS\research-3\probmap2.0\project_montreal_v5.2\probmap\hotspots_circles_SELECTED.csv",
-            ]
+            ])
             csv_path = next((p for p in csv_candidates if os.path.isfile(p)), None)
             if csv_path:
                 df = pd.read_csv(csv_path)
@@ -198,10 +234,25 @@ class EAGLESimulation:
                                 default_r = float(_meta.get('hotspot_radius_m', default_r))
                     except Exception:
                         pass
+                    # Determine CRS of hotspot CSV from landcover raster (probmap grid)
+                    src_crs = None
+                    try:
+                        with _rio.open(PROBMAP_LC_RASTER) as _ds:
+                            src_crs = _ds.crs
+                    except Exception:
+                        pass
+                    transformer = None
+                    try:
+                        if src_crs is not None and sim_crs is not None and (src_crs != sim_crs):
+                            transformer = _pyproj.Transformer.from_crs(src_crs, sim_crs, always_xy=True)
+                    except Exception:
+                        transformer = None
                     recs = []
                     for _, row in df.iterrows():
                         try:
                             cx = float(row[cx_col]); cy = float(row[cy_col])
+                            if transformer is not None:
+                                cx, cy = transformer.transform(cx, cy)
                             r_val = None
                             if r_col and r_col in row and not pd.isna(row[r_col]):
                                 r_val = float(row[r_col])
@@ -211,9 +262,10 @@ class EAGLESimulation:
                         except Exception:
                             continue
                     self.hotspot_circles = recs
-                    self.logger.info(f"[hotspots] Loaded {len(self.hotspot_circles)} hotspot circles from {csv_path}")
+                    tr_msg = " (reprojected to sim CRS)" if transformer is not None else ""
+                    self.logger.info(f"[hotspots] Loaded {len(self.hotspot_circles)} hotspot circles from {csv_path}{tr_msg}")
             else:
-                self.logger.info("[hotspots] CSV not found; skipping static hotspot overlay.")
+                self.logger.info(f"[hotspots] CSV not found; tried: {csv_candidates}")
         except Exception as e:
             self.logger.info(f"[hotspots] Failed to load hotspot circles: {e}")
 

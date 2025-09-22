@@ -16,7 +16,7 @@ import time
 
 # ----------- CONFIG -----------
 # Use project-local data path (v5.2)
-GEOJSON_PATH = "data/limites-administratives-agglomeration-nad83.geojson"
+GEOJSON_PATH = r"C:\code\baseline\files\limites-administratives-agglomeration-nad83.geojson"
 
 UTM_CRS = "EPSG:32618"
 WGS84   = "EPSG:4326"
@@ -46,6 +46,10 @@ try:
 except Exception:
     WAYPOINTS_DIR = "assets/waypoints"
     WAYPOINTS_AGENT_TEMPLATE = f"{WAYPOINTS_DIR}/waypoints_agent__{{uav_id}}.json"
+
+# Override to explicit absolute path as requested
+WAYPOINTS_DIR = r"C:\code\baseline\assets\waypoints"
+WAYPOINTS_AGENT_TEMPLATE = f"{WAYPOINTS_DIR}\\waypoints_agent__{{uav_id}}.json"
 
 # ----------- CORE ----------
 def swath_width_from_fov(h_m: float, fov_deg: float) -> float:
