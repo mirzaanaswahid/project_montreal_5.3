@@ -1,17 +1,19 @@
-
-
 from dataclasses import dataclass, field
 import numpy as np
 import unicodedata
 import math
+import os
 
-GEOJSON_PATH = "data/limites-administratives-agglomeration-nad83.geojson"
+# Project root (anchor all relative paths so they work from any CWD)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+GEOJSON_PATH = os.path.join(BASE_DIR, "data", "limites-administratives-agglomeration-nad83.geojson")
 UTM_CRS = "EPSG:32618"
 
 # Probabilistic thermal map file paths (aligned with generated probmap_output)
-PROBMAP_META_PATH = "probmap/probmap_output/metadata_4boroughs.json"
-PROBMAP_PROB_PATH = "probmap/probmap_output/prob_map_4boroughs.npy"
-PROBMAP_LC_RASTER = "files/landcover-2020-classification.tif"  # land cover raster used to build map
+PROBMAP_META_PATH = os.path.join(BASE_DIR, "probmap", "probmap_output", "metadata_4boroughs.json")
+PROBMAP_PROB_PATH = os.path.join(BASE_DIR, "probmap", "probmap_output", "prob_map_4boroughs.npy")
+PROBMAP_LC_RASTER = os.path.join(BASE_DIR, "files", "landcover-2020-classification.tif")  # land cover raster used to build map
 
 # --- ProbMap runtime hooks (for low-battery assist) ---
 PROBMAP_ENABLED = True
@@ -30,24 +32,24 @@ pm_lc    = PROBMAP_LC_RASTER
 
 # ============= Centralized File Paths =============
 # Asset paths
-ASSETS_DIR = "assets"
-IMAGES_DIR = f"{ASSETS_DIR}/images"
-WAYPOINTS_DIR = f"{ASSETS_DIR}/waypoints"
+ASSETS_DIR = os.path.join(BASE_DIR, "assets")
+IMAGES_DIR = os.path.join(ASSETS_DIR, "images")
+WAYPOINTS_DIR = os.path.join(ASSETS_DIR, "waypoints")
 
 # Data paths
-DATA_DIR = "data"
+DATA_DIR = os.path.join(BASE_DIR, "data")
 
 # Config paths
-CONFIG_DIR = "config"
+CONFIG_DIR = os.path.join(BASE_DIR, "config")
 
 # Specific file paths
-WAYPOINTS_PLANNING_PATH = f"{WAYPOINTS_DIR}/waypoints_planning.json"
-WAYPOINTS_WGS84_PATH = f"{WAYPOINTS_DIR}/waypoints_wgs84.json"
-WAYPOINTS_AGENT_TEMPLATE = f"{WAYPOINTS_DIR}/waypoints_agent__{{uav_id}}.json"
-COVERAGE_PLOT_PATH = f"{IMAGES_DIR}/coverage.png"
-EAGLE_COMMS_CONFIG = f"{CONFIG_DIR}/eagle_comms.json"
-MODE_TRANSITIONS_CONFIG = f"{CONFIG_DIR}/mode_transitions.json"
-UAV_PATH_SUMMARY_CSV = f"{DATA_DIR}/uav_path_summary.csv"
+WAYPOINTS_PLANNING_PATH = os.path.join(WAYPOINTS_DIR, "waypoints_planning.json")
+WAYPOINTS_WGS84_PATH = os.path.join(WAYPOINTS_DIR, "waypoints_wgs84.json")
+WAYPOINTS_AGENT_TEMPLATE = os.path.join(WAYPOINTS_DIR, "waypoints_agent__{uav_id}.json")
+COVERAGE_PLOT_PATH = os.path.join(IMAGES_DIR, "coverage.png")
+EAGLE_COMMS_CONFIG = os.path.join(CONFIG_DIR, "eagle_comms.json")
+MODE_TRANSITIONS_CONFIG = os.path.join(CONFIG_DIR, "mode_transitions.json")
+UAV_PATH_SUMMARY_CSV = os.path.join(DATA_DIR, "uav_path_summary.csv")
 
 # ============================ Shared Utilities ============================
 def normalize_region_key(s: str) -> str:
@@ -147,11 +149,11 @@ class PhoenixConfig:
     thermal_detour_max_km: float = 2.0  # max extra distance willing to travel
     thermal_conf_min: float = 0.6  # min confidence to engage
     
-    # Probability map configuration - Updated to match your files directory
-    probmap_meta_path: str = "files/probability_map_metadata.json"
-    probmap_prob_path: str = "files/conditional_probability_map.npy"
-    probmap_avg_npz_path: str = "files/average_thermal_metrics.npz"
-    probmap_lc_raster_path: str = "files/landcover-2020-classification.tif"
+    # Probability map configuration - Updated to match project files directory (absolute)
+    probmap_meta_path: str = os.path.join(BASE_DIR, "files", "probability_map_metadata.json")
+    probmap_prob_path: str = os.path.join(BASE_DIR, "files", "conditional_probability_map.npy")
+    probmap_avg_npz_path: str = os.path.join(BASE_DIR, "files", "average_thermal_metrics.npz")
+    probmap_lc_raster_path: str = os.path.join(BASE_DIR, "files", "landcover-2020-classification.tif")
 
     # Sensor configuration
     sensor_slant_max_m: float = 1000.0
