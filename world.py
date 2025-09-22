@@ -96,7 +96,8 @@ class SimulationWorld:
             self.event_generator = RegionEventGenerator(
                 regions=self.regions,
                 base_events_per_min=6.0,
-                alpha=0.5
+                alpha=0.5,
+                aoi_polygon=self.aoi_polygon  # ensure events spawn within AOI
             )
         else:
             self.event_generator = None
@@ -243,7 +244,8 @@ class SimulationWorld:
                 now=self.sim_time,
                 regions=self.regions,
                 weight_mode="density",
-                alpha=0.7
+                alpha=0.7,
+                aoi_polygon=self.aoi_polygon  # clip region sampling to AOI
             )
         else:
             th = spawn_random_thermal(

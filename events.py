@@ -349,12 +349,13 @@ class GroundEvent:
 
 class RegionEventGenerator:
     """Simple event generator for compatibility"""
-    def __init__(self, regions=None, base_events_per_min=6.0, alpha=0.5):
+    def __init__(self, regions=None, base_events_per_min=6.0, alpha=0.5, aoi_polygon=None):
         self.regions = regions or []
         self.base_events_per_min = base_events_per_min
         self.alpha = alpha
         self.events = []
         self.next_event_id = 1
+        self.aoi_polygon = aoi_polygon
         
     def update(self, dt: float, sim_time: float):
         """Update events - spawn new ones probabilistically"""
@@ -367,15 +368,46 @@ class RegionEventGenerator:
         """Spawn a new random event"""
         if not self.regions:
             # Default spawn area if no regions
-            cx = random.uniform(0, 10000)
-            cy = random.uniform(0, 10000)
+            if self.aoi_polygon is not None:
+                minx, miny, maxx, maxy = self.aoi_polygon.bounds
+                cx = random.uniform(minx, maxx)
+                cy = random.uniform(miny, maxy)
+            else:
+                cx = random.uniform(0, 10000)
+                cy = random.uniform(0, 10000)
         else:
-            # Pick random region (simplified)
+            # Pick random region
             region = random.choice(self.regions)
-            # Simple random point in region bounds (placeholder)
-            bounds = getattr(region.geom, 'bounds', (0, 0, 10000, 10000))
-            cx = random.uniform(bounds[0], bounds[2])
-            cy = random.uniform(bounds[1], bounds[3])
+            geom = region.geom
+            # Clip to AOI if provided
+            try:
+                if self.aoi_polygon is not None:
+                    geom = geom.intersection(self.aoi_polygon)
+            except Exception:
+                pass
+            # If empty after clip, fall back to region bounds
+            if geom is None or getattr(geom, 'is_empty', False):
+                bounds = getattr(region.geom, 'bounds', (0, 0, 10000, 10000))
+                cx = random.uniform(bounds[0], bounds[2])
+                cy = random.uniform(bounds[1], bounds[3])
+            else:
+                # Sample a point inside the (possibly clipped) polygon
+                try:
+                    from shapely.geometry import Point
+                    minx, miny, maxx, maxy = geom.bounds
+                    # rejection sampling with small iteration cap
+                    for _ in range(200):
+                        x = random.uniform(minx, maxx)
+                        y = random.uniform(miny, maxy)
+                        if geom.contains(Point(x, y)):
+                            cx, cy = x, y
+                            break
+                    else:
+                        c = geom.representative_point(); cx, cy = c.x, c.y
+                except Exception:
+                    bounds = getattr(region.geom, 'bounds', (0, 0, 10000, 10000))
+                    cx = random.uniform(bounds[0], bounds[2])
+                    cy = random.uniform(bounds[1], bounds[3])
             
         event = GroundEvent(
             event_id=f"evt_{self.next_event_id:04d}",
