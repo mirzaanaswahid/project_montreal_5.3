@@ -145,37 +145,6 @@ class EAGLEAgent:
         self._hotspot_loiter_started_at: Optional[float] = None
         self._world = None  # set each update for AOI checks
 
-    def _load_hotspots_in_sim_crs(self, csv_path_opt: Optional[str]):
-        hs = load_hotspots_from_csv(csv_path_opt) or []
-        if not hs:
-            return []
-        # If pyproj and metadata are available, transform from raster_crs -> UTM_CRS
-        try:
-            if pyproj is None:
-                return hs
-            meta_path = PROBMAP_META_PATH
-            if meta_path and os.path.isfile(meta_path):
-                with open(meta_path, 'r', encoding='utf-8') as f:
-                    meta = json.load(f)
-                raster_crs = meta.get('raster_crs') or meta.get('grid_crs')
-                if raster_crs and str(raster_crs) != str(UTM_CRS):
-                    tr = pyproj.Transformer.from_crs(raster_crs, UTM_CRS, always_xy=True)
-                    out = []
-                    for h in hs:
-                        try:
-                            cx = float(h.get('cx', h.get('x')))
-                            cy = float(h.get('cy', h.get('y')))
-                            tx, ty = tr.transform(cx, cy)
-                            r = float(h.get('radius_m', h.get('radius', 338.6)))
-                            pm = h.get('prob_mean')
-                            out.append({'cx': tx, 'cy': ty, 'radius_m': r, 'prob_mean': pm})
-                        except Exception:
-                            continue
-                    return out
-        except Exception:
-            return hs
-        return hs
-
         # Event investigation
         self.event_center: Optional[np.ndarray] = None
         self.event_radius = 50.0  # default loiter radius (m)
@@ -280,6 +249,37 @@ class EAGLEAgent:
         # ========================= Patrol handover (task-offer style) =========================
         # --- 1) state holder ---
         self._handover_ctx = None  # {"task_id":str,"deadline":float,"offers":[(aid,dist,batt)]}
+
+    def _load_hotspots_in_sim_crs(self, csv_path_opt: Optional[str]):
+        hs = load_hotspots_from_csv(csv_path_opt) or []
+        if not hs:
+            return []
+        # If pyproj and metadata are available, transform from raster_crs -> UTM_CRS
+        try:
+            if pyproj is None:
+                return hs
+            meta_path = PROBMAP_META_PATH
+            if meta_path and os.path.isfile(meta_path):
+                with open(meta_path, 'r', encoding='utf-8') as f:
+                    meta = json.load(f)
+                raster_crs = meta.get('raster_crs') or meta.get('grid_crs')
+                if raster_crs and str(raster_crs) != str(UTM_CRS):
+                    tr = pyproj.Transformer.from_crs(raster_crs, UTM_CRS, always_xy=True)
+                    out = []
+                    for h in hs:
+                        try:
+                            cx = float(h.get('cx', h.get('x')))
+                            cy = float(h.get('cy', h.get('y')))
+                            tx, ty = tr.transform(cx, cy)
+                            r = float(h.get('radius_m', h.get('radius', 338.6)))
+                            pm = h.get('prob_mean')
+                            out.append({'cx': tx, 'cy': ty, 'radius_m': r, 'prob_mean': pm})
+                        except Exception:
+                            continue
+                    return out
+        except Exception:
+            return hs
+        return hs
 
     # --------------------------- Properties ----------------------------
     @property
