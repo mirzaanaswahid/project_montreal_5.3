@@ -637,7 +637,9 @@ class EAGLEAgent:
             wind_w=wind_w,
             inside_thermal=getattr(self, "_inside_thermal", False),
             thermal_id=curr_th_key,
-            current_event_id=curr_evt_id
+            current_event_id=curr_evt_id,
+            energy_wh_remaining=getattr(self, "energy_wh", None),
+            net_energy_J=float(self.cmotor_J - self.egain_J)
         )
 
         # ========================= Patrol handover integration =========================
@@ -1011,6 +1013,10 @@ class EAGLEAgent:
                     cands = self._build_hotspot_candidates()
                     if cands:
                         self._hotspot_plan = {"targets": cands, "i": 0}
+                        # Log: starting hotspot exploration
+                        if hasattr(self, "flight_logger"):
+                            self.flight_logger.message(self.tnow, "HOTSPOT_PLAN_START",
+                                                       {"targets": len(cands)})
                     else:
                         self._hotspot_plan = None
                 if self._hotspot_plan is not None and self._hotspot_plan.get("targets"):
@@ -1134,6 +1140,10 @@ class EAGLEAgent:
             self._goto(cx, cy)
             self.target_speed = self.cfg.cruise_speed
             self._fly_towards_target()
+            # Log en-route to hotspot
+            if hasattr(self, "flight_logger") and (step := int((self.t * 10) % 50)) == 0:
+                self.flight_logger.message(self.tnow, "HOTSPOT_ENROUTE",
+                                           {"cx": float(cx), "cy": float(cy), "dist_m": float(dist)})
             # opportunistic: if we happen to be inside any thermal along the way
             th_here = self._thermal_here()
             if th_here is not None:
@@ -1167,6 +1177,9 @@ class EAGLEAgent:
         if th_here is not None:
             self._thermal_candidate = th_here
             self._transition_to_state(FlightState.SOARING_EXPLOITATION)
+            if hasattr(self, "flight_logger"):
+                self.flight_logger.message(self.tnow, "HOTSPOT_FOUND_THERMAL",
+                                           {"cx": float(cx), "cy": float(cy)})
             return
         for th in (self.current_thermals or []):
             if self._thermal_detectable(th):
@@ -1183,6 +1196,12 @@ class EAGLEAgent:
             self._hotspot_accum_angle = 0.0
             self._hotspot_orbits_completed = 0
             self._hotspot_loiter_started_at = None
+            # Log outcome at hotspot
+            if hasattr(self, "flight_logger"):
+                self.flight_logger.message(self.tnow, "HOTSPOT_LOITER_DONE",
+                                           {"cx": float(cx), "cy": float(cy),
+                                            "found_thermal": bool(self._thermal_candidate is not None),
+                                            "orbits": int(0)})
             if plan["i"] >= len(targets):
                 self._hotspot_plan = None
                 self._transition_to_state(FlightState.NOMINAL_PATROL)

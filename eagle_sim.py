@@ -119,7 +119,14 @@ class EAGLESimulation:
                  max_wall_clock_hours: Optional[float] = None):
         # runtime
         self.dt = float(dt)
-        self.enable_viz = bool(enable_visualization)
+        # Allow env var override for visualization: EAGLE_VIZ=0/1/true/false
+        _viz_env = str(os.environ.get("EAGLE_VIZ", "")).strip().lower()
+        if _viz_env in ("0", "false", "no", "off"):
+            self.enable_viz = False
+        elif _viz_env in ("1", "true", "yes", "on"):
+            self.enable_viz = True
+        else:
+            self.enable_viz = bool(enable_visualization)
         self.current_time = 0.0
         self._wall_cap = float("inf") if max_wall_clock_hours is None else max_wall_clock_hours * 3600.0
 
@@ -297,12 +304,15 @@ class EAGLESimulation:
         # Initialize mission logging aggregator
         self.mission_aggregator = MissionRunAggregator(
             run_name=os.path.basename(self.out_dir),
-            base_dir=self.out_dir
+            base_dir="flight_logs"
         )
         # Register agent loggers with aggregator
         for agent in self.agents:
-            if hasattr(agent, 'flight_logger'):
+            try:
                 self.mission_aggregator.add_uav_logger(agent.flight_logger)
+                self.mission_aggregator.set_uav_waypoints(agent.uav_id, getattr(agent, 'planned_route', None) or getattr(agent, 'waypoints', None))
+            except Exception:
+                pass
 
         # sim-level metrics (agent-originated only)
         self.metrics = {
@@ -507,7 +517,9 @@ class EAGLESimulation:
                         spawn_t=self.current_time,
                         priority=getattr(event, 'level', 'Medium'),
                         region_id=getattr(event, 'region_id', "unknown"),
-                        in_aoi=True  # events in world are already within AOI
+                        in_aoi=True,  # events in world are already within AOI
+                        center=(float(event.cx), float(event.cy)),
+                        radius=float(getattr(event, 'radius', 50.0))
                     )
                 for thermal in self.world.get_active_thermals():
                     self.mission_aggregator.register_event_appearance(
@@ -515,7 +527,9 @@ class EAGLESimulation:
                         spawn_t=self.current_time,
                         priority=thermal.condition,
                         region_id=getattr(thermal, 'region_id', "unknown"),
-                        in_aoi=True  # thermals in world are already within AOI
+                        in_aoi=True,  # thermals in world are already within AOI
+                        center=(float(thermal.center[0]), float(thermal.center[1])),
+                        radius=float(getattr(thermal, 'radius', 50.0))
                     )
 
             # agent step

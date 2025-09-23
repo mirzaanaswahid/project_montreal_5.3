@@ -1,9 +1,18 @@
 # mission_logging.py
 from __future__ import annotations
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Any, Iterable
+from typing import Dict, List, Optional, Any, Iterable, Tuple
 from collections import defaultdict, Counter
-import csv, os, datetime
+import csv, os, datetime, json
+import math
+
+import matplotlib
+import os
+# Use headless backend only when explicitly requested via environment.
+if os.environ.get("EAGLE_PLOTS_HEADLESS", "").strip().lower() in ("1", "true", "yes"):
+    matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
 
 # ---------- utilities ----------
 def ts_run_folder(base: str = "logs", run_name: Optional[str] = None) -> str:
@@ -19,10 +28,31 @@ def _write_csv(path: str, rows: List[Dict[str, Any]]):
         # create empty with no header
         open(path, "w").close()
         return
+    # Build a stable union of all keys across rows
+    first_keys = list(rows[0].keys())
+    extra_keys: List[str] = []
+    seen = set(first_keys)
+    for r in rows[1:]:
+        for k in r.keys():
+            if k not in seen:
+                seen.add(k)
+                extra_keys.append(k)
+    fieldnames = first_keys + extra_keys
     with open(path, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         w.writeheader()
-        w.writerows(rows)
+        # Ensure values are serializable; convert unsupported types to string
+        def _sanitize(row: Dict[str, Any]) -> Dict[str, Any]:
+            out = {}
+            for k, v in row.items():
+                if isinstance(v, (str, int, float)) or v is None:
+                    out[k] = v
+                elif isinstance(v, bool):
+                    out[k] = bool(v)
+                else:
+                    out[k] = json.dumps(v) if isinstance(v, (dict, list, tuple)) else str(v)
+            return out
+        w.writerows(_sanitize(r) for r in rows)
 
 def _is_high(priority: str) -> bool:
     p = (priority or "").strip().lower()
@@ -63,13 +93,17 @@ class FlightLogger:
     def tick(self, t: float, dt: float, pos, V_h, vz, psi, state: str,
              battery_pct: float, P_elec: float, cmotor_J: float, egain_J: float,
              wind_w: float, inside_thermal: bool, thermal_id: Optional[str],
-             current_event_id: Optional[str]):
+             current_event_id: Optional[str],
+             energy_wh_remaining: Optional[float] = None,
+             net_energy_J: Optional[float] = None):
         self.ticks.append({
             "t": float(t), "dt": float(dt), "uav_id": self.uav_id,
             "state": state, "x": float(pos[0]), "y": float(pos[1]), "z": float(pos[2]),
             "V_h": float(V_h), "vz": float(vz), "psi": float(psi),
             "battery_pct": float(battery_pct), "P_elec": float(P_elec),
             "cmotor_J": float(cmotor_J), "egain_J": float(egain_J),
+            "energy_wh_remaining": (None if energy_wh_remaining is None else float(energy_wh_remaining)),
+            "net_energy_J": (None if net_energy_J is None else float(net_energy_J)),
             "wind_w": float(wind_w), "inside_thermal": bool(inside_thermal),
             "thermal_id": thermal_id or "", "current_event_id": current_event_id or ""
         })
@@ -195,18 +229,33 @@ class FlightLogger:
 # ---------- multi-UAV aggregator ----------
 class MissionRunAggregator:
     def __init__(self, run_name: Optional[str] = None, base_dir: str = "logs"):
+        # Root folder (default now "flight_logs") with timestamped run subfolder
         self.run_dir = ts_run_folder(base_dir, run_name)
         self.uav_logs: Dict[str, FlightLogger] = {}
         # authoritative list of appearances (so we count events even if undetected)
         self._appearances: Dict[str, Dict[str, Any]] = {}
+        # optional planned waypoints per UAV (list of (x,y[,z]))
+        self._waypoints: Dict[str, List[Tuple[float, float]]] = {}
 
     # attach loggers (one per agent)
     def add_uav_logger(self, logger: FlightLogger):
         self.uav_logs[logger.uav_id] = logger
 
+    def set_uav_waypoints(self, uav_id: str, waypoints: List[Any]):
+        pts = []
+        for wp in waypoints or []:
+            try:
+                x = float(wp[0]); y = float(wp[1])
+                pts.append((x, y))
+            except Exception:
+                continue
+        self._waypoints[str(uav_id)] = pts
+
     # tell the aggregator an event appeared (call from sim/world)
     def register_event_appearance(self, event_id: str, spawn_t: float,
-                                  priority: str, region_id: str, in_aoi: bool):
+                                  priority: str, region_id: str, in_aoi: bool,
+                                  center: Optional[Tuple[float, float]] = None,
+                                  radius: Optional[float] = None):
         rec = self._appearances.setdefault(event_id, {
             "event_id": event_id, "spawn_t": float(spawn_t),
             "priority": priority, "region_id": region_id, "in_aoi": bool(in_aoi)
@@ -215,10 +264,17 @@ class MissionRunAggregator:
         if not rec.get("priority"): rec["priority"] = priority
         if rec.get("region_id", "") == "": rec["region_id"] = region_id
         rec["in_aoi"] = bool(in_aoi)
-
-        # also mirror into every UAV logger so exports are self-contained
-        for lg in self.uav_logs.values():
-            lg.event_spawned(event_id, spawn_t, priority, region_id, in_aoi)
+        if center is not None:
+            try:
+                rec["cx"], rec["cy"] = float(center[0]), float(center[1])
+            except Exception:
+                pass
+        if radius is not None:
+            try:
+                rec["radius"] = float(radius)
+            except Exception:
+                pass
+        # Do NOT mirror into every UAV; per-UAV appearance will be computed via FOV coverage
 
     # -------------- export raw + summaries --------------
     def export_all(self):
@@ -269,32 +325,30 @@ class MissionRunAggregator:
                     "lat_detect_s": None, "lat_investigate_s": None
                 }
 
-        # write raw CSVs (single run folder)
+        # write raw CSVs (run folder root)
         _write_csv(os.path.join(self.run_dir, "flight_ticks.csv"), ticks)
         _write_csv(os.path.join(self.run_dir, "state_transitions.csv"), transitions)
         _write_csv(os.path.join(self.run_dir, "thermal_sessions.csv"), thermals)
         _write_csv(os.path.join(self.run_dir, "event_detail.csv"), list(events.values()))
         _write_csv(os.path.join(self.run_dir, "comms.csv"), comms)
-        # NEW: detections CSV
         _write_csv(os.path.join(self.run_dir, "thermal_detections.csv"), th_dets)
 
-        # per-UAV slices (optional but handy)
-        by_uav_dir = os.path.join(self.run_dir, "by_uav")
-        for uid in self.uav_logs:
-            _write_csv(os.path.join(by_uav_dir, f"{uid}_flight_ticks.csv"),
-                       [r for r in ticks if r["uav_id"] == uid])
-            _write_csv(os.path.join(by_uav_dir, f"{uid}_thermal_sessions.csv"),
-                       [r for r in thermals if r["uav_id"] == uid])
-            _write_csv(os.path.join(by_uav_dir, f"{uid}_state_transitions.csv"),
-                       [r for r in transitions if r["uav_id"] == uid])
-            _write_csv(os.path.join(by_uav_dir, f"{uid}_comms.csv"),
-                       [r for r in comms if r["uav_id"] == uid])
-            # NEW:
-            _write_csv(os.path.join(by_uav_dir, f"{uid}_thermal_detections.csv"),
-                       [r for r in th_dets if r["uav_id"] == uid])
+        # per-UAV folders under run_dir (flight_logs/<run>/UAV_<id>)
+        for uid in sorted(self.uav_logs.keys()):
+            udir = os.path.join(self.run_dir, f"UAV_{uid}")
+            os.makedirs(udir, exist_ok=True)
+            _write_csv(os.path.join(udir, "flight_ticks.csv"), [r for r in ticks if r["uav_id"] == uid])
+            _write_csv(os.path.join(udir, "thermal_sessions.csv"), [r for r in thermals if r["uav_id"] == uid])
+            _write_csv(os.path.join(udir, "state_transitions.csv"), [r for r in transitions if r["uav_id"] == uid])
+            _write_csv(os.path.join(udir, "comms.csv"), [r for r in comms if r["uav_id"] == uid])
+            _write_csv(os.path.join(udir, "thermal_detections.csv"), [r for r in th_dets if r["uav_id"] == uid])
+            # also write a small JSON with metadata
+            with open(os.path.join(udir, "meta.json"), "w") as jf:
+                json.dump({"uav_id": uid}, jf, indent=2)
 
-        # summaries / metrics
+        # summaries / metrics and plots
         self._export_metrics(ticks, transitions, thermals, events)
+        self._export_plots(ticks, transitions, thermals, th_dets)
 
     # -------------- metrics --------------
     def _export_metrics(self,
@@ -458,3 +512,120 @@ class MissionRunAggregator:
             "HP_investigation_efficiency_in_aoi_%": (100.0*totals["investigated_hp_aoi"]/totals["appear_hp_aoi"]) if totals["appear_hp_aoi"]>0 else 0.0
         }]
         _write_csv(os.path.join(self.run_dir, "overall_summary.csv"), overall)
+
+    # -------------- plots --------------
+    def _export_plots(self,
+                      ticks: List[Dict[str, Any]],
+                      transitions: List[Dict[str, Any]],
+                      thermals: List[Dict[str, Any]],
+                      th_dets: List[Dict[str, Any]]):
+        # per-UAV path with overlays
+        by_uid_ticks = defaultdict(list)
+        for r in ticks:
+            by_uid_ticks[r["uav_id"]].append(r)
+
+        # build events with geometry
+        ev_geoms = {}
+        for eid, e in self._appearances.items():
+            if "cx" in e and "cy" in e:
+                ev_geoms[eid] = (float(e["cx"]), float(e["cy"]), float(e.get("radius", 50.0)), str(e.get("priority", "Medium")))
+
+        # helper colors
+        pri_color = {"High": "crimson", "Medium": "gold", "Low": "lightskyblue"}
+
+        for uid, rows in by_uid_ticks.items():
+            if not rows:
+                continue
+            udir = os.path.join(self.run_dir, f"UAV_{uid}")
+            os.makedirs(udir, exist_ok=True)
+
+            xs = [r["x"] for r in rows]
+            ys = [r["y"] for r in rows]
+            ts = [r["t"] for r in rows]
+
+            fig, ax = plt.subplots(figsize=(10, 8))
+            ax.plot(xs, ys, '-', lw=1.2, color="#1f77b4", label="Trajectory")
+            # Waypoints overlay (if known)
+            if uid in self._waypoints and self._waypoints[uid]:
+                wx, wy = zip(*self._waypoints[uid])
+                ax.plot(wx, wy, 'k--', lw=1.0, alpha=0.6, label="Waypoints")
+                ax.scatter(wx, wy, c='k', s=10)
+            # Thermal detections overlay
+            th_points = [(d["x"], d["y"]) for d in th_dets if d.get("uav_id") == uid]
+            if th_points:
+                tx, ty = zip(*th_points)
+                ax.scatter(tx, ty, c="#7a0177", s=20, label="Thermal detections")
+            # Event positions
+            for eid, (ex, ey, er, pri) in ev_geoms.items():
+                ax.add_patch(plt.Circle((ex, ey), er, color=pri_color.get(pri, 'gray'), fill=False, alpha=0.5, lw=0.8))
+
+            ax.set_title(f"UAV {uid} Flight Path")
+            ax.set_xlabel("x (m)")
+            ax.set_ylabel("y (m)")
+            ax.grid(True, ls=':')
+            ax.legend()
+            fig.tight_layout()
+            fig.savefig(os.path.join(udir, "flight_path.png"), dpi=150)
+            plt.close(fig)
+
+            # Battery usage over time
+            fig2, ax2 = plt.subplots(figsize=(10, 4))
+            bp = [r.get("battery_pct", 0.0) for r in rows]
+            ax2.plot(ts, bp, '-', color="#2ca02c")
+            ax2.set_title(f"UAV {uid} Battery % vs Time")
+            ax2.set_xlabel("time (s)")
+            ax2.set_ylabel("battery (%)")
+            ax2.grid(True, ls=':')
+            fig2.tight_layout()
+            fig2.savefig(os.path.join(udir, "battery_over_time.png"), dpi=150)
+            plt.close(fig2)
+
+        # Comparative plots
+        uids = sorted(self.uav_logs.keys())
+        if not uids:
+            return
+
+        # Thermals exploited count and energy saved by UAV
+        th_by_uid = defaultdict(list)
+        for th in thermals:
+            th_by_uid[th["uav_id"]].append(th)
+        fig3, ax3 = plt.subplots(figsize=(10, 5))
+        counts = [len(th_by_uid[uid]) for uid in uids]
+        ax3.bar(uids, counts, color="#f768a1")
+        ax3.set_title("Thermals Exploited per UAV")
+        ax3.set_xlabel("UAV")
+        ax3.set_ylabel("count")
+        fig3.tight_layout()
+        fig3.savefig(os.path.join(self.run_dir, "thermals_exploited_by_uav.png"), dpi=150)
+        plt.close(fig3)
+
+        fig4, ax4 = plt.subplots(figsize=(10, 5))
+        esaved = [sum(float(x.get("energy_saved_J", 0.0)) for x in th_by_uid[uid]) for uid in uids]
+        ax4.bar(uids, esaved, color="#c51b8a")
+        ax4.set_title("Energy Saved (J) by UAV via Thermals")
+        ax4.set_xlabel("UAV")
+        ax4.set_ylabel("energy saved (J)")
+        fig4.tight_layout()
+        fig4.savefig(os.path.join(self.run_dir, "energy_saved_by_uav.png"), dpi=150)
+        plt.close(fig4)
+
+        # Time distribution across states per UAV
+        # Build from transitions+ticks by summing dt by state
+        time_by_uav_state = defaultdict(lambda: defaultdict(float))
+        for r in ticks:
+            time_by_uav_state[r["uav_id"]][r["state"]] += float(r["dt"])
+        states = sorted({s for m in time_by_uav_state.values() for s in m.keys()})
+        data = np.array([[time_by_uav_state[uid].get(s, 0.0) for s in states] for uid in uids])
+        fig5, ax5 = plt.subplots(figsize=(11, 6))
+        bottom = np.zeros(len(uids))
+        colors = plt.cm.tab20.colors
+        for i, s in enumerate(states):
+            ax5.bar(uids, data[:, i], bottom=bottom, label=s, color=colors[i % len(colors)])
+            bottom += data[:, i]
+        ax5.set_title("Time Distribution Across Flight States")
+        ax5.set_xlabel("UAV")
+        ax5.set_ylabel("time (s)")
+        ax5.legend(bbox_to_anchor=(1.04, 1), loc="upper left")
+        fig5.tight_layout()
+        fig5.savefig(os.path.join(self.run_dir, "state_time_distribution.png"), dpi=150)
+        plt.close(fig5)

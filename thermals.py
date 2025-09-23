@@ -390,7 +390,7 @@ def spawn_random_thermal_in_regions(
     # --- Hotspot-aware knobs ---
     hotspots: Optional[List[Dict[str, Any]]] = None,
     hotspot_csv_path: Optional[str] = None,
-    p_hotspot: float = 0.5,
+    p_hotspot: float = 0.9,
     hotspot_weight_mode: str = "area",
     hotspot_alpha: float = 0.5,
 ) -> Optional[Thermal]:
