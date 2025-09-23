@@ -9,7 +9,7 @@ from typing import Dict, List, Optional, Tuple, Set, Any
 
 from config import PhoenixConfig
 from communication import CommunicationNetwork, MessageType, Message
-from thermals import Thermal
+from thermals import Thermal, load_hotspots_from_csv
 from events import GroundEvent
 from mission_logging import FlightLogger
 
@@ -118,6 +118,27 @@ class EAGLEAgent:
         self.landing_started_at: Optional[float] = None
         self.assume_land_after_s: float = getattr(cfg, "assumed_landing_time_s", 10.0)
         self.mission_completed: bool = False
+
+        # --- Hotspot fallback knobs (optional cfg) ---
+        self.hotspot_csv_path: Optional[str] = getattr(cfg, 'hotspot_csv_path', None)
+        self.hotspot_search_radius_m: float = float(getattr(cfg, 'hotspot_search_radius_m', 800.0))
+        self.hotspot_loiter_radius_m: float = float(getattr(cfg, 'hotspot_loiter_radius_m', 300.0))
+        self.hotspot_loiter_timeout_s: float = float(getattr(cfg, 'hotspot_loiter_timeout_s', 60.0))
+        self.hotspot_max_orbits: int = int(getattr(cfg, 'hotspot_max_orbits', 2))
+        self.hotspot_rank_mode: str = str(getattr(cfg, 'hotspot_rank_mode', 'prob_then_dist'))
+
+        # One-time hotspot load (centers in sim CRS)
+        try:
+            self.hotspots = load_hotspots_from_csv(self.hotspot_csv_path) or []
+        except Exception:
+            self.hotspots = []
+        # Hotspot navigation plan and state
+        self._hotspot_plan = None  # {"targets": [(cx,cy,r,p), ...], "i": 0}
+        self._hotspot_prev_angle = None
+        self._hotspot_accum_angle = 0.0
+        self._hotspot_orbits_completed = 0
+        self._hotspot_loiter_started_at: Optional[float] = None
+        self._world = None  # set each update for AOI checks
 
         # Event investigation
         self.event_center: Optional[np.ndarray] = None
@@ -520,6 +541,7 @@ class EAGLEAgent:
 
         # Pull wind from world - use updraft for vertical component
         if world is not None:
+            self._world = world
             if hasattr(world, 'get_wind_at_position'):
                 _, _, vz = world.get_wind_at_position(self.pos)
                 self.cfg.wind_enu[:] = [0.0, 0.0, vz]
@@ -918,6 +940,21 @@ class EAGLEAgent:
             self._transition_to_state(FlightState.SOARING_EXPLOITATION)
             return
 
+        # --- Additive fallback: LOW battery & no live thermal → consult prob-map hotspots
+        try:
+            if (self._battery_band() == "LOW") and (th_here is None) and (peer_best is None):
+                if self._hotspot_plan is None or not self._hotspot_plan.get("targets"):
+                    cands = self._build_hotspot_candidates()
+                    if cands:
+                        self._hotspot_plan = {"targets": cands, "i": 0}
+                    else:
+                        self._hotspot_plan = None
+                if self._hotspot_plan is not None and self._hotspot_plan.get("targets"):
+                    self._transition_to_state(FlightState.SOARING_EXPLORATION)
+                    return
+        except Exception:
+            pass
+
         # Stay on plan
         self._track_waypoints(dt)
 
@@ -997,12 +1034,148 @@ class EAGLEAgent:
         if self.follow_plan_strict:
             self._transition_to_state(FlightState.NOMINAL_PATROL)
             return
+        # First, if a strong live opportunity exists, take it (unchanged behavior)
         best_thermal = self._find_best_thermal_opportunity(t)
         if best_thermal:
             self._thermal_candidate = best_thermal
             self._transition_to_state(FlightState.SOARING_EXPLOITATION)
-        else:
+            return
+
+        # If a hotspot plan exists (fallback), work through it; else back to patrol
+        plan = self._hotspot_plan if isinstance(self._hotspot_plan, dict) else None
+        if not plan or not plan.get("targets"):
             self._transition_to_state(FlightState.NOMINAL_PATROL)
+            return
+
+        targets = plan["targets"]
+        i = int(plan.get("i", 0))
+        if i >= len(targets):
+            self._hotspot_plan = None
+            self._transition_to_state(FlightState.NOMINAL_PATROL)
+            return
+
+        cx, cy, r, p = targets[i]
+
+        # While en-route or loitering, if a beneficial peer thermal appears, exploit it
+        peer = self._get_best_peer_thermal(t)
+        if peer is not None:
+            self._thermal_candidate = peer
+            self._transition_to_state(FlightState.SOARING_EXPLOITATION)
+            return
+
+        # Navigate to hotspot center
+        vec = np.array([cx, cy]) - self.pos[:2]
+        dist = float(np.linalg.norm(vec))
+        if dist > self.hotspot_loiter_radius_m * 0.9:
+            self._goto(cx, cy)
+            self.target_speed = self.cfg.cruise_speed
+            self._fly_towards_target()
+            # opportunistic: if we happen to be inside any thermal along the way
+            th_here = self._thermal_here()
+            if th_here is not None:
+                self._thermal_candidate = th_here
+                self._transition_to_state(FlightState.SOARING_EXPLOITATION)
+            return
+
+        # Arrived: begin loiter around hotspot
+        if self._hotspot_loiter_started_at is None:
+            self._hotspot_loiter_started_at = self.t
+            self._hotspot_prev_angle = None
+            self._hotspot_accum_angle = 0.0
+
+        self._loiter_around_point(cx, cy, self.hotspot_loiter_radius_m)
+
+        # Update orbit completion tracking
+        rel = self.pos[:2] - np.array([cx, cy])
+        ang = math.atan2(rel[1], rel[0])
+        if self._hotspot_prev_angle is None:
+            self._hotspot_prev_angle = ang
+        else:
+            dtheta = (ang - self._hotspot_prev_angle + math.pi) % (2*math.pi) - math.pi
+            self._hotspot_accum_angle += abs(dtheta)
+            self._hotspot_prev_angle = ang
+            if self._hotspot_accum_angle >= 2*math.pi * 0.95:
+                self._hotspot_orbits_completed += 1
+                self._hotspot_accum_angle = 0.0
+
+        # During loiter, if a thermal is here or detectable nearby, exploit it
+        th_here = self._thermal_here()
+        if th_here is not None:
+            self._thermal_candidate = th_here
+            self._transition_to_state(FlightState.SOARING_EXPLOITATION)
+            return
+        for th in (self.current_thermals or []):
+            if self._thermal_detectable(th):
+                self._thermal_candidate = th
+                self._transition_to_state(FlightState.SOARING_EXPLOITATION)
+                return
+
+        # Stop loitering when timeout or max orbits hit
+        if ((self.t - (self._hotspot_loiter_started_at or self.t)) >= self.hotspot_loiter_timeout_s
+            or self._hotspot_orbits_completed >= int(max(0, self.hotspot_max_orbits))):
+            # Move to next hotspot in plan
+            plan["i"] = i + 1
+            self._hotspot_prev_angle = None
+            self._hotspot_accum_angle = 0.0
+            self._hotspot_orbits_completed = 0
+            self._hotspot_loiter_started_at = None
+            if plan["i"] >= len(targets):
+                self._hotspot_plan = None
+                self._transition_to_state(FlightState.NOMINAL_PATROL)
+            # else remain in exploration and proceed to next target on next tick
+        # else: remain loitering
+
+    def _build_hotspot_candidates(self) -> List[Tuple[float, float, float, float]]:
+        """Build and rank hotspot candidates near current position (within AOI if available)."""
+        if not getattr(self, 'hotspots', None):
+            return []
+        x, y = float(self.pos[0]), float(self.pos[1])
+        # Optional AOI bounds from world
+        minx = miny = maxx = maxy = None
+        try:
+            w = self._world
+            if w is not None and getattr(w, 'bounds', None):
+                bx0, bx1, by0, by1 = w.bounds
+                minx, maxx, miny, maxy = float(bx0), float(bx1), float(by0), float(by1)
+        except Exception:
+            pass
+
+        def in_aoi(cx, cy):
+            if None in (minx, maxx, miny, maxy):
+                return True
+            return (minx <= cx <= maxx) and (miny <= cy <= maxy)
+
+        # gather nearby within search radius
+        nearby = []
+        R = float(max(0.0, self.hotspot_search_radius_m))
+        for h in self.hotspots:
+            try:
+                cx = float(h.get('cx', h.get('x')))
+                cy = float(h.get('cy', h.get('y')))
+                r  = float(h.get('radius_m', h.get('radius', 338.6)))
+                pm = h.get('prob_mean')
+                p  = float(pm) if pm is not None and pm == pm else 0.0  # NaN-safe
+                if not in_aoi(cx, cy):
+                    continue
+                d = float(np.hypot(cx - x, cy - y))
+                if d <= R:
+                    nearby.append((cx, cy, r, p, d))
+            except Exception:
+                continue
+
+        if not nearby:
+            return []
+
+        mode = (self.hotspot_rank_mode or 'prob_then_dist').lower()
+        if mode == 'prob_then_dist':
+            nearby.sort(key=lambda t: (-t[3], t[4]))
+        elif mode == 'dist':
+            nearby.sort(key=lambda t: t[4])
+        else:
+            nearby.sort(key=lambda t: (-t[3], t[4]))
+
+        # strip distance for plan
+        return [(cx, cy, r, p) for (cx, cy, r, p, _d) in nearby]
 
     def _handle_soaring_exploitation(self):
         """Motor-off circling in thermal."""

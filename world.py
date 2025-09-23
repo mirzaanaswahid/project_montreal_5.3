@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import logging
 from dataclasses import dataclass
-from typing import List, Optional, Tuple
+from typing import List, Optional, Tuple, Dict, Any
 
 import numpy as np
 from shapely.geometry import box as _box
@@ -43,12 +43,25 @@ class SimulationWorld:
                  bounds: Optional[Tuple[float, float, float, float]] = None,
                  use_regions: bool = True,
                  selected_boroughs: Optional[List[str]] = None,
-                 enable_weather: bool = False):
+                 enable_weather: bool = False,
+                 # --- hotspot-aware thermal knobs (optional) ---
+                 p_hotspot: float = 0.6,
+                 hotspot_weight_mode: str = "blend",
+                 hotspot_alpha: float = 0.6,
+                 hotspot_csv_path: Optional[str] = None):
         self.sim_time = 0.0
         self.logger = logging.getLogger("SimWorld")
 
         # ---------- Probabilistic thermal map ----------
         self.probmap = None  # set via attach_probmap()
+        self.hotspots = []          # as provided by probmap runtime
+        self._spawner_hotspots = []  # normalized for thermals.py
+
+        # Hotspot knobs
+        self.p_hotspot = float(p_hotspot)
+        self.hotspot_weight_mode = str(hotspot_weight_mode)
+        self.hotspot_alpha = float(hotspot_alpha)
+        self.hotspot_csv_path = hotspot_csv_path
 
         # ---------- Regions / bounds ----------
         self.use_regions = bool(use_regions)
@@ -121,9 +134,34 @@ class SimulationWorld:
             self.hotspots = pm.list_hotspots() if hasattr(pm, "list_hotspots") else getattr(pm, "hotspots", [])
         except Exception:
             self.hotspots = []
+        # Normalize for thermals spawner: expects {'cx','cy','radius_m','prob_mean'}
+        self._spawner_hotspots = self._normalize_hotspots_for_spawner(self.hotspots)
 
     def get_hotspots(self):  # convenience accessor
         return getattr(self, "hotspots", [])
+
+    def _normalize_hotspots_for_spawner(self, hs_in: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        out: List[Dict[str, Any]] = []
+        for h in hs_in or []:
+            cx = None; cy = None
+            if isinstance(h.get("center"), (list, tuple)) and len(h.get("center")) >= 2:
+                cx, cy = h["center"][0], h["center"][1]
+            else:
+                cx = h.get("cx") if h.get("cx") is not None else h.get("x")
+                cy = h.get("cy") if h.get("cy") is not None else h.get("y")
+            try:
+                if cx is None or cy is None:
+                    continue
+                r = h.get("radius_m") if h.get("radius_m") is not None else h.get("radius")
+                r = float(r) if r is not None else 338.6
+                if r <= 0:
+                    r = 338.6
+                pm = h.get("prob_mean")
+                pm_val = float(pm) if isinstance(pm, (int, float)) else None
+                out.append({"cx": float(cx), "cy": float(cy), "radius_m": float(r), "prob_mean": pm_val})
+            except Exception:
+                continue
+        return out
 
     def query_thermal_hotspots(
         self,
@@ -245,13 +283,26 @@ class SimulationWorld:
                 regions=self.regions,
                 weight_mode="density",
                 alpha=0.7,
-                aoi_polygon=self.aoi_polygon  # clip region sampling to AOI
+                aoi_polygon=self.aoi_polygon,  # clip region sampling to AOI
+                # hotspot-aware sampling
+                hotspots=(self._spawner_hotspots if self._spawner_hotspots else None),
+                hotspot_csv_path=self.hotspot_csv_path,
+                p_hotspot=self.p_hotspot,
+                hotspot_weight_mode=self.hotspot_weight_mode,
+                hotspot_alpha=self.hotspot_alpha,
             )
         else:
             th = spawn_random_thermal(
                 area_bounds=self.bounds,
                 existing_thermals=self.thermals,
-                now=self.sim_time
+                now=self.sim_time,
+                aoi_polygon=self.aoi_polygon,
+                # hotspot-aware sampling (CSV discovery will be used if not attached)
+                hotspots=(self._spawner_hotspots if self._spawner_hotspots else None),
+                hotspot_csv_path=self.hotspot_csv_path,
+                p_hotspot=self.p_hotspot,
+                hotspot_weight_mode=self.hotspot_weight_mode,
+                hotspot_alpha=self.hotspot_alpha,
             )
 
         if th:
