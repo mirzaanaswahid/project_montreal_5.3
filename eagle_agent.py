@@ -191,6 +191,16 @@ class EAGLEAgent:
         self.alt_band = (self.cfg.altitude_ref_m - self.cfg.alt_band_m,
                          self.cfg.altitude_ref_m + self.cfg.alt_band_m)
 
+        # Realistic gliding characteristics (configurable)
+        # Typical small fixed-wing L/D ~ 10–15; best-glide near V_range_opt.
+        self.glide_ratio = float(getattr(self.cfg, "glide_ratio", 12.0))
+        self.V_best_glide = float(getattr(self.cfg, "V_best_glide",
+                                          getattr(self.cfg, "V_range_opt",
+                                                  getattr(self.cfg, "cruise_speed", 15.0))))
+        # Sink rate bounds to keep dynamics reasonable (m/s)
+        self.min_sink_rate = float(getattr(self.cfg, "min_sink_rate", 0.5))
+        self.max_sink_rate = float(getattr(self.cfg, "max_sink_rate", 1.0))
+
         # Energy management thresholds
         self.battery_critical_pct = 10.0  # Emergency landing
         self.battery_low_pct = 50.0       # Followers consider thermals at/below 50%
@@ -631,7 +641,8 @@ class EAGLEAgent:
 
         # Per-tick logging
         self.flight_logger.tick(
-            t=self.t, dt=dt, pos=self.pos, V_h=self.V_h, vz=self.vz, psi=self.psi,
+            t=self.t
+            , dt=dt, pos=self.pos, V_h=self.V_h, vz=self.vz, psi=self.psi,
             state=state_str, battery_pct=self.battery_pct(),
             P_elec=self.P_elec, cmotor_J=self.cmotor_J, egain_J=self.egain_J,
             wind_w=wind_w,
@@ -1343,11 +1354,29 @@ class EAGLEAgent:
             self._transition_to_state(FlightState.SOARING_EXPLOITATION)
             return
 
-        self.target_speed = self.cfg.V_cmd_min
-        self.vz = self.cfg.descent_rate
-        self._goto_patrol_route()
-        self._fly_towards_target()
-        if abs(self.pos[2] - self.cfg.altitude_ref_m) < 10.0:
+        # Compute horizontal guidance back to patrol route without forcing altitude
+        if self.waypoints and 0 <= self.current_wp_index < len(self.waypoints):
+            tx, ty, _tz = self.waypoints[self.current_wp_index]
+            vec = np.array([tx, ty]) - self.pos[:2]
+            if np.linalg.norm(vec) > 1.0:
+                psi_cmd = math.atan2(vec[0], vec[1])
+                err = (psi_cmd - self.psi + math.pi) % (2*math.pi) - math.pi
+                psi_dot_max = getattr(self.cfg, "psi_dot_max", 0.6)
+                self.psi += np.clip(err, -psi_dot_max * self.dt, psi_dot_max * self.dt)
+
+        # Fly at best-glide speed (bounded by cmd limits)
+        V_min = getattr(self.cfg, "V_cmd_min", 5.0)
+        V_max = getattr(self.cfg, "V_cmd_max", 30.0)
+        self.V_h = float(np.clip(self.V_best_glide, V_min, V_max))
+
+        # Realistic sink: Vz ≈ -V_h / (L/D), clamped to [min_sink_rate, max_sink_rate]
+        gr = max(3.0, float(self.glide_ratio))
+        sink_mag = self.V_h / gr
+        sink_mag = float(np.clip(sink_mag, self.min_sink_rate, self.max_sink_rate))
+        self.vz = -sink_mag
+
+        # When naturally descending into patrol band, transition back
+        if self.pos[2] <= (self.cfg.altitude_ref_m + 5.0):
             self._transition_to_state(FlightState.NOMINAL_PATROL)
 
     def _handle_landing(self):
