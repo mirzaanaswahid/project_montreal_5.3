@@ -782,7 +782,7 @@ class EAGLEAgent:
                                             "notified": list(cancel_targets)})
         self._handover_ctx = None
 
-    # --- 6) when we're assigned: merge donor loop after our current loop; enter at nearest point ---
+    # --- 6) when we're assigned: adopt donor loop; join at nearest waypoint ---
     def _on_patrol_assignment(self, assign_msg, now: float):
         donor_wps = assign_msg.data.get("donor_waypoints", []) or []
         if not donor_wps:
@@ -792,19 +792,47 @@ class EAGLEAgent:
 
         import numpy as np
         cur = np.array([self.pos[0], self.pos[1]], dtype=float)
-        arr = np.array([[wp[0], wp[1]] for wp in donor_loop], dtype=float)
-        dists = np.linalg.norm(arr - cur[None, :], axis=1)
-        entry = int(np.argmin(dists))
+        # Handle single or malformed points robustly
+        try:
+            arr = np.array([[float(wp[0]), float(wp[1])] for wp in donor_loop], dtype=float)
+        except Exception:
+            return
+        if arr.size == 0:
+            return
+        entry = 0
+        if len(arr) > 1:
+            dists = np.linalg.norm(arr - cur[None, :], axis=1)
+            entry = int(np.argmin(dists))
         donor_ordered = donor_loop[entry:] + donor_loop[:entry]
 
-        my_idx = int(getattr(self, "current_wp_index", 0) or 0)
-        my_tail = (self.waypoints[my_idx:] + self.waypoints[:my_idx]) if self.waypoints else []
-        self.waypoints = my_tail + donor_ordered
+        # Normalize waypoints to numpy arrays [x, y, z]
+        new_route = []
+        alt_fallback = float(getattr(self.cfg, "altitude_ref_m", 400.0))
+        for wp in donor_ordered:
+            try:
+                x = float(wp[0]); y = float(wp[1])
+                z = float(wp[2]) if len(wp) >= 3 and wp[2] is not None else alt_fallback
+                new_route.append(np.array([x, y, z], dtype=float))
+            except Exception:
+                # Skip invalid waypoint entries
+                continue
+        if not new_route:
+            return
+
+        # Adopt donor route directly; start at the nearest entry
+        self.waypoints = new_route
+        self.planned_route = list(self.waypoints)
         self.current_wp_index = 0
+        self.wp_dir = +1
+
+        # Nudge heading/altitude toward the adopted first waypoint
+        tx, ty, tz = self.waypoints[0]
+        self._goto(float(tx), float(ty))
+        self.target_alt = float(tz)
 
         if hasattr(self, "flight_logger"):
-            self.flight_logger.message(now, "PATROL_MERGE_ROUTES",
-                                       {"donor": assign_msg.sender_id, "added_waypoints": len(donor_ordered)})
+            self.flight_logger.message(now, "PATROL_ADOPT_DONOR_ROUTE",
+                                       {"donor": assign_msg.sender_id, "waypoints": len(self.waypoints)})
 
     # === Example 2: when you want to "whisper" an offer/request to all agents in same/neighbor regions
     def _announce_patrol_need(self, now: float):
