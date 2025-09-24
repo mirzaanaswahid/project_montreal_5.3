@@ -116,6 +116,7 @@ class EAGLESimulation:
                  num_agents: Optional[int] = None,
                  dt: float = 1.0,
                  enable_visualization: bool = True,
+                 overlay_hotspots: bool = True,
                  max_wall_clock_hours: Optional[float] = None):
         # runtime
         self.dt = float(dt)
@@ -127,6 +128,8 @@ class EAGLESimulation:
             self.enable_viz = True
         else:
             self.enable_viz = bool(enable_visualization)
+        # Hotspot overlay (prob map or CSV) toggle
+        self.overlay_hotspots = bool(overlay_hotspots)
         self.current_time = 0.0
         self._wall_cap = float("inf") if max_wall_clock_hours is None else max_wall_clock_hours * 3600.0
 
@@ -876,10 +879,9 @@ class EAGLESimulation:
 
             # Hotspot circles (probmap) overlay
             try:
-                if getattr(self.world, 'hotspots', None):
+                if self.overlay_hotspots and getattr(self.world, 'hotspots', None):
                     for hs in self.world.hotspots:
-                        ctr = hs.get('center')
-                        r = hs.get('radius_m') or 0.0
+                        ctr = hs.get('center'); r = hs.get('radius_m') or 0.0
                         if not ctr or r <= 0:
                             continue
                         cx, cy = float(ctr[0]), float(ctr[1])
@@ -895,7 +897,7 @@ class EAGLESimulation:
 
             # Static hotspot-circle overlays from CSV (if loaded)
             try:
-                if getattr(self, "hotspot_circles", None):
+                if self.overlay_hotspots and getattr(self, "hotspot_circles", None):
                     for hs in self.hotspot_circles:
                         (cx, cy) = hs["center"]; r = float(hs["radius_m"])
                         if not self._passes_aoi(cx, cy):
@@ -903,8 +905,7 @@ class EAGLESimulation:
                         circ = mpatches.Circle((cx, cy), r, fill=False, ec="#0044cc", lw=2.0, ls="--", alpha=0.8, zorder=3)
                         self.ax.add_patch(circ)
                         self.ax.text(cx, cy, 'HS', fontsize=7, ha='center', va='center',
-                                     color='white', bbox=dict(boxstyle='round,pad=0.15',
-                                     facecolor="#0044cc", alpha=0.65, ec='none'),
+                                     color='white', bbox=dict(boxstyle='round,pad=0.15', facecolor="#0044cc", alpha=0.65, ec='none'),
                                      zorder=4)
             except Exception:
                 pass
@@ -1066,7 +1067,7 @@ class EAGLESimulation:
 
         # optional hotspot ground outlines
         try:
-            if getattr(self.world, 'hotspots', None):
+            if self.overlay_hotspots and getattr(self.world, 'hotspots', None):
                 for hs in self.world.hotspots:
                     ctr = hs.get('center'); r = hs.get('radius_m') or 0.0
                     if not ctr or r <= 0:
@@ -1080,7 +1081,7 @@ class EAGLESimulation:
 
         # static hotspot ground outlines from CSV
         try:
-            if getattr(self, "hotspot_circles", None):
+            if self.overlay_hotspots and getattr(self, "hotspot_circles", None):
                 tt = np.linspace(0, 2*np.pi, 100)
                 for hs in self.hotspot_circles:
                     cx, cy = hs["center"]; r = float(hs["radius_m"])
@@ -1094,7 +1095,8 @@ class EAGLESimulation:
         planned_line = plt.Line2D([0],[0], color="#555555", lw=1.2, ls="--", label="Planned route")
         wp_dot = plt.Line2D([0],[0], color="black", marker="o", lw=0, markersize=4, label="Waypoints")
         hotspot_patch = plt.Line2D([0],[0], color="#222222", lw=2, ls='--', label='Hotspot (probmap)')
-        ax.legend(handles=[planned_line, wp_dot, hotspot_patch] + mode_lines, loc="upper right", fontsize=8)
+        legend_handles = [planned_line, wp_dot] + ([hotspot_patch] if self.overlay_hotspots else []) + mode_lines
+        ax.legend(handles=legend_handles, loc="upper right", fontsize=8)
 
         ax.set_title(f"UAV Flight Paths (3D) – t={self.current_time:.0f}s")
         ax.set_xlabel("X [m]"); ax.set_ylabel("Y [m]"); ax.set_zlabel("Z [m]")
@@ -1164,10 +1166,36 @@ class EAGLESimulation:
 
 
 if __name__ == "__main__":
+    try:
+        ans_overlay = input(
+            "Do you want to enable the prob map overlay (hotspot overlay)?\n"
+            "Type yes to enable it, or no to disable it: "
+        ).strip().lower()
+    except Exception:
+        ans_overlay = "yes"
+    overlay_hotspots = ans_overlay in ("y", "yes", "true", "1")
+
+    try:
+        ans_gui = input(
+            "Do you want to run the simulation with GUI or without GUI?\n"
+            "Type GUI to run with the graphical interface, or type WITHOUT to run headless (no GUI): "
+        ).strip().lower()
+    except Exception:
+        ans_gui = "gui"
+
+    enable_gui = ans_gui in ("gui", "with", "with gui", "y", "yes", "1", "true")
+
+    # Respect explicit user choice via env for downstream code
+    os.environ["EAGLE_VIZ"] = "1" if enable_gui else "0"
+    # If headless plotting is desired for file outputs without a GUI, set plots headless flag
+    if not enable_gui:
+        os.environ["EAGLE_PLOTS_HEADLESS"] = "1"
+
     sim = EAGLESimulation(
         num_agents=None,
         dt=1.0,
-        enable_visualization=True,  # Enable visualization
+        enable_visualization=enable_gui,
+        overlay_hotspots=overlay_hotspots,
         max_wall_clock_hours=None
     )
     try:
