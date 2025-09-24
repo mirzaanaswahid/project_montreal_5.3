@@ -44,6 +44,7 @@ class SimulationWorld:
                  use_regions: bool = True,
                  selected_boroughs: Optional[List[str]] = None,
                  enable_weather: bool = False,
+                 enable_thermals: bool = True,
                  # --- hotspot-aware thermal knobs (optional) ---
                  p_hotspot: float = 0.6,
                  hotspot_weight_mode: str = "blend",
@@ -100,9 +101,13 @@ class SimulationWorld:
         self.weather = _WeatherStub() if self.weather_enabled else _WeatherStub()
 
         # ---------- Thermals ----------
+        self.thermals_enabled = bool(enable_thermals)
         self.thermals = []  # type: List[Thermal]
         self.thermal_spawn_rate = 1.0 / 60.0  # expected thermals per second
         self.max_thermals = MAX_THERMALS
+        if not self.thermals_enabled:
+            self.thermal_spawn_rate = 0.0
+            self.max_thermals = 0
 
         # ---------- Events ----------
         if self.use_regions and self.regions:
@@ -128,10 +133,10 @@ class SimulationWorld:
 
     def attach_probmap(self, pm) -> None:
         """Wire a ProbabilisticThermalMap into the world (optional) and register hotspots."""
-        self.probmap = pm
+        self.probmap = pm if self.thermals_enabled else None
         try:
             # expose hotspot circles for task assignment
-            self.hotspots = pm.list_hotspots() if hasattr(pm, "list_hotspots") else getattr(pm, "hotspots", [])
+            self.hotspots = pm.list_hotspots() if (self.probmap is not None and hasattr(pm, "list_hotspots")) else (getattr(pm, "hotspots", []) if self.probmap is not None else [])
         except Exception:
             self.hotspots = []
         # Normalize for thermals spawner: expects {'cx','cy','radius_m','prob_mean'}
@@ -203,7 +208,7 @@ class SimulationWorld:
         If there is, materialize one thermal *randomly* with chance = base + gain*p.
         This keeps global/live thermals random; only spawns when a low-battery UAV is on site.
         """
-        if self.probmap is None:
+        if (not self.thermals_enabled) or self.probmap is None:
             return None
         # cooldown
         if (self.sim_time - getattr(self, "_last_probmap_spawn_t", -1e9)) < float(cooldown_s):
@@ -254,8 +259,9 @@ class SimulationWorld:
     # ---------------- lifecycle ----------------
     def _initialize_world(self):
         # a few thermals to start
-        for _ in range(5):
-            self._spawn_thermal()
+        if self.thermals_enabled:
+            for _ in range(5):
+                self._spawn_thermal()
 
         # fallback events (only if no region generator)
         if not self.event_generator:
@@ -269,12 +275,18 @@ class SimulationWorld:
     def update(self, dt: float):
         """Advance environment by dt seconds (agents call this once per step)."""
         self.sim_time += dt
-        self._update_thermals(dt)
+        if self.thermals_enabled:
+            self._update_thermals(dt)
+        else:
+            # ensure thermals are cleared in disabled mode
+            self.thermals = []
         self._update_events(dt)
         self._update_stats()
 
     # ---------------- thermals -----------------
     def _spawn_thermal(self) -> Optional[Thermal]:
+        if not self.thermals_enabled:
+            return None
         if self.use_regions and self.regions:
             th = spawn_random_thermal(
                 area_bounds=self.bounds,
@@ -312,6 +324,9 @@ class SimulationWorld:
         return th
 
     def _update_thermals(self, dt: float):
+        if not self.thermals_enabled:
+            self.thermals = []
+            return
         self.thermals = [t for t in self.thermals if t.active(self.sim_time)]
         if len(self.thermals) < self.max_thermals:
             if np.random.random() < self.thermal_spawn_rate * dt:
@@ -336,6 +351,8 @@ class SimulationWorld:
 
     # --------------- queries -------------------
     def get_active_thermals(self) -> List[Thermal]:
+        if not self.thermals_enabled:
+            return []
         return [t for t in self.thermals if t.active(self.sim_time)]
 
     def get_active_events(self) -> List[GroundEvent]:
@@ -353,6 +370,8 @@ class SimulationWorld:
         return out
 
     def get_updraft_at_position(self, pos) -> float:
+        if not self.thermals_enabled:
+            return 0.0
         vz = 0.0
         for th in self.get_active_thermals():
             dx = th.center[0] - pos[0]
@@ -364,7 +383,7 @@ class SimulationWorld:
 
     # --------------- stats/metrics -------------
     def _update_stats(self):
-        self.stats["active_thermals"] = len(self.get_active_thermals())
+        self.stats["active_thermals"] = len(self.get_active_thermals()) if self.thermals_enabled else 0
         self.stats["active_events"] = len(self.get_active_events())
 
     def get_metrics(self):

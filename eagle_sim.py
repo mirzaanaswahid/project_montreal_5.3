@@ -118,6 +118,7 @@ class EAGLESimulation:
                  enable_visualization: bool = True,
                  overlay_hotspots: bool = True,
                  probmap_explore_enabled: bool = False,
+                 thermals_enabled: bool = True,
                  max_wall_clock_hours: Optional[float] = None):
         # runtime
         self.dt = float(dt)
@@ -133,6 +134,11 @@ class EAGLESimulation:
         self.overlay_hotspots = bool(overlay_hotspots)
         # Enable probabilistic map exploration for low-battery fallback
         self.enable_probmap_explore = bool(probmap_explore_enabled)
+        # Global switch: enable/disable thermals entirely in world
+        self.thermals_enabled = bool(thermals_enabled)
+        if not self.thermals_enabled:
+            # Ensure overlays tied to probmap are off when thermals are disabled
+            self.overlay_hotspots = False
         self.current_time = 0.0
         self._wall_cap = float("inf") if max_wall_clock_hours is None else max_wall_clock_hours * 3600.0
 
@@ -176,7 +182,8 @@ class EAGLESimulation:
             bounds=self.aoi_bounds,
             use_regions=True,
             selected_boroughs=DESIGNATED_BOROUGHS,
-            enable_weather=False
+            enable_weather=False,
+            enable_thermals=self.thermals_enabled
         )
         # Override selected_boroughs to designated list for clarity/logging
         self.selected_boroughs = list(DESIGNATED_BOROUGHS)
@@ -284,7 +291,7 @@ class EAGLESimulation:
 
         # --- Try to attach probabilistic thermal map (optional but recommended)
         # Unified probmap attach (single path set)
-        if PROBMAP_ENABLED:
+        if PROBMAP_ENABLED and self.thermals_enabled:
             try:
                 have_paths = (
                     os.path.isfile(PROBMAP_META_PATH)
@@ -306,6 +313,8 @@ class EAGLESimulation:
                     self.logger.info("[probmap] Map files missing; running without probmap.")
             except Exception as e:
                 self.logger.info(f"[probmap] attach failed: {e}")
+        elif not self.thermals_enabled:
+            self.logger.info("[probmap] Skipped attachment (thermals disabled). Running without probmap/thermals.")
 
         # Initialize mission logging aggregator
         self.mission_aggregator = MissionRunAggregator(
@@ -700,7 +709,7 @@ class EAGLESimulation:
 
             # --- On-demand probmap materialization for low-battery UAVs ---
             try:
-                if (self.world.probmap is not None) and (a.battery_pct() <= PROBMAP_LOW_BATT_PCT):
+                if self.thermals_enabled and (self.world.probmap is not None) and (a.battery_pct() <= PROBMAP_LOW_BATT_PCT):
                     # simple "summer afternoon" context; replace with real date-time if you have it
                     now_month, now_hour = 7, 14
                     self.world.ensure_prob_thermal_near(
@@ -920,7 +929,7 @@ class EAGLESimulation:
 
             # Hotspot circles (probmap) overlay
             try:
-                if self.overlay_hotspots and getattr(self.world, 'hotspots', None):
+                if self.thermals_enabled and self.overlay_hotspots and getattr(self.world, 'hotspots', None):
                     for hs in self.world.hotspots:
                         ctr = hs.get('center'); r = hs.get('radius_m') or 0.0
                         if not ctr or r <= 0:
@@ -938,7 +947,7 @@ class EAGLESimulation:
 
             # Static hotspot-circle overlays from CSV (if loaded)
             try:
-                if self.overlay_hotspots and getattr(self, "hotspot_circles", None):
+                if self.thermals_enabled and self.overlay_hotspots and getattr(self, "hotspot_circles", None):
                     for hs in self.hotspot_circles:
                         (cx, cy) = hs["center"]; r = float(hs["radius_m"])
                         if not self._passes_aoi(cx, cy):
@@ -1207,6 +1216,15 @@ class EAGLESimulation:
 
 
 if __name__ == "__main__":
+    # Ask whether to run without thermals (thermal-free baseline)
+    try:
+        ans_no_therm = input(
+            "Do you want me to run the simulation without thermal? (yes/no): "
+        ).strip().lower()
+    except Exception:
+        ans_no_therm = "no"
+    thermals_enabled = not (ans_no_therm in ("y", "yes", "true", "1"))
+
     try:
         ans_overlay = input(
             "Do you want to enable the prob map overlay (hotspot overlay)?\n"
@@ -1214,7 +1232,7 @@ if __name__ == "__main__":
         ).strip().lower()
     except Exception:
         ans_overlay = "yes"
-    overlay_hotspots = ans_overlay in ("y", "yes", "true", "1")
+    overlay_hotspots = (ans_overlay in ("y", "yes", "true", "1")) and thermals_enabled
 
     # Blocking yes/no for probabilistic map exploration feature
     prob_ans = None
@@ -1258,6 +1276,7 @@ if __name__ == "__main__":
         enable_visualization=enable_gui,
         overlay_hotspots=overlay_hotspots,
         probmap_explore_enabled=probmap_explore_enabled,
+        thermals_enabled=thermals_enabled,
         max_wall_clock_hours=None
     )
     try:
