@@ -714,6 +714,133 @@ class MissionRunAggregator:
                     fig_alt.savefig(out_pdf, dpi=300, bbox_inches='tight')
                     plt.close(fig_alt)
 
+            # -------- Per-UAV Thermal Usage 2D Maps + Stats --------
+            try:
+                df_ticks = pd.DataFrame(rows)
+                required_cols = {"t", "x", "y", "z", "vz", "inside_thermal", "thermal_id"}
+                if not required_cols.issubset(set(df_ticks.columns)):
+                    print(f"[thermals] {uid}: missing columns for thermal map; have={list(df_ticks.columns)}")
+                else:
+                    # Normalize IDs and filter only inside-thermal samples with a valid thermal_id
+                    df_ticks = df_ticks.copy()
+                    df_ticks["thermal_id"] = df_ticks["thermal_id"].astype(str).str.strip()
+                    mask_inside = df_ticks["inside_thermal"].astype(bool)
+                    mask_tid = df_ticks["thermal_id"].notna() & (df_ticks["thermal_id"] != "")
+                    df_th = df_ticks[mask_inside & mask_tid].copy()
+                    if df_th.empty:
+                        # Display-friendly name reused from above if available
+                        disp_uid2 = str(uid)
+                        su2 = disp_uid2.upper()
+                        if su2.startswith("EAGLE"):
+                            parts = disp_uid2.split("_")
+                            last = parts[-1] if parts else disp_uid2
+                            disp_uid2 = f"UAV_{last}" if last.isdigit() else disp_uid2.replace("EAGLE", "UAV")
+                        elif not su2.startswith("UAV_"):
+                            disp_uid2 = f"UAV_{disp_uid2}"
+                        print(f"[thermals][{disp_uid2}] no inside-thermal samples; skipping maps.")
+                    else:
+                        # Ensure sorted by time within each thermal
+                        df_th.sort_values(by="t", inplace=True)
+
+                        # Prepare output folder
+                        # Reuse display-friendly ID if computed above; otherwise build now
+                        disp_uid2 = 'UAV_' + str(uid) if not str(uid).upper().startswith(('UAV_', 'EAGLE')) else str(uid)
+                        if disp_uid2.upper().startswith("EAGLE"):
+                            parts = disp_uid2.split("_")
+                            last = parts[-1] if parts else disp_uid2
+                            disp_uid2 = f"UAV_{last}" if last.isdigit() else disp_uid2.replace("EAGLE", "UAV")
+                        therm_dir = os.path.join(self.run_dir, 'plots', disp_uid2, 'thermals')
+                        os.makedirs(therm_dir, exist_ok=True)
+
+                        # Compute per-thermal statistics
+                        stats_rows = []
+                        total_duration = 0.0
+                        dz_vals = []
+                        groups = list(df_th.groupby("thermal_id"))
+                        n_groups = len(groups)
+
+                        plt.style.use('classic')
+                        fig_th, ax_th = plt.subplots(figsize=(8, 7), dpi=300)
+                        cmap = plt.cm.get_cmap('tab20', max(n_groups, 1))
+
+                        for idx_g, (tid, g) in enumerate(groups):
+                            t0 = float(g['t'].iloc[0]); t1 = float(g['t'].iloc[-1])
+                            duration = max(0.0, t1 - t0)
+                            samples = int(len(g))
+                            z0 = float(g['z'].iloc[0]); z1 = float(g['z'].iloc[-1])
+                            dz = z1 - z0
+                            vz_pos = g['vz'][g['vz'] > 0]
+                            mean_vz = float(vz_pos.mean()) if not vz_pos.empty else 0.0
+                            max_vz = float(g['vz'].max()) if samples > 0 else 0.0
+                            dx = float(g['x'].iloc[-1]) - float(g['x'].iloc[0])
+                            dy = float(g['y'].iloc[-1]) - float(g['y'].iloc[0])
+                            drift = float(math.hypot(dx, dy))
+                            cx = float(g['x'].mean()); cy = float(g['y'].mean())
+
+                            stats_rows.append({
+                                'uav_id': disp_uid2,
+                                'thermal_id': tid,
+                                'start_time': t0,
+                                'end_time': t1,
+                                'duration_s': duration,
+                                'samples': samples,
+                                'altitude_gain_m': dz,
+                                'mean_climb_mps': mean_vz,
+                                'max_climb_mps': max_vz,
+                                'drift_distance_m': drift,
+                                'centroid_x': cx,
+                                'centroid_y': cy,
+                            })
+                            total_duration += duration
+                            dz_vals.append(dz)
+
+                            col = cmap(idx_g)
+                            # Path + points for overall map
+                            ax_th.plot(g['x'].values, g['y'].values, '-', lw=0.8, color=col)
+                            ax_th.scatter(g['x'].values, g['y'].values, s=10, c=[col],
+                                          label=f"{tid}: dur={duration:.0f}s, dZ={dz:.1f} m, max_vz={max_vz:.2f} m/s")
+
+                            # Individual thermal figure
+                            fig_i, ax_i = plt.subplots(figsize=(7, 6), dpi=300)
+                            ax_i.plot(g['x'].values, g['y'].values, '-', lw=1.0, color=col)
+                            ax_i.scatter(g['x'].values, g['y'].values, s=12, c=[col])
+                            ax_i.set_title(f"{disp_uid2} • Thermal {tid}")
+                            ax_i.set_xlabel("X Coordinate (m)")
+                            ax_i.set_ylabel("Y Coordinate (m)")
+                            ax_i.grid(True)
+                            ax_i.set_aspect('equal', adjustable='box')
+                            fig_i.tight_layout()
+                            out_i = os.path.join(therm_dir, f"{disp_uid2}_thermal_{tid}.png")
+                            fig_i.savefig(out_i, dpi=300, bbox_inches='tight')
+                            plt.close(fig_i)
+
+                        # Finish and save overall figure
+                        ax_th.set_title(f"{disp_uid2} • Thermal Usage Map")
+                        ax_th.set_xlabel("X Coordinate (m)")
+                        ax_th.set_ylabel("Y Coordinate (m)")
+                        ax_th.grid(True)
+                        ax_th.set_aspect('equal', adjustable='box')
+                        ax_th.legend(loc='best', fontsize=8, frameon=True)
+                        fig_th.tight_layout()
+                        out_all_png = os.path.join(therm_dir, f"{disp_uid2}_thermals.png")
+                        out_all_pdf = os.path.join(therm_dir, f"{disp_uid2}_thermals.pdf")
+                        fig_th.savefig(out_all_png, dpi=300, bbox_inches='tight')
+                        fig_th.savefig(out_all_pdf, dpi=300, bbox_inches='tight')
+                        plt.close(fig_th)
+
+                        # Save stats CSV
+                        pd.DataFrame(stats_rows).to_csv(os.path.join(therm_dir, f"{disp_uid2}_thermal_stats.csv"), index=False)
+
+                        avg_dz = (sum(dz_vals) / len(dz_vals)) if dz_vals else 0.0
+                        print(f"[thermals][{disp_uid2}] thermals={n_groups}, total_dur={total_duration:.1f}s, avg_dZ={avg_dz:.1f} m")
+            except Exception as e:
+                # Defensive: never block rest of export on thermal plotting errors
+                try:
+                    disp_for_err = disp_uid if 'disp_uid' in locals() else str(uid)
+                except Exception:
+                    disp_for_err = str(uid)
+                print(f"[thermals] plotting failed for {disp_for_err}: {e}")
+
         # Comparative plots
         uids = sorted(self.uav_logs.keys())
         if not uids:
