@@ -137,6 +137,8 @@ class EAGLEAgent:
             self.hotspots = self._load_hotspots_in_sim_crs(self.hotspot_csv_path)
         except Exception:
             self.hotspots = []
+        # Runtime toggle: enable using probabilistic map for exploration
+        self.enable_probmap_explore: bool = False
         # Hotspot navigation plan and state
         self._hotspot_plan = None  # {"targets": [(cx,cy,r,p), ...], "i": 0}
         self._hotspot_prev_angle = None
@@ -353,7 +355,7 @@ class EAGLEAgent:
                 FlightState.LANDING
             ],
 
-            FlightState.EVENT_INVESTIGATION: [FlightState.NOMINAL_PATROL, FlightState.LANDING],
+            FlightState.EVENT_INVESTIGATION: [FlightState.NOMINAL_PATROL, FlightState.SOARING_EXPLORATION, FlightState.LANDING],
             FlightState.SOARING_EXPLORATION: [
                 FlightState.SOARING_EXPLOITATION,
                 FlightState.NOMINAL_PATROL,
@@ -368,6 +370,7 @@ class EAGLEAgent:
             # allow grabbing a thermal while gliding through it
             FlightState.GLIDING: [
                 FlightState.NOMINAL_PATROL,
+                FlightState.SOARING_EXPLORATION,
                 FlightState.SOARING_EXPLOITATION,  # <-- ADDED
                 FlightState.LANDING
             ],
@@ -1018,11 +1021,11 @@ class EAGLEAgent:
             self._transition_to_state(FlightState.SOARING_EXPLOITATION)
             return
 
-        # --- Additive fallback: LOW battery & no live thermal → consult prob-map hotspots
+        # --- Additive fallback: LOW battery & no live thermal → consult prob-map (optional) + hotspots
         try:
             if (self._battery_band() == "LOW") and (th_here is None) and (peer_best is None):
                 if self._hotspot_plan is None or not self._hotspot_plan.get("targets"):
-                    cands = self._build_hotspot_candidates()
+                    cands = self._build_combined_explore_candidates(t)
                     if cands:
                         self._hotspot_plan = {"targets": cands, "i": 0}
                         # Log: starting hotspot exploration
@@ -1078,6 +1081,22 @@ class EAGLEAgent:
         if dist > 1.2 * self.event_radius:
             self._orbit_prev_angle = None
             self._orbit_accum_angle = 0.0
+            # Optional: if low battery and no nearby/peer thermal, pivot to exploration
+            try:
+                th_here = self._thermal_here()
+                peer_best = self._get_best_peer_thermal(t)
+                if (self._battery_band() == "LOW") and (th_here is None) and (peer_best is None):
+                    if self._hotspot_plan is None or not self._hotspot_plan.get("targets"):
+                        cands = self._build_combined_explore_candidates(t)
+                        if cands:
+                            self._hotspot_plan = {"targets": cands, "i": 0}
+                            if hasattr(self, "flight_logger"):
+                                self.flight_logger.message(self.tnow, "HOTSPOT_PLAN_START", {"targets": len(cands)})
+                    if self._hotspot_plan is not None and self._hotspot_plan.get("targets"):
+                        self._transition_to_state(FlightState.SOARING_EXPLORATION)
+                        return
+            except Exception:
+                pass
             return
 
         ang = math.atan2(vec[1], vec[0])
@@ -1272,6 +1291,38 @@ class EAGLEAgent:
         # strip distance for plan
         return [(cx, cy, r, p) for (cx, cy, r, p, _d) in nearby]
 
+    def _build_probmap_candidates(self, t: float) -> List[Tuple[float, float, float, float]]:
+        """Build candidates from probabilistic map around current position (if loaded)."""
+        out: List[Tuple[float, float, float, float]] = []
+        try:
+            th = self._search_probabilistic_map(t) if self.enable_probmap_explore else None
+            if th is not None:
+                # Use medium default radius; embed a synthetic probability weight via benefit score
+                p_synth = float(max(0.0, min(1.0, self.calculate_thermal_benefit(th) / (self.cfg.batt_capacity_wh * 3600.0))))
+                out.append((float(th.center[0]), float(th.center[1]), float(getattr(th, 'radius', 300.0)), p_synth))
+        except Exception:
+            return []
+        return out
+
+    def _build_combined_explore_candidates(self, t: float) -> List[Tuple[float, float, float, float]]:
+        """Combine probmap-derived and hotspot CSV candidates, rank by prob then distance."""
+        # Gather
+        hp = self._build_hotspot_candidates() or []
+        pm = self._build_probmap_candidates(t) if getattr(self, 'enable_probmap_explore', False) else []
+
+        if not hp and not pm:
+            return []
+
+        x, y = float(self.pos[0]), float(self.pos[1])
+        merged: List[Tuple[float, float, float, float, float]] = []
+        for cx, cy, r, p in (hp + pm):
+            d = float(np.hypot(cx - x, cy - y))
+            merged.append((cx, cy, r, float(p or 0.0), d))
+
+        # Rank: probability desc, distance asc
+        merged.sort(key=lambda t: (-t[3], t[4]))
+        return [(cx, cy, r, p) for (cx, cy, r, p, _d) in merged]
+
     def _handle_soaring_exploitation(self):
         """Motor-off circling in thermal."""
         if self.current_thermal is None:
@@ -1354,6 +1405,22 @@ class EAGLEAgent:
             self._thermal_candidate = th_here
             self._transition_to_state(FlightState.SOARING_EXPLOITATION)
             return
+
+        # Optional: low-battery exploration trigger while gliding if no live/peer thermal
+        try:
+            peer_best = self._get_best_peer_thermal(self.t)
+            if (self._battery_band() == "LOW") and (th_here is None) and (peer_best is None):
+                if self._hotspot_plan is None or not self._hotspot_plan.get("targets"):
+                    cands = self._build_combined_explore_candidates(self.t)
+                    if cands:
+                        self._hotspot_plan = {"targets": cands, "i": 0}
+                        if hasattr(self, "flight_logger"):
+                            self.flight_logger.message(self.tnow, "HOTSPOT_PLAN_START", {"targets": len(cands)})
+                if self._hotspot_plan is not None and self._hotspot_plan.get("targets"):
+                    self._transition_to_state(FlightState.SOARING_EXPLORATION)
+                    return
+        except Exception:
+            pass
 
         # Horizontal guidance back to patrol route without forcing altitude
         if self.waypoints and 0 <= self.current_wp_index < len(self.waypoints):

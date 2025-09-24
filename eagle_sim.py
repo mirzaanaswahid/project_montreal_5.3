@@ -117,6 +117,7 @@ class EAGLESimulation:
                  dt: float = 1.0,
                  enable_visualization: bool = True,
                  overlay_hotspots: bool = True,
+                 probmap_explore_enabled: bool = False,
                  max_wall_clock_hours: Optional[float] = None):
         # runtime
         self.dt = float(dt)
@@ -130,6 +131,8 @@ class EAGLESimulation:
             self.enable_viz = bool(enable_visualization)
         # Hotspot overlay (prob map or CSV) toggle
         self.overlay_hotspots = bool(overlay_hotspots)
+        # Enable probabilistic map exploration for low-battery fallback
+        self.enable_probmap_explore = bool(probmap_explore_enabled)
         self.current_time = 0.0
         self._wall_cap = float("inf") if max_wall_clock_hours is None else max_wall_clock_hours * 3600.0
 
@@ -316,6 +319,11 @@ class EAGLESimulation:
                 self.mission_aggregator.set_uav_waypoints(agent.uav_id, getattr(agent, 'planned_route', None) or getattr(agent, 'waypoints', None))
             except Exception:
                 pass
+            # Propagate probmap-explore toggle into agents
+            try:
+                setattr(agent, 'enable_probmap_explore', bool(self.enable_probmap_explore))
+            except Exception:
+                pass
 
         # sim-level metrics (agent-originated only)
         self.metrics = {
@@ -337,7 +345,40 @@ class EAGLESimulation:
         self._seen_discovered_thermals = set()
 
         if self.enable_viz:
+            # Ensure interactive mode and show the window
+            try:
+                plt.ion()
+            except Exception:
+                pass
             self.fig, self.ax = plt.subplots(figsize=(12, 10))
+            try:
+                self.fig.canvas.manager.set_window_title("EAGLE Simulation")
+            except Exception:
+                pass
+            try:
+                plt.show(block=False)
+            except Exception:
+                pass
+            # Try to raise the GUI window to the foreground (TkAgg)
+            try:
+                manager = getattr(self.fig, 'canvas', None)
+                if manager is not None:
+                    manager = getattr(manager, 'manager', None)
+                win = getattr(manager, 'window', None)
+                if win is not None:
+                    try:
+                        # briefly set topmost to bring to front, then unset
+                        win.wm_attributes('-topmost', 1)
+                        win.wm_attributes('-topmost', 0)
+                    except Exception:
+                        pass
+                # ensure initial draw
+                try:
+                    self.fig.canvas.draw_idle()
+                except Exception:
+                    pass
+            except Exception:
+                pass
 
     # ---------- agent setup ----------
     def _create_agents_from_waypoints(self, num_agents_opt: Optional[int]):
@@ -1175,6 +1216,18 @@ if __name__ == "__main__":
         ans_overlay = "yes"
     overlay_hotspots = ans_overlay in ("y", "yes", "true", "1")
 
+    # Blocking yes/no for probabilistic map exploration feature
+    prob_ans = None
+    while prob_ans not in ("yes", "no"):
+        try:
+            prob_ans = input(
+                "Enable probabilistic map search for low-battery with no live/peer thermal? (yes/no): "
+            ).strip().lower()
+        except Exception:
+            # default to 'no' if stdin not available
+            prob_ans = "no"
+    probmap_explore_enabled = (prob_ans == "yes")
+
     try:
         ans_gui = input(
             "Do you want to run the simulation with GUI or without GUI?\n"
@@ -1187,8 +1240,16 @@ if __name__ == "__main__":
 
     # Respect explicit user choice via env for downstream code
     os.environ["EAGLE_VIZ"] = "1" if enable_gui else "0"
-    # If headless plotting is desired for file outputs without a GUI, set plots headless flag
-    if not enable_gui:
+    # Configure plotting mode
+    if enable_gui:
+        os.environ["EAGLE_PLOTS_HEADLESS"] = "0"
+        # Try to force an interactive backend if available
+        try:
+            import matplotlib
+            matplotlib.use("TkAgg", force=True)
+        except Exception:
+            pass
+    else:
         os.environ["EAGLE_PLOTS_HEADLESS"] = "1"
 
     sim = EAGLESimulation(
@@ -1196,6 +1257,7 @@ if __name__ == "__main__":
         dt=1.0,
         enable_visualization=enable_gui,
         overlay_hotspots=overlay_hotspots,
+        probmap_explore_enabled=probmap_explore_enabled,
         max_wall_clock_hours=None
     )
     try:
