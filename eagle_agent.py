@@ -562,7 +562,8 @@ class EAGLEAgent:
                     pass
 
         elif new_state == FlightState.GLIDING:
-            self.target_speed = self.cfg.V_cmd_min
+            self.target_speed = getattr(self.cfg, "V_best_glide", self.cfg.V_cmd_min)
+            self._glide_started_at = self.t
 
         elif new_state == FlightState.LANDING:
             self.target_alt = 0.0
@@ -1346,7 +1347,7 @@ class EAGLEAgent:
             self.vz = 0.0
 
     def _handle_gliding(self):
-        """Motor-off descent to return to patrol."""
+        """Motor-off descent to return to patrol with realistic sink."""
         # If gliding through a thermal, exploit it immediately
         th_here = self._thermal_here()
         if th_here is not None:
@@ -1354,7 +1355,7 @@ class EAGLEAgent:
             self._transition_to_state(FlightState.SOARING_EXPLOITATION)
             return
 
-        # Compute horizontal guidance back to patrol route without forcing altitude
+        # Horizontal guidance back to patrol route without forcing altitude
         if self.waypoints and 0 <= self.current_wp_index < len(self.waypoints):
             tx, ty, _tz = self.waypoints[self.current_wp_index]
             vec = np.array([tx, ty]) - self.pos[:2]
@@ -1367,16 +1368,24 @@ class EAGLEAgent:
         # Fly at best-glide speed (bounded by cmd limits)
         V_min = getattr(self.cfg, "V_cmd_min", 5.0)
         V_max = getattr(self.cfg, "V_cmd_max", 30.0)
-        self.V_h = float(np.clip(self.V_best_glide, V_min, V_max))
+        V_bg = float(getattr(self.cfg, "V_best_glide", getattr(self, "V_best_glide", V_min)))
+        self.V_h = float(np.clip(V_bg, V_min, V_max))
 
-        # Realistic sink: Vz ≈ -V_h / (L/D), clamped to [min_sink_rate, max_sink_rate]
-        gr = max(3.0, float(self.glide_ratio))
-        sink_mag = self.V_h / gr
-        sink_mag = float(np.clip(sink_mag, self.min_sink_rate, self.max_sink_rate))
+        # Realistic sink: Vz ≈ -V_h / (L/D), clamped
+        gr = max(3.0, float(getattr(self.cfg, "glide_ratio", getattr(self, "glide_ratio", 12.0))))
+        sink_mag = float(self.V_h / gr)
+        sink_min = float(getattr(self.cfg, "glide_sink_min", getattr(self, "min_sink_rate", 0.5)))
+        sink_max = float(getattr(self.cfg, "glide_sink_max", getattr(self, "max_sink_rate", 1.0)))
+        sink_mag = float(np.clip(sink_mag, sink_min, sink_max))
         self.vz = -sink_mag
 
-        # When naturally descending into patrol band, transition back
-        if self.pos[2] <= (self.cfg.altitude_ref_m + 5.0):
+        # Transition back only after band reached and min duration elapsed
+        hmin, hmax = (self.cfg.altitude_ref_m - self.cfg.alt_band_m,
+                      self.cfg.altitude_ref_m + self.cfg.alt_band_m)
+        min_glide_s = float(getattr(self.cfg, "glide_min_duration_s", 0.0))
+        in_band = (self.pos[2] >= hmin) and (self.pos[2] <= hmax)
+        long_enough = (self.t - getattr(self, "_glide_started_at", self.t)) >= min_glide_s
+        if in_band and long_enough:
             self._transition_to_state(FlightState.NOMINAL_PATROL)
 
     def _handle_landing(self):
@@ -1611,7 +1620,9 @@ class EAGLEAgent:
         if self.waypoints and 0 <= self.current_wp_index < len(self.waypoints):
             wp = self.waypoints[self.current_wp_index]
             self._goto(wp[0], wp[1])
-            self.target_alt = self.cfg.altitude_ref_m
+            # Do not snap target altitude during gliding; let vertical dynamics handle it
+            if self.flight_state != FlightState.GLIDING:
+                self.target_alt = self.cfg.altitude_ref_m
 
     def _fly_towards_target(self):
         """Update heading and speed toward targets."""
@@ -1621,7 +1632,11 @@ class EAGLEAgent:
         self.V_h += np.clip(self.target_speed - self.V_h, -1.0, 1.0) * 0.1 * self.dt
         self.V_h = np.clip(self.V_h, self.cfg.V_cmd_min, self.cfg.V_cmd_max)
         alt_err = self.target_alt - self.pos[2]
-        self.vz = np.clip(0.2 * alt_err, self.cfg.descent_rate, self.cfg.climb_rate)
+        vz_cmd = np.clip(0.2 * alt_err, self.cfg.descent_rate, self.cfg.climb_rate)
+        if self.flight_state != FlightState.GLIDING and vz_cmd < 0.0:
+            vz_cap = -abs(getattr(self.cfg, "vz_down_cap_non_glide", 0.4))
+            vz_cmd = max(vz_cmd, vz_cap)
+        self.vz = vz_cmd
 
     def _track_waypoints(self, dt):
         """Deterministic patrol tracker with proper heading and altitude control.
@@ -1645,7 +1660,11 @@ class EAGLEAgent:
         self.target_alt = float(tz)
         self.V_h = max(getattr(self.cfg, "cruise_speed", 12.0), 0.1)
         alt_err = self.target_alt - self.pos[2]
-        self.vz = np.clip(0.2 * alt_err, self.cfg.descent_rate, self.cfg.climb_rate)
+        vz_cmd = np.clip(0.2 * alt_err, self.cfg.descent_rate, self.cfg.climb_rate)
+        if self.flight_state != FlightState.GLIDING and vz_cmd < 0.0:
+            vz_cap = -abs(getattr(self.cfg, "vz_down_cap_non_glide", 0.4))
+            vz_cmd = max(vz_cmd, vz_cap)
+        self.vz = vz_cmd
 
         # waypoint acceptance + ping-pong
         if dist <= self.wp_accept_radius_m:

@@ -12,6 +12,8 @@ import os
 if os.environ.get("EAGLE_PLOTS_HEADLESS", "").strip().lower() in ("1", "true", "yes"):
     matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import pandas as pd
+from mpl_toolkits.mplot3d import Axes3D  # noqa: F401, ensure 3D toolkit is available
 import numpy as np
 
 # ---------- utilities ----------
@@ -82,7 +84,6 @@ class FlightLogger:
 
     # NEW: per-detection records (thermal ID + coordinates + meta)
     thermal_detections: List[Dict[str, Any]] = field(default_factory=list)
-
     # event detail keyed by event_id
     events: Dict[str, Dict[str, Any]] = field(default_factory=dict)
 
@@ -523,6 +524,17 @@ class MissionRunAggregator:
         by_uid_ticks = defaultdict(list)
         for r in ticks:
             by_uid_ticks[r["uav_id"]].append(r)
+        # transitions by UAV
+        by_uid_transitions = defaultdict(list)
+        for tr in transitions:
+            try:
+                by_uid_transitions[tr.get("uav_id", "")].append(tr)
+            except Exception:
+                pass
+        # imports for plotting extras
+        from matplotlib.patches import Patch
+        from matplotlib.lines import Line2D
+        from matplotlib.ticker import MaxNLocator
 
         # build events with geometry
         ev_geoms = {}
@@ -580,6 +592,128 @@ class MissionRunAggregator:
             fig2.savefig(os.path.join(udir, "battery_over_time.png"), dpi=150)
             plt.close(fig2)
 
+            # -------- Altitude with state overlays + glide intervals --------
+            # Guard required columns
+            if not all(('t' in rr and 'z' in rr) for rr in rows):
+                print(f"[plots] WARNING: Skipping altitude plot for {uid}: missing 't' or 'z' in ticks.")
+            else:
+                # Display-friendly UAV name: replace EAGLE_ with UAV_
+                disp_uid = str(uid)
+                if isinstance(disp_uid, str) and disp_uid.upper().startswith("EAGLE_"):
+                    try:
+                        n = int(disp_uid.split("_",1)[1])
+                        disp_uid = f"UAV_{n}"
+                    except Exception:
+                        disp_uid = disp_uid.replace("EAGLE", "UAV")
+                rows_sorted = sorted(rows, key=lambda rr: float(rr.get('t', 0.0)))
+                t_vals = [float(rr['t']) for rr in rows_sorted]
+                z_vals = [float(rr['z']) for rr in rows_sorted]
+                if len(t_vals) == 0:
+                    print(f"[plots] WARNING: Skipping altitude plot for {disp_uid}: empty time series.")
+                else:
+                    t_min = min(t_vals); t_max = max(t_vals)
+                    eps = 1e-3
+                    t_plot = [t_min - eps] + t_vals + [t_max + eps]
+                    z_plot = [0.0] + z_vals + [0.0]
+                    t_hr = [tt/3600.0 for tt in t_plot]
+
+                    # Build intervals [t_i, t_{i+1}) from transitions
+                    tr_rows = by_uid_transitions.get(uid, [])
+                    tr_sorted = sorted([tr for tr in tr_rows if 't' in tr and 'to' in tr], key=lambda tr: float(tr['t']))
+                    intervals = []
+                    if tr_sorted:
+                        for i, tri in enumerate(tr_sorted):
+                            start_s = float(tri['t'])
+                            state = str(tri['to'])
+                            end_s = float(tr_sorted[i+1]['t']) if (i+1) < len(tr_sorted) else t_max
+                            if end_s > start_s:
+                                s = max(start_s, t_min)
+                                e = max(s, min(end_s, t_max))
+                                if e > s:
+                                    intervals.append((s, e, state))
+
+                    # Glide intervals
+                    glide_intervals = []
+                    total_glide_s = 0.0
+                    for s, e, st in intervals:
+                        if st == 'GLIDING':
+                            dur = max(0.0, e - s)
+                            glide_intervals.append({
+                                'start_t_s': s,
+                                'end_t_s': e,
+                                'duration_s': dur,
+                                'duration_min': dur/60.0,
+                            })
+                            total_glide_s += dur
+
+                    # Output folder for plots per spec
+                    plots_dir = os.path.join(self.run_dir, 'plots', str(disp_uid))
+                    os.makedirs(plots_dir, exist_ok=True)
+                    # Save glide intervals CSV
+                    csv_path = os.path.join(plots_dir, f"{disp_uid}_glide_intervals.csv")
+                    with open(csv_path, 'w', newline='') as fcsv:
+                        fieldnames = ['start_t_s','end_t_s','duration_s','duration_min']
+                        writer = csv.DictWriter(fcsv, fieldnames=fieldnames)
+                        writer.writeheader()
+                        for row in glide_intervals:
+                            writer.writerow(row)
+                    # Console totals
+                    if total_glide_s > 0.0:
+                        print(f"[plots] {disp_uid}: total gliding time = {total_glide_s:.1f} s ({total_glide_s/60.0:.2f} min, {total_glide_s/3600.0:.2f} hr)")
+                    else:
+                        print(f"[plots] {disp_uid}: total gliding time = 0.0 s")
+
+                    # Academic style
+                    try:
+                        plt.rcParams['font.family'] = 'serif'
+                    except Exception:
+                        pass
+                    fig_alt, ax_alt = plt.subplots(figsize=(8, 4), dpi=300)
+                    # Altitude line
+                    ax_alt.plot(t_hr, z_plot, color='black', linewidth=1.6, label=f"{disp_uid} Altitude")
+
+                    # State colors
+                    state_color = {
+                        'NOMINAL_PATROL': '#1f77b4',
+                        'EVENT_INVESTIGATION': '#e377c2',
+                        'SOARING_EXPLOITATION': '#ff7f0e',
+                        'GLIDING': '#2ca02c',
+                        'LANDING': '#9467bd',
+                    }
+                    default_color = '#cccccc'
+                    # Shade intervals
+                    for s, e, st in intervals:
+                        ax_alt.axvspan(s/3600.0, e/3600.0, color=state_color.get(st, default_color), alpha=0.33, linewidth=0)
+
+                    # Labels, grid, spines, ticks
+                    ax_alt.set_title(f"{disp_uid} Altitude with State Transitions")
+                    ax_alt.set_xlabel("Time (hours)")
+                    ax_alt.set_ylabel("Altitude (m)")
+                    ax_alt.grid(True, linestyle='--', linewidth=0.5, alpha=0.7)
+                    for sp in ['top','right']:
+                        ax_alt.spines[sp].set_visible(False)
+                    ax_alt.xaxis.set_major_locator(MaxNLocator(12))
+
+                    # Legend
+                    legend_handles = [
+                        Line2D([0],[0], color='black', lw=1.6, label=f"{disp_uid} Altitude")
+                    ]
+                    legend_handles.extend([
+                        Patch(facecolor=state_color['NOMINAL_PATROL'], alpha=0.33, label='Nominal Patrol'),
+                        Patch(facecolor=state_color['EVENT_INVESTIGATION'], alpha=0.33, label='Event Investigation'),
+                        Patch(facecolor=state_color['SOARING_EXPLOITATION'], alpha=0.33, label='Soaring Exploitation'),
+                        Patch(facecolor=state_color['GLIDING'], alpha=0.33, label='Gliding'),
+                        Patch(facecolor=state_color['LANDING'], alpha=0.33, label='Landing'),
+                    ])
+                    ax_alt.legend(handles=legend_handles, loc='best')
+                    fig_alt.tight_layout()
+                    # Save
+                    out_png = os.path.join(plots_dir, f"{disp_uid}_altitude_with_states.png")
+                    out_pdf = os.path.join(plots_dir, f"{disp_uid}_altitude_with_states.pdf")
+                    fig_alt.savefig(out_png, dpi=300, bbox_inches='tight')
+                    fig_alt.savefig(out_pdf, dpi=300, bbox_inches='tight')
+                    plt.close(fig_alt)
+
         # Comparative plots
         uids = sorted(self.uav_logs.keys())
         if not uids:
@@ -629,3 +763,215 @@ class MissionRunAggregator:
         fig5.tight_layout()
         fig5.savefig(os.path.join(self.run_dir, "state_time_distribution.png"), dpi=150)
         plt.close(fig5)
+
+        # ----- Events overview and per-UAV event plots/stats -----
+        try:
+            events_csv = os.path.join(self.run_dir, "event_detail.csv")
+            if os.path.isfile(events_csv) and os.path.getsize(events_csv) > 0:
+                df_ev = pd.read_csv(events_csv)
+                if not df_ev.empty and "event_id" in df_ev.columns:
+                    # Normalize priority to Title case
+                    df_ev["priority_norm"] = df_ev.get("priority", "").astype(str).str.strip().str.title()
+
+                    # Merge ground location (cx) from appearances where available
+                    id_to_cx = {eid: vals[0] for eid, vals in ((k, (v.get("cx"), v.get("cy"))) for k, v in self._appearances.items()) if vals[0] is not None}
+                    df_ev["cx"] = df_ev["event_id"].map(id_to_cx)
+
+                    # Derive detection/investigation times if only latencies exist
+                    if "detected_t" not in df_ev.columns and "lat_detect_s" in df_ev.columns:
+                        df_ev["detected_t"] = df_ev.get("spawn_t", np.nan) + df_ev.get("lat_detect_s", np.nan)
+                    if "investigated_t" not in df_ev.columns and "lat_investigate_s" in df_ev.columns:
+                        df_ev["investigated_t"] = df_ev.get("spawn_t", np.nan) + df_ev.get("lat_investigate_s", np.nan)
+
+                    # Masks
+                    has_cx = df_ev["cx"].notna()
+                    has_spawn = df_ev.get("spawn_t", np.nan).notna()
+                    has_detect = df_ev.get("detected_t", np.nan).notna()
+                    has_invest = df_ev.get("investigated_t", np.nan).notna()
+                    is_high = df_ev["priority_norm"].str.lower().isin(["high", "critical", "hp"]) if "priority_norm" in df_ev.columns else pd.Series(False, index=df_ev.index)
+
+                    # Styles
+                    pri_styles = {
+                        "Low":    ("#1f77b4", "o"),
+                        "Medium": ("#ff7f0e", "^"),
+                        "High":   ("#d62728", "s"),
+                    }
+
+                    # Global overview plot
+                    ev_dir = os.path.join(self.run_dir, "plots", "events")
+                    os.makedirs(ev_dir, exist_ok=True)
+                    fig_ev, ax_ev = plt.subplots(figsize=(12, 6))
+                    # For consistent legend, plot per priority
+                    for pri, (color, marker) in pri_styles.items():
+                        sub = df_ev[(df_ev["priority_norm"] == pri) & has_cx]
+                        # Appearances (spawn)
+                        if not sub.empty and "spawn_t" in sub.columns:
+                            ss = sub[sub["spawn_t"].notna()]
+                            if not ss.empty:
+                                ax_ev.scatter(ss["cx"].values, ss["spawn_t"].values,
+                                              s=28, c=color, marker=marker, alpha=0.45, label=f"{pri} spawn")
+                        # Detections
+                        if not sub.empty and "detected_t" in sub.columns:
+                            dd = sub[sub["detected_t"].notna()]
+                            if not dd.empty:
+                                ax_ev.scatter(dd["cx"].values, dd["detected_t"].values,
+                                              s=36, c=color, marker=marker, edgecolors="none", alpha=0.9,
+                                              label=f"{pri} detected")
+
+                    # Highlight investigated High-priority events
+                    hh = df_ev[is_high & has_cx & has_invest]
+                    if not hh.empty:
+                        ax_ev.scatter(hh["cx"].values, hh["investigated_t"].values,
+                                      s=70, facecolors="none", edgecolors="black", linewidths=1.2,
+                                      marker="o", label="High investigated")
+
+                    ax_ev.set_title("Events Across ROI: Appearance and Detection")
+                    ax_ev.set_xlabel("Ground Location (x)")
+                    ax_ev.set_ylabel("Time (s)")
+                    ax_ev.grid(True, linestyle=":", alpha=0.5)
+                    ax_ev.legend(loc="best", frameon=True)
+                    fig_ev.tight_layout()
+                    out_events_png = os.path.join(ev_dir, "events_overview.png")
+                    fig_ev.savefig(out_events_png, dpi=300)
+                    plt.close(fig_ev)
+                    print(f"[events] saved: {out_events_png}")
+
+                    # Global summary
+                    total_high = int(is_high.sum())
+                    high_detected = int((is_high & has_detect).sum())
+                    high_investigated = int((is_high & has_invest).sum())
+                    det_pct = (100.0 * high_detected / total_high) if total_high > 0 else 0.0
+                    inv_pct = (100.0 * high_investigated / total_high) if total_high > 0 else 0.0
+                    eff_pct = (100.0 * high_investigated / total_high) if total_high > 0 else 0.0
+                    print("[events] High-priority summary:")
+                    print(f"  total High: {total_high}")
+                    print(f"  detected High: {high_detected} ({det_pct:.1f}%)")
+                    print(f"  investigated High: {high_investigated} ({inv_pct:.1f}%)")
+                    print(f"  efficiency (HP investigated / HP total): {eff_pct:.1f}%")
+
+                    pd.DataFrame([{
+                        "total_high": total_high,
+                        "detected_high": high_detected,
+                        "investigated_high": high_investigated,
+                        "detected_pct": det_pct,
+                        "investigated_pct": inv_pct,
+                        "efficiency_pct": eff_pct,
+                    }]).to_csv(os.path.join(ev_dir, "overall_events_summary.csv"), index=False)
+
+                    # Per-UAV stats and plots
+                    # helper to normalize UAV folder names
+                    def _uav_folder_name(u: Any) -> str:
+                        s = str(u)
+                        su = s.upper()
+                        if su.startswith("EAGLE"):
+                            parts = s.split("_")
+                            last = parts[-1] if parts else s
+                            return f"UAV_{last}" if last.isdigit() else s.replace("EAGLE", "UAV")
+                        if su.startswith("UAV_"):
+                            return s
+                        return f"UAV_{s}"
+
+                    for uid in sorted(self.uav_logs.keys()):
+                        disp_uid = _uav_folder_name(uid)
+                        u_ev_dir = os.path.join(self.run_dir, "plots", disp_uid, "events")
+                        os.makedirs(u_ev_dir, exist_ok=True)
+
+                        by_det = (df_ev.get("detected_by", "").astype(str) == str(uid)) if "detected_by" in df_ev.columns else pd.Series(False, index=df_ev.index)
+                        by_inv = (df_ev.get("investigated_by", "").astype(str) == str(uid)) if "investigated_by" in df_ev.columns else pd.Series(False, index=df_ev.index)
+
+                        total_detected_u = int(by_det.sum()) if isinstance(by_det, pd.Series) else 0
+                        high_detected_u = int((is_high & by_det).sum()) if isinstance(by_det, pd.Series) else 0
+                        high_investigated_u = int((is_high & by_inv).sum()) if isinstance(by_inv, pd.Series) else 0
+                        eff_u = (100.0 * high_investigated_u / high_detected_u) if high_detected_u > 0 else 0.0
+
+                        print(f"[events][{disp_uid}] detected total: {total_detected_u}, HP detected: {high_detected_u}, HP investigated: {high_investigated_u}, efficiency: {eff_u:.1f}%")
+
+                        pd.DataFrame([{
+                            "uav_id": disp_uid,
+                            "detected_total": total_detected_u,
+                            "detected_high": high_detected_u,
+                            "investigated_high": high_investigated_u,
+                            "efficiency_pct": eff_u,
+                        }]).to_csv(os.path.join(u_ev_dir, "events_summary.csv"), index=False)
+
+                        # Per-UAV scatter for detected events by this UAV
+                        if total_detected_u > 0:
+                            subu = df_ev[by_det & has_cx].copy()
+                            fig_u, ax_u = plt.subplots(figsize=(11, 5))
+                            for pri, (color, marker) in pri_styles.items():
+                                su = subu[subu["priority_norm"] == pri]
+                                if not su.empty and "spawn_t" in su.columns:
+                                    ss_u = su[su["spawn_t"].notna()]
+                                    if not ss_u.empty:
+                                        ax_u.scatter(ss_u["cx"].values, ss_u["spawn_t"].values,
+                                                     s=26, c=color, marker=marker, alpha=0.4, label=f"{pri} spawn")
+                                if not su.empty and "detected_t" in su.columns:
+                                    dd_u = su[su["detected_t"].notna()]
+                                    if not dd_u.empty:
+                                        ax_u.scatter(dd_u["cx"].values, dd_u["detected_t"].values,
+                                                     s=34, c=color, marker=marker, edgecolors="none", alpha=0.9, label=f"{pri} detected")
+
+                            # Highlight High investigated by this UAV
+                            hii = df_ev[is_high & by_inv & has_cx & has_invest]
+                            if not hii.empty:
+                                ax_u.scatter(hii["cx"].values, hii["investigated_t"].values,
+                                             s=65, facecolors="none", edgecolors="black", linewidths=1.2,
+                                             marker="o", label="High investigated")
+
+                            ax_u.set_title(f"{disp_uid}: Events (Appearance & Detection)")
+                            ax_u.set_xlabel("Ground Location (x)")
+                            ax_u.set_ylabel("Time (s)")
+                            ax_u.grid(True, linestyle=":", alpha=0.5)
+                            ax_u.legend(loc="best", frameon=True)
+                            fig_u.tight_layout()
+                            out_u_png = os.path.join(u_ev_dir, "events_scatter.png")
+                            fig_u.savefig(out_u_png, dpi=300)
+                            plt.close(fig_u)
+                            print(f"[events][{disp_uid}] saved: {out_u_png}")
+
+            else:
+                print("[events] event_detail.csv not found or empty; skipping event plots.")
+        except Exception as e:
+            print(f"[events] plotting failed: {e}")
+
+        # ----- 3D flight paths (MATLAB-like classic style) -----
+        try:
+            # Build path to the run's flight_ticks.csv
+            ticks_csv_path = os.path.join(self.run_dir, "flight_ticks.csv")
+            if os.path.exists(ticks_csv_path):
+                plt.style.use('classic')
+                df = pd.read_csv(ticks_csv_path)
+                required_cols = {"uav_id", "t", "x", "y", "z"}
+                if required_cols.issubset(set(df.columns)) and not df.empty:
+                    out_dir = os.path.join(self.run_dir, 'plots', 'uav_paths')
+                    os.makedirs(out_dir, exist_ok=True)
+                    saved_paths = []
+                    unique_ids = sorted(df['uav_id'].dropna().unique().tolist())
+                    for idx, uid in enumerate(unique_ids, start=1):
+                        g = df[df['uav_id'] == uid].copy()
+                        if g.empty:
+                            continue
+                        # Sort by time before plotting
+                        g.sort_values(by='t', inplace=True)
+                        fig = plt.figure(figsize=(8, 6))
+                        ax = fig.add_subplot(111, projection='3d')
+                        # Use default color cycle; a single line per UAV
+                        ax.plot(g['x'].values, g['y'].values, g['z'].values, linewidth=1.5)
+                        ax.set_title(f"UAV{idx} Flight Path")
+                        ax.set_xlabel("X")
+                        ax.set_ylabel("Y")
+                        ax.set_zlabel("Z (Altitude)")
+                        ax.grid(True)
+                        out_path = os.path.join(out_dir, f"UAV{idx}_flight_path.png")
+                        fig.savefig(out_path, dpi=300, bbox_inches='tight')
+                        plt.close(fig)
+                        saved_paths.append(out_path)
+                    if saved_paths:
+                        for p in saved_paths:
+                            print(f"[plots] saved: {p}")
+                else:
+                    print("[plots] 3D paths skipped: flight_ticks.csv missing required columns or empty.")
+            else:
+                print("[plots] 3D paths skipped: flight_ticks.csv not found.")
+        except Exception as e:
+            print(f"[plots] 3D path plotting error: {e}")

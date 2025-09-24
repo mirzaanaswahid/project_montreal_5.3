@@ -148,6 +148,14 @@ class PhoenixConfig:
     altitude_max_soar_m: float = 800.0  # max climb when exploiting thermals
     thermal_detour_max_km: float = 2.0  # max extra distance willing to travel
     thermal_conf_min: float = 0.6  # min confidence to engage
+
+    # Glide parameters
+    V_best_glide: float = 18.0       # best-glide airspeed (m/s)
+    glide_ratio: float = 12.0        # L/D for still-air glide
+    glide_sink_min: float = 0.5      # min sink rate during GLIDING (m/s)
+    glide_sink_max: float = 1.0      # max sink rate during GLIDING (m/s)
+    glide_min_duration_s: float = 20.0  # min time to stay in GLIDING before exiting (s)
+    vz_down_cap_non_glide: float = 0.4  # cap downward vertical rate outside GLIDING (m/s)
     
     # Probability map configuration - Updated to match project files directory (absolute)
     probmap_meta_path: str = os.path.join(BASE_DIR, "files", "probability_map_metadata.json")
