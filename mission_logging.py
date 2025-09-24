@@ -814,6 +814,71 @@ class MissionRunAggregator:
                             fig_i.savefig(out_i, dpi=300, bbox_inches='tight')
                             plt.close(fig_i)
 
+                            # Individual 3D plot for this thermal
+                            try:
+                                fig3 = plt.figure(figsize=(7, 6), dpi=300)
+                                ax3 = fig3.add_subplot(111, projection='3d')
+                                ax3.plot(g['x'].values, g['y'].values, g['z'].values, color=col, linewidth=1.2)
+                                # Short title using UAV number
+                                uav_title = str(disp_uid2)
+                                parts = uav_title.split('_')
+                                if len(parts) > 1 and parts[-1].isdigit():
+                                    uav_title = f"UAV {parts[-1]}"
+                                ax3.set_title(f"{uav_title} {tid}")
+                                ax3.set_xlabel("X (m)")
+                                ax3.set_ylabel("Y (m)")
+                                ax3.set_zlabel("Z (m)")
+                                ax3.grid(True)
+                                ax3.legend([f"dur={duration:.0f}s, dZ={dz:.1f} m"], loc='best')
+                                out_3d = os.path.join(therm_dir, f"{disp_uid2}_thermal_{tid}_3d.png")
+                                fig3.tight_layout()
+                                fig3.savefig(out_3d, dpi=300, bbox_inches='tight')
+                                plt.close(fig3)
+                            except Exception:
+                                pass
+
+                            # Individual 3D isometric plot (equal aspect + fixed view)
+                            try:
+                                fig_iso = plt.figure(figsize=(7, 6), dpi=300)
+                                ax_iso = fig_iso.add_subplot(111, projection='3d')
+                                ax_iso.plot(g['x'].values, g['y'].values, g['z'].values, color=col, linewidth=1.2)
+                                # Equal aspect based on data extents
+                                xvals = np.asarray(g['x'].values, dtype=float)
+                                yvals = np.asarray(g['y'].values, dtype=float)
+                                zvals = np.asarray(g['z'].values, dtype=float)
+                                xmin, xmax = float(np.min(xvals)), float(np.max(xvals))
+                                ymin, ymax = float(np.min(yvals)), float(np.max(yvals))
+                                zmin, zmax = float(np.min(zvals)), float(np.max(zvals))
+                                xmid = 0.5*(xmin+xmax); ymid = 0.5*(ymin+ymax); zmid = 0.5*(zmin+zmax)
+                                xr = max(1e-6, (xmax - xmin))
+                                yr = max(1e-6, (ymax - ymin))
+                                zr = max(1e-6, (zmax - zmin))
+                                maxr = max(xr, yr, zr)
+                                ax_iso.set_xlim(xmid - 0.5*maxr, xmid + 0.5*maxr)
+                                ax_iso.set_ylim(ymid - 0.5*maxr, ymid + 0.5*maxr)
+                                ax_iso.set_zlim(zmid - 0.5*maxr, zmid + 0.5*maxr)
+                                try:
+                                    ax_iso.set_box_aspect((1, 1, 1))
+                                except Exception:
+                                    pass
+                                ax_iso.view_init(elev=30, azim=45)
+                                # Short title
+                                uav_title = str(disp_uid2)
+                                parts = uav_title.split('_')
+                                if len(parts) > 1 and parts[-1].isdigit():
+                                    uav_title = f"UAV {parts[-1]}"
+                                ax_iso.set_title(f"{uav_title} {tid} 3D")
+                                ax_iso.set_xlabel("X (m)")
+                                ax_iso.set_ylabel("Y (m)")
+                                ax_iso.set_zlabel("Z (m)")
+                                ax_iso.legend([f"dur={duration:.0f}s, dZ={dz:.1f} m"], loc='best')
+                                out_iso = os.path.join(therm_dir, f"{disp_uid2}_thermal_{tid}_3d_iso.png")
+                                fig_iso.tight_layout()
+                                fig_iso.savefig(out_iso, dpi=300, bbox_inches='tight')
+                                plt.close(fig_iso)
+                            except Exception:
+                                pass
+
                         # Finish and save overall figure
                         ax_th.set_title(f"{disp_uid2} • Thermal Usage Map")
                         ax_th.set_xlabel("X Coordinate (m)")
@@ -833,6 +898,86 @@ class MissionRunAggregator:
 
                         avg_dz = (sum(dz_vals) / len(dz_vals)) if dz_vals else 0.0
                         print(f"[thermals][{disp_uid2}] thermals={n_groups}, total_dur={total_duration:.1f}s, avg_dZ={avg_dz:.1f} m")
+
+                        # Per-UAV durations bar chart (time in each thermal)
+                        try:
+                            if stats_rows:
+                                df_stats = pd.DataFrame(stats_rows)
+                                df_stats['duration_min'] = df_stats['duration_s'].astype(float) / 60.0
+                                # Shorten thermal labels for readability
+                                def _shorten(tlabel: str) -> str:
+                                    s = str(tlabel)
+                                    return s if len(s) <= 18 else s[:8] + '…' + s[-8:]
+                                labels = [ _shorten(t) for t in df_stats['thermal_id'].tolist() ]
+                                figd, axd = plt.subplots(figsize=(9, 4.8), dpi=300)
+                                bars = axd.bar(labels, df_stats['duration_min'].values, color="#3182bd")
+                                # Short title with UAV number; legend for explanation
+                                uav_title = str(disp_uid2)
+                                parts = uav_title.split('_')
+                                if len(parts) > 1 and parts[-1].isdigit():
+                                    uav_title = f"UAV {parts[-1]}"
+                                axd.set_title(f"{uav_title} Thermal Durations")
+                                axd.set_xlabel("Thermal")
+                                axd.set_ylabel("Duration (min)")
+                                axd.legend([bars], ["Time spent per thermal"], loc='best')
+                                axd.grid(True, axis='y', linestyle=':', alpha=0.5)
+                                plt.setp(axd.get_xticklabels(), rotation=45, ha='right')
+                                figd.tight_layout()
+                                figd.savefig(os.path.join(therm_dir, f"{disp_uid2}_thermal_durations.png"), dpi=300, bbox_inches='tight')
+                                figd.savefig(os.path.join(therm_dir, f"{disp_uid2}_thermal_durations.pdf"), dpi=300, bbox_inches='tight')
+                                plt.close(figd)
+                        except Exception:
+                            pass
+
+                        # Combined 3D isometric of all thermals for this UAV
+                        try:
+                            if groups:
+                                fig_all3d = plt.figure(figsize=(8, 6), dpi=300)
+                                ax_all3d = fig_all3d.add_subplot(111, projection='3d')
+                                legends = []
+                                # Gather global extents
+                                all_x = []; all_y = []; all_z = []
+                                for idx_g, (tid, g) in enumerate(groups):
+                                    col = cmap(idx_g)
+                                    gx = np.asarray(g['x'].values, dtype=float)
+                                    gy = np.asarray(g['y'].values, dtype=float)
+                                    gz = np.asarray(g['z'].values, dtype=float)
+                                    ax_all3d.plot(gx, gy, gz, color=col, linewidth=1.1)
+                                    # For legend entry include duration in minutes
+                                    t0 = float(g['t'].iloc[0]); t1 = float(g['t'].iloc[-1])
+                                    legends.append(f"{tid} ({(t1-t0)/60.0:.1f} min)")
+                                    all_x.append(gx); all_y.append(gy); all_z.append(gz)
+                                if all_x:
+                                    xcat = np.concatenate(all_x); ycat = np.concatenate(all_y); zcat = np.concatenate(all_z)
+                                    xmin, xmax = float(np.min(xcat)), float(np.max(xcat))
+                                    ymin, ymax = float(np.min(ycat)), float(np.max(ycat))
+                                    zmin, zmax = float(np.min(zcat)), float(np.max(zcat))
+                                    xmid = 0.5*(xmin+xmax); ymid = 0.5*(ymin+ymax); zmid = 0.5*(zmin+zmax)
+                                    xr = max(1e-6, (xmax - xmin)); yr = max(1e-6, (ymax - ymin)); zr = max(1e-6, (zmax - zmin))
+                                    maxr = max(xr, yr, zr)
+                                    ax_all3d.set_xlim(xmid - 0.5*maxr, xmid + 0.5*maxr)
+                                    ax_all3d.set_ylim(ymid - 0.5*maxr, ymid + 0.5*maxr)
+                                    ax_all3d.set_zlim(zmid - 0.5*maxr, zmid + 0.5*maxr)
+                                try:
+                                    ax_all3d.set_box_aspect((1, 1, 1))
+                                except Exception:
+                                    pass
+                                ax_all3d.view_init(elev=30, azim=45)
+                                # Short title with UAV number
+                                uav_title = str(disp_uid2)
+                                parts = uav_title.split('_')
+                                if len(parts) > 1 and parts[-1].isdigit():
+                                    uav_title = f"UAV {parts[-1]}"
+                                ax_all3d.set_title(f"{uav_title} Thermals 3D")
+                                ax_all3d.set_xlabel("X (m)")
+                                ax_all3d.set_ylabel("Y (m)")
+                                ax_all3d.set_zlabel("Z (m)")
+                                ax_all3d.legend(legends, loc='best', fontsize=8, frameon=True)
+                                fig_all3d.tight_layout()
+                                fig_all3d.savefig(os.path.join(therm_dir, f"{disp_uid2}_thermals_3d_iso.png"), dpi=300, bbox_inches='tight')
+                                plt.close(fig_all3d)
+                        except Exception:
+                            pass
             except Exception as e:
                 # Defensive: never block rest of export on thermal plotting errors
                 try:
