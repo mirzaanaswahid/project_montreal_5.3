@@ -62,7 +62,8 @@ project_montreal_v5.2/
 │   ├── synthetic_thermal_data_5yr_landcover.csv
 │   ├── df.geojson
 │   └── montreal_boundary.geojson
-├── probmap/              # Probabilistic thermal map package
+├── probmap/              # Probabilistic thermal map (legacy builder/runtime)
+├── probmap_files/        # Consolidated probmap assets + synthetic builder
 │   ├── __init__.py       # Package initialization
 │   ├── offline.py        # Offline map generation and building
 │   └── online.py         # Online probability map querying

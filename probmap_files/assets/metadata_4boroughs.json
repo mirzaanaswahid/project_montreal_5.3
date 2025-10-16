@@ -1,0 +1,44 @@
+{
+  "grid_resolution_m": 100.0,
+  "affine_gdal": [
+    1653100.0,
+    100.0,
+    0.0,
+    -99400.0,
+    0.0,
+    -100.0
+  ],
+  "raster_crs": "EPSG:3979",
+  "shape_rc": [
+    150,
+    150
+  ],
+  "description": "Thermal presence probability per cell (time-agnostic) for selected borough cluster.",
+  "regions": [
+    "Ahuntsic-Cartierville",
+    "Le Plateau-Mont-Royal",
+    "Rosemont-La Petite-Patrie",
+    "Villeray-Saint-Michel-Parc-Extension"
+  ],
+  "hotspot_radius_m": 338.5137501286538,
+  "grid_bounds_xy": {
+    "min_x": 1653100.0,
+    "max_x": 1668100.0,
+    "max_y": -99400.0,
+    "min_y": -114400.0
+  },
+  "cv_summary": {
+    "AUC_ROC": 0.649444597429107,
+    "AUC_PR": 0.9147633320025579,
+    "BrierScore": 0.09337871666175314,
+    "Accuracy@0.5": 0.8910105757931844,
+    "Precision@0.5": 0.8934512213397272,
+    "Recall@0.5": 0.9948272985149341,
+    "F1@0.5": 0.9414179693668088,
+    "Threshold": 0.5,
+    "Folds_total": 22,
+    "Folds_used": 22,
+    "Folds_skipped_single_class_train": [],
+    "K_blocks_effective": 6
+  }
+}

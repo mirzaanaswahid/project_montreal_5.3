@@ -38,7 +38,7 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 LANDCOVER_TIF = r"C:\code\baseline\files\landcover-2020-classification.tif"
 REGION_GEOJSON = r"C:\code\baseline\files\limites-administratives-agglomeration-nad83.geojson"
 THERMALS_CSV = r"C:\code\baseline\files\synthetic_output\synthetic_thermal_data_20yr_landcover.csv"
-OUT_DIR = r"C:\code\baseline\assets\probmap_out"
+OUT_DIR = r"C:\code\baseline\probmap_files\assets"
 
 # -------------------------------
 # SETTINGS

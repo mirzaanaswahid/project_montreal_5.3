@@ -1,7 +1,7 @@
 """Probabilistic thermal map runtime integration for the simulation.
 
 Loads the probability grid, metadata (affine + CRS + shape), and hotspot
-circles produced by `probmap/probmap.py` so the simulation (`world.py` and
+circles produced by `probmap/probmap.py` (or consolidated probmap_files build) so the simulation (`world.py` and
 `eagle_sim.py`) can query high‑probability cells and iterate hotspot areas.
 
 All probabilities are currently time‑agnostic (month/hour parameters are

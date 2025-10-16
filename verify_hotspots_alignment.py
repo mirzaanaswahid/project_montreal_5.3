@@ -15,7 +15,7 @@ REGION_GEOJSON  = r"C:\code\baseline\files\limites-administratives-agglomeration
 PLAN_JSON       = r"C:\code\baseline\assets\waypoints"  # can be a folder or a JSON file
 AGENTS_DIR      = r"C:\code\baseline\assets\waypoints"
 AGENTS_GLOB     = os.path.join(AGENTS_DIR, "waypoints_agent__*.json")
-HOTSPOTS_CSV    = r"C:\code\baseline\assets\probmap_out\hotspots_circles_SELECTED.csv"
+HOTSPOTS_CSV    = r"C:\code\baseline\probmap_files\assets\hotspots_circles_SELECTED.csv"
 
 # ---------- LOAD COMMON CRS FROM RASTER ----------
 with rasterio.open(LANDCOVER_TIF) as ds:

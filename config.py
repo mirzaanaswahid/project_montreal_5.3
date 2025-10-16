@@ -10,9 +10,11 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 GEOJSON_PATH = os.path.join(BASE_DIR, "data", "limites-administratives-agglomeration-nad83.geojson")
 UTM_CRS = "EPSG:32618"
 
-# Probabilistic thermal map file paths (aligned with generated probmap_output)
-PROBMAP_META_PATH = os.path.join(BASE_DIR, "probmap", "probmap_output", "metadata_4boroughs.json")
-PROBMAP_PROB_PATH = os.path.join(BASE_DIR, "probmap", "probmap_output", "prob_map_4boroughs.npy")
+# Probabilistic thermal map file paths (consolidated under probmap_files/assets)
+PROBMAP_FILES_DIR = os.path.join(BASE_DIR, "probmap_files")
+PROBMAP_ASSETS_DIR = os.path.join(PROBMAP_FILES_DIR, "assets")
+PROBMAP_META_PATH = os.path.join(PROBMAP_ASSETS_DIR, "metadata_4boroughs.json")
+PROBMAP_PROB_PATH = os.path.join(PROBMAP_ASSETS_DIR, "prob_map_4boroughs.npy")
 PROBMAP_LC_RASTER = os.path.join(BASE_DIR, "files", "landcover-2020-classification.tif")  # land cover raster used to build map
 
 # --- ProbMap runtime hooks (for low-battery assist) ---

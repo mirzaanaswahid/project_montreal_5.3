@@ -14,9 +14,13 @@ import numpy as np
 from shapely.geometry import box as _box
 
 try:
-    from probmap import ProbabilisticThermalMap
-except Exception:  # pragma: no cover
-    ProbabilisticThermalMap = None  # keeps world.py import-safe if probmap not present
+    # Prefer consolidated location
+    from probmap_files import ProbabilisticThermalMap
+except Exception:
+    try:
+        from probmap import ProbabilisticThermalMap  # fallback to legacy location
+    except Exception:  # pragma: no cover
+        ProbabilisticThermalMap = None  # keeps world.py import-safe if probmap not present
 
 from thermals import Thermal, spawn_random_thermal, MAX_THERMALS, MIN_SEPARATION_MULTIPLIER
 from events import GroundEvent, RegionEventGenerator, load_region_catalog, spawn_random_event

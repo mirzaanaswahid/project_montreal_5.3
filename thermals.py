@@ -88,6 +88,8 @@ def _default_hotspot_candidates() -> List[str]:
     cands: List[str] = []
     try:
         import os
+        # Consolidated probmap_files output first
+        cands.append(r"C:\code\baseline\probmap_files\assets\hotspots_circles_SELECTED.csv")
         if PROBMAP_META_PATH:
             cands.append(os.path.join(os.path.dirname(PROBMAP_META_PATH), "hotspots_circles_SELECTED.csv"))
         if PROBMAP_PROB_PATH and (os.path.dirname(PROBMAP_PROB_PATH) != os.path.dirname(PROBMAP_META_PATH or "")):
